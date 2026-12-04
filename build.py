@@ -3,7 +3,9 @@
 from collections import Counter
 from html import escape
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/Harbinzzy/Awesome-Training-Free-Inference"
@@ -20,7 +22,7 @@ PAGES = {"index.html": "Training-free", "training.html": "Training-required", "b
 CATEGORIES = ("Performance improvement", "Acceleration")
 PERFORMANCE_NOTES = {
     "VLA": "VLS changes how a frozen policy samples actions. Other interventions edit observations, retrieve successful action chunks, or score candidates before execution. Closed-loop task success measures whether those changes help the robot finish.",
-    "WAM": "A world action model predicts actions and their visual consequences. A selector can compare those futures by cross-view geometry, task progress or agreement between samples. Sampling more futures also increases decision latency.",
+    "WAM": "A world action model predicts actions and their visual consequences. Candidate selectors can rank joint actions by predicted return or screen them for risk. LoCo-WAM takes a different approach and updates the video expert from newly observed frames before choosing subsequent actions.",
     "VGGT / 3D": "A feed-forward reconstruction supplies cameras, depth and points. Interventions can revisit the model’s features, align submaps or refine scene estimates against multiview evidence. Camera trajectory error and depth error measure different effects.",
     "MLLM": "Some methods change which evidence reaches the decoder. Others change the decision rule for the next token or verify claims after generation. POPE measures object-presence judgments, while visual search benchmarks test whether the model can locate the detail needed to answer.",
     "Video generation": "These methods change noise, attention or denoising updates at sampling time. Their evaluations target temporal consistency, fidelity to specified frames, or adherence to a motion trajectory.",
@@ -51,6 +53,26 @@ def read(name):
 
 papers = read("papers.json")
 boards = read("benchmarks.json")
+
+excluded_venue = re.compile(
+    r"findings|workshop|\b(?:WACV|DAC|MLSys)\b|Design Automation Conference|"
+    r"SIGGRAPH Asia.*Technical Communications",
+    re.IGNORECASE,
+)
+def excluded_source(url):
+    source = urlsplit(url or "")
+    if source.hostname == "aclanthology.org":
+        return ".findings-" in source.path
+    if source.hostname == "openaccess.thecvf.com":
+        return re.search(r"/content/(?:WACV|(?:CVPR|ICCV)\d{4}[WF]/)", source.path, re.I)
+    return source.hostname == "proceedings.mlsys.org"
+
+for paper in papers:
+    if excluded_venue.search(paper["venue"]) or any(excluded_source(u) for u in (paper["paper"], paper["venueSource"])):
+        raise ValueError(f"Excluded publication for {paper['name']}")
+for board in boards:
+    if excluded_source(board["source"]):
+        raise ValueError(f"Excluded benchmark source for {board['title']}")
 
 def h(value):
     return escape(str(value), quote=True)

@@ -15,12 +15,13 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Action Token Steering](https://arxiv.org/abs/2606.15021) | Action decoding | [arXiv 2026](https://arxiv.org/abs/2606.15021) |
 | [COAST](https://arxiv.org/abs/2605.17144) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2605.17144) |
 | [VLA Activation Steering](https://arxiv.org/abs/2509.00328) | Activation steering | [CoRL 2025](https://proceedings.mlr.press/v305/haon25a.html) |
+| [Do What You Say](https://arxiv.org/abs/2510.16281) | Candidate verification | [ICRA 2026](https://doi.org/10.1109/ICRA57385.2026.11696392) |
 | [MG-Select (masking)](https://arxiv.org/abs/2510.05681) | Candidate verification | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009251) |
 | [Selected Diffusion Noise](https://arxiv.org/abs/2606.14084) | Candidate verification | [arXiv 2026](https://arxiv.org/abs/2606.14084) |
-| [Do What You Say](https://arxiv.org/abs/2510.16281) | Candidate verification | [arXiv 2025](https://arxiv.org/abs/2510.16281) |
-| [VLA-Pilot](https://arxiv.org/abs/2511.14178) | Candidate verification | [arXiv 2025](https://arxiv.org/abs/2511.14178) |
+| [VLA-Pilot](https://arxiv.org/abs/2511.14178) | Candidate verification | [IEEE RA-L 2026](https://doi.org/10.1109/LRA.2026.3678455) |
 | [Policy Contrastive Decoding](https://arxiv.org/abs/2505.13255) | Contrastive decoding | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009706) |
 | [ReGuide](https://arxiv.org/abs/2609.38616) | Geometric action guidance | [arXiv 2026](https://arxiv.org/abs/2609.38616) |
+| [Infer–Diagnose–Refine](https://arxiv.org/abs/2607.25516) | Observation intervention | [arXiv 2026](https://arxiv.org/abs/2607.25516) |
 | [BYOVLA](https://arxiv.org/abs/2410.01971) | Observation intervention | [ICRA 2025](https://arxiv.org/abs/2410.01971) |
 | [Generative Policy Composition](https://arxiv.org/abs/2510.01068) | Policy composition | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009283) |
 | [MIKU](https://arxiv.org/abs/2612.00519) | Retrieval-guided sampling | [arXiv 2026](https://arxiv.org/abs/2612.00519) |
@@ -28,13 +29,13 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Retrieve-then-Steer](https://arxiv.org/abs/2605.10094) | Retrieval-guided sampling | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/154552) |
 | [VLS](https://arxiv.org/abs/2602.03973) | Reward-guided sampling | [CoRL 2026](https://vision-language-steering.github.io/webpage/) |
 | [Action Coherence Guidance](https://arxiv.org/abs/2510.22201) | Trajectory guidance | [ICRA 2026](https://arxiv.org/abs/2510.22201) |
+| [Flow Control](https://arxiv.org/abs/2606.10180) | Trajectory guidance | [CoRL 2026](https://arxiv.org/abs/2606.10180) |
+| [SAPS](https://arxiv.org/abs/2606.15568) | Trajectory guidance | [arXiv 2026](https://arxiv.org/abs/2606.15568) |
 
 #### WAM
 
 | Method | Technique | Publication |
 | --- | --- | --- |
-| [GuidedWAM](https://arxiv.org/abs/2611.07912) | Energy guidance | [arXiv 2026](https://arxiv.org/abs/2611.07912) |
-| [GeoBoN](https://arxiv.org/abs/2607.17454) | Geometric rollout ranking | [arXiv 2026](https://arxiv.org/abs/2607.17454) |
 | [Causal-history recovery](https://arxiv.org/abs/2609.18016) | History intervention | [arXiv 2026](https://arxiv.org/abs/2609.18016) |
 | [Future Consensus](https://arxiv.org/abs/2605.07514) | Rollout consensus | [arXiv 2026](https://arxiv.org/abs/2605.07514) |
 | [Completion Aware Guidance](https://arxiv.org/abs/2610.01559) | Trajectory guidance | [arXiv 2026](https://arxiv.org/abs/2610.01559) |
@@ -44,15 +45,16 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | Method | Technique | Publication |
 | --- | --- | --- |
 | [Keystone](https://arxiv.org/abs/2611.39121) | Bundle adjustment | [arXiv 2026](https://arxiv.org/abs/2611.39121) |
-| [VGGT-SLAM++](https://arxiv.org/abs/2604.06830) | Bundle adjustment | [arXiv 2026](https://arxiv.org/abs/2604.06830) |
+| [Stream4D](https://arxiv.org/abs/2610.31320) | Geometric refinement | [ACM MM 2026](https://arxiv.org/abs/2610.31320) |
 | [Uncertainty-aware 4D geometry](https://arxiv.org/abs/2604.09366) | Geometric refinement | [arXiv 2026](https://arxiv.org/abs/2604.09366) |
+| [PointVGGT](https://arxiv.org/abs/2610.11612) | Geometric registration | [arXiv 2026](https://arxiv.org/abs/2610.11612) |
 | [VGGT-CD](https://arxiv.org/abs/2605.16859) | Geometric registration | [arXiv 2026](https://arxiv.org/abs/2605.16859) |
 | [VGGT-360](https://arxiv.org/abs/2603.18943) | Geometry-guided attention | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Yuan_VGGT-360_Geometry-Consistent_Zero-Shot_Panoramic_Depth_Estimation_CVPR_2026_paper.html) |
 | [LoopVGGT](https://arxiv.org/abs/2611.38227) | Layer repetition | [arXiv 2026](https://arxiv.org/abs/2611.38227) |
 | [VGGT-SLAM 2.0](https://arxiv.org/abs/2601.19887) | Loop-closure verification | [arXiv 2026](https://arxiv.org/abs/2601.19887) |
 | [Fixed-root scale anchoring](https://arxiv.org/abs/2611.06308) | Pose graph optimization | [arXiv 2026](https://arxiv.org/abs/2611.06308) |
-| [VGGT-Motion](https://arxiv.org/abs/2602.05508) | Pose graph optimization | [arXiv 2026](https://arxiv.org/abs/2602.05508) |
-| [VGGT-SLAM](https://arxiv.org/abs/2505.12549) | Pose graph optimization | [arXiv 2025](https://arxiv.org/abs/2505.12549) |
+| [VGGT-Motion](https://arxiv.org/abs/2602.05508) | Pose graph optimization | [ICML 2026](https://icml.cc/virtual/2026/poster/65079) |
+| [VGGT-SLAM](https://arxiv.org/abs/2505.12549) | Pose graph optimization | [NeurIPS 2025](https://neurips.cc/virtual/2025/poster/119817) |
 | [TTT3R](https://arxiv.org/abs/2509.26645) | Recurrent memory | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10008709) |
 | [RobustVGGT](https://arxiv.org/abs/2512.04012) | View partitioning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026_paper.html) |
 
@@ -61,15 +63,21 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | Method | Technique | Publication |
 | --- | --- | --- |
 | [AIMS](https://arxiv.org/abs/2610.11907) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2610.11907) |
+| [DARES](https://arxiv.org/abs/2611.38994) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2611.38994) |
 | [FADE](https://arxiv.org/abs/2606.29431) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2606.29431) |
+| [GGSS](https://arxiv.org/abs/2608.25375) | Activation steering | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.259/) |
 | [IRI](https://arxiv.org/abs/2511.05923) | Activation steering | [AAAI 2026](https://arxiv.org/abs/2511.05923) |
+| [MLLMEraser](https://arxiv.org/abs/2510.04217) | Activation steering | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/155572) |
+| [Textual steering vectors (mean shift)](https://arxiv.org/abs/2505.14071) | Activation steering | [ACL 2026](https://aclanthology.org/2026.acl-long.1861/) |
 | [Activation Steering Decoding](https://aclanthology.org/2025.acl-long.634/) | Activation steering · Contrastive decoding | [ACL 2025](https://aclanthology.org/2025.acl-long.634/) |
 | [MemVR](https://proceedings.mlr.press/v267/zou25e.html) | Activation steering | [ICML 2025](https://proceedings.mlr.press/v267/zou25e.html) |
 | [ONLY](https://openaccess.thecvf.com/content/ICCV2025/html/Wan_ONLY_One-Layer_Intervention_Sufficiently_Mitigates_Hallucinations_in_Large_Vision-Language_Models_ICCV_2025_paper.html) | Activation steering | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Wan_ONLY_One-Layer_Intervention_Sufficiently_Mitigates_Hallucinations_in_Large_Vision-Language_Models_ICCV_2025_paper.html) |
 | [VISTA](https://proceedings.mlr.press/v267/li25ca.html) | Activation steering | [ICML 2025](https://proceedings.mlr.press/v267/li25ca.html) |
 | [Visual and Textual Intervention](https://arxiv.org/abs/2410.15778) | Activation steering | [ICLR 2025](https://openreview.net/forum?id=LBl7Hez0fF) |
+| [TTAug](https://arxiv.org/abs/2510.03574) | Adaptive self-consistency | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10007164) |
 | [CAST](https://arxiv.org/abs/2605.04641) | Attention intervention | [arXiv 2026](https://arxiv.org/abs/2605.04641) |
 | [CausalLens](https://openaccess.thecvf.com/content/CVPR2026/html/Ji_CausalLens_Sensitivity-Guided_Multi-Head_Causal_Intervention_for_Hallucination_Mitigation_in_Large_CVPR_2026_paper.html) | Attention intervention | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Ji_CausalLens_Sensitivity-Guided_Multi-Head_Causal_Intervention_for_Hallucination_Mitigation_in_Large_CVPR_2026_paper.html) |
+| [GuardAlign](https://arxiv.org/abs/2602.24027) | Attention intervention | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10008879) |
 | [HAVAE](https://aclanthology.org/2026.acl-long.1782/) | Attention intervention | [ACL 2026](https://aclanthology.org/2026.acl-long.1782/) |
 | [LAD](https://aclanthology.org/2026.acl-long.1327/) | Attention intervention | [ACL 2026](https://aclanthology.org/2026.acl-long.1327/) |
 | [PAR](https://aclanthology.org/2026.acl-long.1065/) | Attention intervention | [ACL 2026](https://aclanthology.org/2026.acl-long.1065/) |
@@ -86,7 +94,6 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [SVC-CRC](https://openaccess.thecvf.com/content/CVPR2026/html/Fa_One_Token_Two_Fates_A_Unified_Framework_via_Vision_Token_CVPR_2026_paper.html) | Contrastive decoding | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Fa_One_Token_Two_Fates_A_Unified_Framework_via_Vision_Token_CVPR_2026_paper.html) |
 | [AGLA](https://arxiv.org/abs/2406.12718) | Contrastive decoding | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/An_Mitigating_Object_Hallucinations_in_Large_Vision-Language_Models_with_Assembly_of_CVPR_2025_paper.html) |
 | [ConVis](https://arxiv.org/abs/2408.13906) | Contrastive decoding | [AAAI 2025](https://arxiv.org/abs/2408.13906) |
-| [IBD](https://arxiv.org/abs/2402.18476) | Contrastive decoding | [CVPR 2025](https://arxiv.org/abs/2402.18476) |
 | [MINT](https://arxiv.org/abs/2502.00717) | Contrastive decoding | [arXiv 2025](https://arxiv.org/abs/2502.00717) |
 | [SID](https://arxiv.org/abs/2408.02032) | Contrastive decoding | [ICLR 2025](https://arxiv.org/abs/2408.02032) |
 | [Contrastive Region Guidance](https://arxiv.org/abs/2403.02325) | Contrastive decoding | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10172_ECCV_2024_paper.php) |
@@ -99,15 +106,17 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [VaLiD](https://arxiv.org/abs/2411.15839) | Layerwise decoding | [arXiv 2024](https://arxiv.org/abs/2411.15839) |
 | [GTHM](https://aclanthology.org/2024.emnlp-main.998/) | Multi-view decoding | [EMNLP 2024](https://aclanthology.org/2024.emnlp-main.998/) |
 | [MPCAR](https://arxiv.org/abs/2508.12400) | Multi-view prompting | [arXiv 2025](https://arxiv.org/abs/2508.12400) |
+| [VIG-Sampler](https://arxiv.org/abs/2608.26580) | Parallel decoding | [arXiv 2026](https://arxiv.org/abs/2608.26580) |
 | [Woodpecker](https://arxiv.org/abs/2310.16045) | Post-generation verification | [SCIS 2024](https://arxiv.org/abs/2310.16045) |
+| [RVSD](https://arxiv.org/abs/2609.02731) | Retrieval-guided decoding | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.2009/) |
 | [Pensieve](https://arxiv.org/abs/2403.14401) | Retrieval-guided decoding | [arXiv 2024](https://arxiv.org/abs/2403.14401) |
 | [DeepScan](https://arxiv.org/abs/2603.03857) | Visual evidence retrieval | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Li_DeepScan_A_Training-Free_Framework_for_Visually_Grounded_Reasoning_in_Large_CVPR_2026_paper.html) |
 | [Entropy-Gradient Grounding](https://arxiv.org/abs/2604.08456) | Visual evidence retrieval | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/3559) |
 | [FOVEA](https://arxiv.org/abs/2605.01345) | Visual evidence retrieval | [ICML 2026](https://arxiv.org/abs/2605.01345) |
-| [LookWise](https://arxiv.org/abs/2603.00171) | Visual evidence retrieval | [arXiv 2026](https://arxiv.org/abs/2603.00171) |
+| [LookWise](https://arxiv.org/abs/2603.00171) | Visual evidence retrieval | [IEEE TCSVT 2026](https://doi.org/10.1109/tcsvt.2026.3752110) |
 | [SISS](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_See_It_Say_It_Sorted_An_Iterative_Training-Free_Framework_for_CVPR_2026_paper.html) | Visual evidence retrieval | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_See_It_Say_It_Sorted_An_Iterative_Training-Free_Framework_for_CVPR_2026_paper.html) |
 | [MARINE](https://proceedings.mlr.press/v267/zhao25j.html) | Visual evidence retrieval | [ICML 2025](https://proceedings.mlr.press/v267/zhao25j.html) |
-| [ZoomEye](https://arxiv.org/abs/2411.16044) | Visual evidence retrieval | [arXiv 2024](https://arxiv.org/abs/2411.16044) |
+| [ZoomEye](https://arxiv.org/abs/2411.16044) | Visual evidence retrieval | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.335/) |
 | [HARM-VEED](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Same_Attention_Different_Truths_Put_Logit-Lens_over_Visual_Attention_to_CVPR_2026_paper.html) | Visual evidence verification | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Same_Attention_Different_Truths_Put_Logit-Lens_over_Visual_Attention_to_CVPR_2026_paper.html) |
 | [Visual Sketchpad](https://arxiv.org/abs/2406.09403) | Visual tool use | [NeurIPS 2024](https://arxiv.org/abs/2406.09403) |
 
@@ -115,14 +124,27 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 
 | Method | Technique | Publication |
 | --- | --- | --- |
+| [SocialDirector](https://arxiv.org/abs/2605.10079) | Attention intervention | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/155006) |
+| [SwitchCraft](https://arxiv.org/abs/2602.23956) | Attention intervention | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Xu_SwitchCraft_Training-Free_Multi-Event_Video_Generation_with_Attention_Controls_CVPR_2026_paper.html) |
+| [LongDiff](https://arxiv.org/abs/2503.18150) | Frame selection | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Li_LongDiff_Training-Free_Long_Video_Generation_in_One_Go_CVPR_2025_paper.html) |
+| [MemRoPE](https://arxiv.org/abs/2603.12513) | KV cache compression | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/3215) |
 | [Frame Guidance](https://arxiv.org/abs/2506.07177) | Latent optimization | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10006602) |
 | [FreeInit](https://arxiv.org/abs/2312.07537) | Noise / sampling guidance | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/423_ECCV_2024_paper.php) |
 | [FreeNoise](https://arxiv.org/abs/2310.15169) | Noise / sampling guidance | [ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/15ce8e7afe5ee95bad56e3b9be28d3d1-Abstract-Conference.html) |
 | [Spatiotemporal Skip Guidance](https://arxiv.org/abs/2411.18664) | Sampling guidance | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Hyung_Spatiotemporal_Skip_Guidance_for_Enhanced_Video_Diffusion_Sampling_CVPR_2025_paper.html) |
 | [VideoGuide](https://arxiv.org/abs/2410.04364) | Teacher-guided sampling | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Lee_VideoGuide_Improving_Video_Diffusion_Models_without_Training_Through_a_Teachers_CVPR_2025_paper.html) |
+| [FreqSync](https://arxiv.org/abs/2611.26098) | Temporal attention guidance | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148279) |
 | [FreeLong++](https://arxiv.org/abs/2507.00162) | Temporal attention guidance | [arXiv 2025](https://arxiv.org/abs/2507.00162) |
-| [FreeLong](https://arxiv.org/abs/2407.19918) | Temporal attention guidance | [arXiv 2024](https://arxiv.org/abs/2407.19918) |
+| [MotionClone](https://arxiv.org/abs/2406.05338) | Temporal attention guidance | [ICLR 2025](https://iclr.cc/virtual/2025/poster/29159) |
+| [ControlVideo](https://arxiv.org/abs/2305.13077) | Temporal attention guidance | [ICLR 2024](https://iclr.cc/virtual/2024/poster/19424) |
+| [FreeLong](https://arxiv.org/abs/2407.19918) | Temporal attention guidance | [NeurIPS 2024](https://neurips.cc/virtual/2024/poster/94789) |
+| [FreeSpec](https://arxiv.org/abs/2605.06509) | Temporal frequency guidance | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149836) |
+| [QWERTY](https://arxiv.org/abs/2607.01869) | Trajectory guidance | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/4226) |
+| [Time-to-Move](https://arxiv.org/abs/2511.08633) | Trajectory guidance | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009734) |
+| [CamTrol](https://arxiv.org/abs/2406.10126) | Trajectory guidance | [ICLR 2025](https://iclr.cc/virtual/2025/poster/30066) |
 | [FreeTraj](https://arxiv.org/abs/2406.16863) | Trajectory guidance | [arXiv 2024](https://arxiv.org/abs/2406.16863) |
+| [MOFT](https://arxiv.org/abs/2405.14864) | Trajectory guidance | [NeurIPS 2024](https://neurips.cc/virtual/2024/poster/94604) |
+| [IAMFlow](https://arxiv.org/abs/2605.18733) | Visual evidence retrieval | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152023) |
 
 #### LLM
 
@@ -130,6 +152,7 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | --- | --- | --- |
 | [In-context Vectors](https://arxiv.org/abs/2311.06668) | Activation steering | [ICML 2024](https://proceedings.mlr.press/v235/liu24bx.html) |
 | [DoLa](https://arxiv.org/abs/2309.03883) | Contrastive decoding | [ICLR 2024](https://arxiv.org/abs/2309.03883) |
+| [Self-Refine](https://arxiv.org/abs/2303.17651) | Post-generation verification | [NeurIPS 2023](https://neurips.cc/virtual/2023/poster/71632) |
 
 ### Acceleration
 
@@ -150,9 +173,9 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Real-time VLA inference](https://arxiv.org/abs/2510.26742) | Inference systems · Asynchronous execution | [arXiv 2025](https://arxiv.org/abs/2510.26742) |
 | [Gated VLA-Cache](https://arxiv.org/abs/2608.10824) | KV caching · Dynamic routing | [IROS 2026](https://arxiv.org/abs/2608.10824) |
 | [OxyGen](https://arxiv.org/abs/2603.14371) | KV caching · Pipelined serving | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149556) |
+| [TRIAGE](https://arxiv.org/abs/2610.34519) | KV caching · Token pruning | [arXiv 2026](https://arxiv.org/abs/2610.34519) |
 | [EfficientVLA](https://arxiv.org/abs/2506.10100) | Layer and step skipping · Token pruning and merging · Feature caching | [NeurIPS 2025](https://neurips.cc/virtual/2025/poster/117949) |
 | [PD-VLA](https://arxiv.org/abs/2503.02310) | Parallel decoding | [IROS 2025](https://arxiv.org/abs/2503.02310) |
-| [ActionFlow](https://arxiv.org/abs/2512.20276) | Pipelined serving · KV caching | [DAC 2026](https://arxiv.org/abs/2512.20276) |
 | [Kairos](https://arxiv.org/abs/2605.11381) | Pipelined serving · Action chunking | [arXiv 2026](https://arxiv.org/abs/2605.11381) |
 | [ROSA](https://arxiv.org/abs/2607.01088) | Pipelined serving | [arXiv 2026](https://arxiv.org/abs/2607.01088) |
 | [DA-PTQ](https://arxiv.org/abs/2604.11572) | Quantization | [arXiv 2026](https://arxiv.org/abs/2604.11572) |
@@ -164,16 +187,19 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [QbD-VLA](https://arxiv.org/abs/2610.38661) | Quantization | [arXiv 2026](https://arxiv.org/abs/2610.38661) |
 | [QuantVLA](https://arxiv.org/abs/2602.20309) | Quantization | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_QuantVLA_Scale-Calibrated_Post-Training_Quantization_for_Vision-Language-Action_Models_CVPR_2026_paper.html) |
 | [SQAP-VLA](https://arxiv.org/abs/2509.09090) | Quantization · Token pruning | [arXiv 2025](https://arxiv.org/abs/2509.09090) |
-| [DepthCache](https://arxiv.org/abs/2603.10469) | Token merging · Feature caching | [arXiv 2026](https://arxiv.org/abs/2603.10469) |
+| [DepthCache](https://arxiv.org/abs/2603.10469) | Token merging · Feature caching | [IROS 2026](https://doi.org/10.1109/IROS61738.2026.11777372) |
 | [ST-Merge](https://arxiv.org/abs/2606.29350) | Token merging | [arXiv 2026](https://arxiv.org/abs/2606.29350) |
-| [TEAM-VLA](https://arxiv.org/abs/2512.09927) | Token merging | [arXiv 2025](https://arxiv.org/abs/2512.09927) |
-| [Action-aware Dynamic Pruning](https://arxiv.org/abs/2509.22093) | Token pruning · Dynamic routing | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10008304) |
+| [TEAM-VLA](https://arxiv.org/abs/2512.09927) | Token merging | [IEEE RA-L 2026](https://doi.org/10.1109/lra.2026.3703265) |
+| [ActPrune](https://arxiv.org/abs/2611.08827) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2611.08827) |
 | [IAprune](https://arxiv.org/abs/2603.22991) | Token pruning · Dynamic routing | [arXiv 2026](https://arxiv.org/abs/2603.22991) |
+| [JPT-Pruner](https://arxiv.org/abs/2612.05108) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2612.05108) |
 | [SAFE-Pruner](https://arxiv.org/abs/2605.29662) | Token pruning · Feature caching | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5092) |
+| [SAPrune](https://arxiv.org/abs/2610.05273) | Token pruning | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/151346) |
 | [SpecPrune-VLA](https://arxiv.org/abs/2509.05614) | Token pruning · Dynamic routing | [ICML 2026](https://icml.cc/virtual/2026/poster/64525) |
 | [T3R](https://arxiv.org/abs/2611.08413) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2611.08413) |
 | [TIES](https://arxiv.org/abs/2603.24941) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2603.24941) |
 | [TauPrune-VLA](https://arxiv.org/abs/2611.31954) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2611.31954) |
+| [VLA-ADP (Action-aware Dynamic Pruning)](https://arxiv.org/abs/2509.22093) | Token pruning · Dynamic routing | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10008304) |
 | [VLA-InfoEntropy](https://arxiv.org/abs/2604.05323) | Token pruning | [ICME 2026](https://doi.org/10.1109/icme66108.2026.11790950) |
 | [VLA-Pruner](https://arxiv.org/abs/2511.16449) | Token pruning | [arXiv 2025](https://arxiv.org/abs/2511.16449) |
 | [MoOP](https://arxiv.org/abs/2611.31240) | Weight pruning | [arXiv 2026](https://arxiv.org/abs/2611.31240) |
@@ -183,12 +209,12 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 
 | Method | Technique | Publication |
 | --- | --- | --- |
+| [Asynchronous WAM execution (action blending)](https://arxiv.org/abs/2608.01880) | Asynchronous execution | [arXiv 2026](https://arxiv.org/abs/2608.01880) |
 | [SAVE-WAM](https://arxiv.org/abs/2611.36361) | Asynchronous execution · Speculative inference | [arXiv 2026](https://arxiv.org/abs/2611.36361) |
 | [C³ache](https://arxiv.org/abs/2606.08962) | Feature caching | [arXiv 2026](https://arxiv.org/abs/2606.08962) |
 | [ReActWAM](https://arxiv.org/abs/2611.27372) | Feature caching · Adaptive computation | [arXiv 2026](https://arxiv.org/abs/2611.27372) |
 | [RealtimeWAM (adaptive compute)](https://arxiv.org/abs/2610.10079) | Feature caching · Asynchronous execution | [arXiv 2026](https://arxiv.org/abs/2610.10079) |
 | [WAMachine](https://arxiv.org/abs/2609.34608) | Feature caching · Adaptive computation | [arXiv 2026](https://arxiv.org/abs/2609.34608) |
-| [Two-step Fast-WAM](https://arxiv.org/abs/2611.19709) | Few-step sampling | [CoRL Workshop (EEAI) 2026](https://arxiv.org/abs/2611.19709) |
 | [WAMJET](https://arxiv.org/abs/2610.03797) | Inference systems | [arXiv 2026](https://arxiv.org/abs/2610.03797) |
 | [WAM-Cache](https://arxiv.org/abs/2610.11401) | KV caching | [arXiv 2026](https://arxiv.org/abs/2610.11401) |
 | [MARS](https://arxiv.org/abs/2610.17141) | Layer and step skipping · Feature caching · Dynamic routing | [arXiv 2026](https://arxiv.org/abs/2610.17141) |
@@ -203,7 +229,10 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 
 | Method | Technique | Publication |
 | --- | --- | --- |
-| [XStreamVGGT](https://arxiv.org/abs/2601.01204) | Feature caching · Quantization | [arXiv 2026](https://arxiv.org/abs/2601.01204) |
+| [HALO-VGGT](https://neurips.cc/virtual/2026/poster/148613) | Adaptive computation | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148613) |
+| [XStreamVGGT](https://arxiv.org/abs/2601.01204) | Feature caching · Quantization | [JSID 2026](https://doi.org/10.1002/jsid.70086) |
+| [FrameVGGT](https://arxiv.org/abs/2603.07690) | KV cache compression | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/154230) |
+| [IncVGGT](https://openreview.net/forum?id=CezA1eLa1Y) | KV cache compression · View partitioning | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10010837) |
 | [InfiniteVGGT](https://arxiv.org/abs/2601.02281) | KV cache compression | [arXiv 2026](https://arxiv.org/abs/2601.02281) |
 | [OVGGT](https://arxiv.org/abs/2603.05959) | KV cache compression | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/3719) |
 | [RegVGGT](https://arxiv.org/abs/2609.23286) | KV cache compression | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/4644) |
@@ -217,7 +246,6 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [RAWATTA](https://arxiv.org/abs/2611.17629) | Quantization | [arXiv 2026](https://arxiv.org/abs/2611.17629) |
 | [TAPTQ](https://arxiv.org/abs/2602.01741) | Quantization | [arXiv 2026](https://arxiv.org/abs/2602.01741) |
 | [VersaQ-3D](https://arxiv.org/abs/2601.20317) | Quantization | [arXiv 2026](https://arxiv.org/abs/2601.20317) |
-| [GPA-VGGT](https://arxiv.org/abs/2610.37000) | Sparse attention | [WACV (accepted) 2027](https://arxiv.org/abs/2610.37000) |
 | [AVGGT](https://arxiv.org/abs/2512.02541) | Sparse attention · Layer and step skipping | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_AVGGT_Rethinking_Global_Attention_for_Accelerating_VGGT_CVPR_2026_paper.html) |
 | [BlazeVGGT](https://arxiv.org/abs/2610.29454) | Sparse attention | [arXiv 2026](https://arxiv.org/abs/2610.29454) |
 | [HeSS](https://arxiv.org/abs/2603.25336) | Sparse attention | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Kim_HeSS_Head_Sensitivity_Score_for_Sparsity_Redistribution_in_VGGT_CVPR_2026_paper.html) |
@@ -234,12 +262,10 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [RegimeVGGT](https://arxiv.org/abs/2606.18439) | Token pruning and merging · Sparse attention | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/155954) |
 | [Spark3R](https://arxiv.org/abs/2605.06270) | Token pruning and merging | [arXiv 2026](https://arxiv.org/abs/2605.06270) |
 | [DiversityVP](https://arxiv.org/abs/2607.01885) | View partitioning | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5571) |
-| [G3AR](https://arxiv.org/abs/2609.16603) | View partitioning | [SIGGRAPH Asia Technical Communications 2026](https://arxiv.org/abs/2609.16603) |
 | [LASER](https://arxiv.org/abs/2512.13680) | View partitioning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Ding_LASER_Layer-wise_Scale_Alignment_for_Training-Free_Streaming_4D_Reconstruction_CVPR_2026_paper.html) |
 | [RetrieveVGGT](https://arxiv.org/abs/2605.09644) | View partitioning · Feature caching | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150300) |
 | [S-VGGT](https://arxiv.org/abs/2603.17625) | View partitioning | [ICME 2026](https://arxiv.org/abs/2603.17625) |
 | [VGGT-Long](https://arxiv.org/abs/2507.16443) | View partitioning | [ICRA 2026](https://arxiv.org/abs/2507.16443) |
-| [SwiftVGGT](https://arxiv.org/abs/2511.18290) | View partitioning | [arXiv 2025](https://arxiv.org/abs/2511.18290) |
 
 #### MLLM
 
@@ -265,21 +291,31 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [CalibQuant](https://arxiv.org/abs/2502.14882) | Quantization · KV cache compression | [arXiv 2025](https://arxiv.org/abs/2502.14882) |
 | [VidKV](https://arxiv.org/abs/2503.16257) | Quantization · KV cache compression | [arXiv 2025](https://arxiv.org/abs/2503.16257) |
 | [MMInference](https://arxiv.org/abs/2504.16083) | Sparse attention | [ICML 2025](https://arxiv.org/abs/2504.16083) |
+| [SP²ec](https://arxiv.org/abs/2610.18735) | Speculative decoding | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150441) |
 | [SpecVLM (verifier-guided pruning)](https://arxiv.org/abs/2508.16201) | Speculative decoding · Token pruning and merging | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.366/) |
 | [PPE](https://arxiv.org/abs/2510.22936) | Token merging | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009775) |
 | [AnchorPrune](https://arxiv.org/abs/2607.07033) | Token pruning | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/4172) |
 | [ApET](https://arxiv.org/abs/2602.19870) | Token pruning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Ma_ApET_Approximation-Error_Guided_Token_Compression_for_Efficient_VLMs_CVPR_2026_paper.html) |
+| [BtsPruner](https://arxiv.org/abs/2611.04537) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2611.04537) |
+| [CLSE](https://arxiv.org/abs/2606.24165) | Token pruning | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/3609) |
 | [CoIn](https://openaccess.thecvf.com/content/CVPR2026/html/Du_CoIn_Coverage_and_Informativeness-Guided_Token_Reduction_for_Efficient_Large_Multimodal_CVPR_2026_paper.html) | Token pruning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Du_CoIn_Coverage_and_Informativeness-Guided_Token_Reduction_for_Efficient_Large_Multimodal_CVPR_2026_paper.html) |
+| [CoRePrune](https://arxiv.org/abs/2609.26484) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2609.26484) |
 | [CoverPrune](https://arxiv.org/abs/2608.13226) | Token pruning | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5259) |
+| [E2S-Pruner](https://arxiv.org/abs/2608.23253) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2608.23253) |
 | [FlashVLM](https://arxiv.org/abs/2512.20561) | Token pruning | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/4782) |
 | [HAWK](https://arxiv.org/abs/2604.07812) | Token pruning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhu_HAWK_Head_Importance-Aware_Visual_Token_Pruning_in_Multimodal_Models_CVPR_2026_paper.html) |
 | [IVC-Prune](https://arxiv.org/abs/2602.03060) | Token pruning | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10011579) |
 | [PruneSID](https://arxiv.org/abs/2603.09480) | Token pruning | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10008000) |
+| [SPIDER](https://arxiv.org/abs/2609.34977) | Token pruning · Layer skipping | [TPAMI 2026](https://doi.org/10.1109/TPAMI.2026.3734987) |
 | [SToP](https://arxiv.org/abs/2604.20937) | Token pruning | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5652) |
+| [SepPrune](https://arxiv.org/abs/2607.25818) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2607.25818) |
+| [S²Prune](https://arxiv.org/abs/2609.01224) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2609.01224) |
 | [TransPrune](https://arxiv.org/abs/2507.20630v1) | Token pruning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Li_TransPrune_Token_Transition_Pruning_for_Efficient_Large_Vision-Language_Model_CVPR_2026_paper.html) |
+| [Trend-aware Pruning](https://arxiv.org/abs/2607.28341) | Token pruning | [ACM MM 2026](https://doi.org/10.1145/3767308.3834978) |
 | [V²Drop](https://arxiv.org/pdf/2509.01552) | Token pruning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Variation-aware_Vision_Token_Dropping_for_Faster_Large_Vision-Language_Models_CVPR_2026_paper.html) |
 | [FEATHER](https://arxiv.org/pdf/2412.13180) | Token pruning | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Endo_Feather_the_Throttle_Revisiting_Visual_Token_Pruning_for_Vision-Language_Model_ICCV_2025_paper.html) |
 | [G-Search](https://arxiv.org/pdf/2412.00556) | Token pruning | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_Accelerating_Multimodal_Large_Language_Models_by_Searching_Optimal_Vision_Token_CVPR_2025_paper.html) |
+| [Script](https://arxiv.org/abs/2512.01949) | Token pruning | [TMLR 2025](https://dblp.org/rec/journals/tmlr/YangXPY25) |
 | [TopV](https://arxiv.org/pdf/2503.18278) | Token pruning | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Yang_TopV_Compatible_Token_Pruning_with_Inference_Time_Optimization_for_Fast_CVPR_2025_paper.html) |
 | [3DZip](https://arxiv.org/abs/2608.01185) | Token pruning and merging | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5396) |
 | [AgilePruner](https://arxiv.org/abs/2603.01236) | Token pruning and merging | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10011749) |
@@ -319,23 +355,30 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [SparseVILA](https://arxiv.org/abs/2510.17777) | Token pruning and merging · KV cache compression | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Khaki_SparseVILA_Decoupling_Visual_Sparsity_for_Efficient_VLM_Inference_ICCV_2025_paper.html) |
 | [SparseVLM](https://arxiv.org/abs/2410.04417) | Token pruning and merging · Dynamic routing | [ICML 2025](https://proceedings.mlr.press/v267/zhang25s.html) |
 | [ToSA](https://arxiv.org/abs/2506.20066) | Token pruning and merging | [IROS 2025](https://arxiv.org/abs/2506.20066) |
+| [TokenCarve](https://arxiv.org/abs/2503.10501) | Token pruning and merging | [arXiv 2025](https://arxiv.org/abs/2503.10501) |
 | [VFlowOpt](https://arxiv.org/abs/2508.05211) | Token pruning and merging | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Yang_VFlowOpt_A_Token_Pruning_Framework_for_LMMs_with_Visual_Information_ICCV_2025_paper.html) |
 | [VidCom2](https://arxiv.org/abs/2505.14454) | Token pruning and merging | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.98/) |
 | [VisPruner](https://arxiv.org/abs/2412.01818) | Token pruning and merging | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_Beyond_Text-Visual_Attention_Exploiting_Visual_Cues_for_Effective_Token_Pruning_ICCV_2025_paper.html) |
 | [VisionZip (plug-in)](https://arxiv.org/abs/2412.04467) | Token pruning and merging | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Yang_VisionZip_Longer_is_Better_but_Not_Necessary_in_Vision_Language_CVPR_2025_paper.html) |
 | [FastV](https://arxiv.org/abs/2403.06764) | Token pruning and merging | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10478_ECCV_2024_paper.php) |
 | [ATV-Pruning](https://arxiv.org/abs/2603.16001) | Weight pruning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Li_Mostly_Text_Smart_Visuals_Asymmetric_Text-Visual_Pruning_for_Large_Vision-Language_CVPR_2026_paper.html) |
+| [MAEP](https://arxiv.org/abs/2611.05927) | Weight pruning | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/148334) |
+| [PORTA](https://arxiv.org/abs/2608.06901) | Weight pruning | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5854) |
 
 #### Video generation
 
 | Method | Technique | Publication |
 | --- | --- | --- |
 | [Spectral Progressive Diffusion](https://neurips.cc/virtual/2026/poster/151007) | Adaptive resolution | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/151007) |
+| [RhymeFlow](https://arxiv.org/abs/2606.06309) | Adaptive sampling | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5329) |
 | [ARCache](https://openaccess.thecvf.com/content/CVPR2026/html/Nan_Accelerating_Autoregressive_Video_Diffusion_via_History-Guided_Cache_and_Residual_Correction_CVPR_2026_paper.html) | Feature caching | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Nan_Accelerating_Autoregressive_Video_Diffusion_via_History-Guided_Cache_and_Residual_Correction_CVPR_2026_paper.html) |
 | [BWCache](https://arxiv.org/abs/2509.13789) | Feature caching | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10011445) |
 | [D2Cache](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_D2Cache_Second-Order_Delta_Caching_for_Higher_Video_Diffusion_Acceleration_CVPR_2026_paper.html) | Feature caching · Feature forecasting | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_D2Cache_Second-Order_Delta_Caching_for_Higher_Video_Diffusion_Acceleration_CVPR_2026_paper.html) |
 | [DiCache](https://arxiv.org/abs/2508.17356) | Feature caching | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10007759) |
+| [FlowCache](https://arxiv.org/abs/2602.10825) | Feature caching · KV cache compression | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10006788) |
 | [HetCache](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Accelerating_Diffusion-based_Video_Editing_via_Heterogeneous_Caching_Beyond_Full_Computing_CVPR_2026_paper.html) | Feature caching | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Accelerating_Diffusion-based_Video_Editing_via_Heterogeneous_Caching_Beyond_Full_Computing_CVPR_2026_paper.html) |
+| [MotionCache](https://arxiv.org/abs/2605.01725) | Feature caching | [ICML 2026](https://icml.cc/virtual/2026/poster/64709) |
+| [NaviCache](https://arxiv.org/abs/2606.26795) | Feature caching | [ICML 2026](https://icml.cc/virtual/2026/poster/63954) |
 | [WorldCache (content-aware caching)](https://arxiv.org/abs/2603.22286) | Feature caching | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5908) |
 | [WorldCache (heterogeneous tokens)](https://arxiv.org/abs/2603.06331) | Feature caching | [ICML 2026](https://arxiv.org/abs/2603.06331) |
 | [X-Cache](https://arxiv.org/abs/2604.20289) | Feature caching | [arXiv 2026](https://arxiv.org/abs/2604.20289) |
@@ -358,8 +401,10 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Video-Infinity](https://arxiv.org/abs/2406.16260) | Parallel inference · Efficient attention | [arXiv 2024](https://arxiv.org/abs/2406.16260) |
 | [xDiT](https://arxiv.org/abs/2411.01738) | Parallel inference | [arXiv 2024](https://arxiv.org/abs/2411.01738) |
 | [DVD-Quant](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3bd28dd5cc4e15f9e019da13cc0c4844-Abstract-Conference.html) | Quantization | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10011667) |
+| [CalibAtt](https://arxiv.org/abs/2603.05503) | Sparse attention | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/3436) |
 | [HyperVAttention](https://arxiv.org/abs/2607.03012) | Sparse attention | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/153122) |
 | [RAPID](https://openaccess.thecvf.com/content/CVPR2026/html/Lin_RAPID_Reusing_Attention_Sparsity_with_Inter-step_Adaptation_for_Efficient_Video_CVPR_2026_paper.html) | Sparse attention · Feature caching | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Lin_RAPID_Reusing_Attention_Sparsity_with_Inter-step_Adaptation_for_Efficient_Video_CVPR_2026_paper.html) |
+| [SVOO](https://arxiv.org/abs/2603.18636) | Sparse attention | [ICML 2026](https://icml.cc/virtual/2026/poster/61965) |
 | [AdaSpa](https://arxiv.org/abs/2502.21079) | Sparse attention | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Xia_Training-free_and_Adaptive_Sparse_Attention_for_Efficient_Long_Video_Generation_ICCV_2025_paper.html) |
 | [Radial Attention (base)](https://papers.neurips.cc/paper_files/paper/2025/hash/18a367688479c1b08b001584218a4443-Abstract-Conference.html) | Sparse attention | [NeurIPS 2025](https://papers.neurips.cc/paper_files/paper/2025/hash/18a367688479c1b08b001584218a4443-Abstract-Conference.html) |
 | [Sliding Tile Attention (base)](https://arxiv.org/abs/2502.04507) | Sparse attention | [ICML 2025](https://proceedings.mlr.press/v267/zhang25m.html) |
@@ -375,9 +420,21 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 
 | Method | Technique | Publication |
 | --- | --- | --- |
+| [FlashAttention-2](https://arxiv.org/abs/2307.08691) | Efficient attention | [ICLR 2024](https://iclr.cc/virtual/2024/poster/17889) |
+| [FlashAttention](https://arxiv.org/abs/2205.14135) | Efficient attention | [NeurIPS 2022](https://neurips.cc/virtual/2022/poster/54008) |
 | [H₂O](https://arxiv.org/abs/2306.14048) | Feature caching | [NeurIPS 2023](https://doi.org/10.52202/075280-1506) |
+| [PagedAttention](https://arxiv.org/abs/2309.06180) | Inference systems | [SOSP 2023](https://doi.org/10.1145/3600006.3613165) |
+| [SnapKV](https://arxiv.org/abs/2404.14469) | KV cache compression | [NeurIPS 2024](https://neurips.cc/virtual/2024/poster/93531) |
+| [StreamingLLM](https://arxiv.org/abs/2309.17453) | KV cache compression | [ICLR 2024](https://iclr.cc/virtual/2024/poster/18794) |
+| [Skeleton-of-Thought](https://arxiv.org/abs/2307.15337) | Parallel decoding | [ICLR 2024](https://iclr.cc/virtual/2024/poster/17880) |
+| [KIVI](https://arxiv.org/abs/2402.02750) | Quantization · KV cache compression | [ICML 2024](https://proceedings.mlr.press/v235/liu24bz.html) |
+| [KVQuant](https://arxiv.org/abs/2401.18079) | Quantization · KV cache compression | [NeurIPS 2024](https://neurips.cc/virtual/2024/poster/96936) |
+| [SqueezeLLM](https://arxiv.org/abs/2306.07629) | Quantization | [ICML 2024](https://proceedings.mlr.press/v235/kim24f.html) |
+| [GPTQ](https://arxiv.org/abs/2210.17323) | Quantization | [ICLR 2023](https://openreview.net/forum?id=tcbBPnfwxS) |
+| [SmoothQuant](https://arxiv.org/abs/2211.10438) | Quantization | [ICML 2023](https://proceedings.mlr.press/v202/xiao23c.html) |
 | [Draft & Verify](https://arxiv.org/abs/2309.08168) | Speculative decoding · Layer and step skipping | [ACL 2024](https://aclanthology.org/2024.acl-long.607/) |
 | [Lookahead Decoding](https://arxiv.org/abs/2402.02057) | Speculative decoding · Parallel decoding | [ICML 2024](https://proceedings.mlr.press/v235/fu24a.html) |
+| [Speculative decoding](https://arxiv.org/abs/2211.17192) | Speculative decoding | [ICML 2023](https://proceedings.mlr.press/v202/leviathan23a.html) |
 
 ## Training-required
 
@@ -389,44 +446,72 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | --- | --- | --- |
 | [Feature observers and controllers](https://arxiv.org/abs/2603.05487) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2603.05487) |
 | [RoboIRS](https://arxiv.org/abs/2610.04681) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2610.04681) |
+| [MPCoT](https://arxiv.org/abs/2606.06245) | Candidate verification | [arXiv 2026](https://arxiv.org/abs/2606.06245) |
 | [TapSampling](https://arxiv.org/abs/2605.25547) | Candidate verification | [ICML 2026](https://arxiv.org/abs/2605.25547) |
-| [VGAS](https://arxiv.org/abs/2602.07399) | Candidate verification | [arXiv 2026](https://arxiv.org/abs/2602.07399) |
+| [VGAS](https://arxiv.org/abs/2602.07399) | Candidate verification | [IJCAI 2026](https://www.ijcai.org/proceedings/2026/569) |
+| [VLA-ATTC](https://arxiv.org/abs/2605.01194) | Candidate verification | [ICML 2026](https://icml.cc/virtual/2026/poster/61157) |
 | [RoVer](https://arxiv.org/abs/2510.10975) | Candidate verification | [arXiv 2025](https://arxiv.org/abs/2510.10975) |
 | [RoboMonkey](https://arxiv.org/abs/2506.17811) | Candidate verification | [CoRL 2025](https://proceedings.mlr.press/v305/kwok25a.html) |
-| [MAP-VLA](https://arxiv.org/abs/2511.09516) | Retrieval-guided prompting | [arXiv 2025](https://arxiv.org/abs/2511.09516) |
+| [Verify, Act, Distill](https://arxiv.org/abs/2610.14885) | Distillation · Candidate verification | [arXiv 2026](https://arxiv.org/abs/2610.14885) |
+| [Align-Then-Steer](https://arxiv.org/abs/2509.02055) | Latent-noise steering | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009354) |
+| [UniSteer](https://arxiv.org/abs/2605.10821) | Latent-noise steering | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152531) |
+| [RL²-VLA](https://arxiv.org/abs/2607.26991) | Policy composition | [arXiv 2026](https://arxiv.org/abs/2607.26991) |
+| [MAP-VLA](https://arxiv.org/abs/2511.09516) | Retrieval-guided prompting | [ICRA 2026](https://doi.org/10.1109/icra57385.2026.11697046) |
+| [RA-VLA](https://arxiv.org/abs/2608.25585) | Retrieval-guided prompting | [ICML 2026](https://icml.cc/virtual/2026/poster/60980) |
 | [ProgressVLA](https://arxiv.org/abs/2603.27670) | Reward-guided sampling | [arXiv 2026](https://arxiv.org/abs/2603.27670) |
+| [TT-VLA](https://arxiv.org/abs/2601.06748) | Test-time adaptation | [ACL 2026](https://aclanthology.org/2026.acl-long.1863/) |
+| [TTT-VLA](https://arxiv.org/abs/2606.03127) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2606.03127) |
+| [T²VLA](https://arxiv.org/abs/2606.29892) | Test-time adaptation | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/3299) |
+| [VANE](https://arxiv.org/abs/2608.09448) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2608.09448) |
+| [EVOLVE-VLA](https://arxiv.org/abs/2512.14666) | Test-time adaptation | [arXiv 2025](https://arxiv.org/abs/2512.14666) |
+| [Dune](https://arxiv.org/abs/2611.25400) | Test-time optimization | [arXiv 2026](https://arxiv.org/abs/2611.25400) |
+| [Cairn](https://arxiv.org/abs/2611.34914) | Trajectory guidance | [arXiv 2026](https://arxiv.org/abs/2611.34914) |
+| [CAL-LBLP](https://arxiv.org/abs/2611.39337) | Value guidance / reranking | [arXiv 2026](https://arxiv.org/abs/2611.39337) |
 | [V-GPS](https://arxiv.org/abs/2410.13816) | Value guidance / reranking | [CoRL 2024](https://proceedings.mlr.press/v270/nakamoto25a.html) |
 | [ForeAct](https://arxiv.org/abs/2602.12322) | Visual foresight conditioning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_ForeAct_Steering_Your_VLA_with_Efficient_Visual_Foresight_Planning_CVPR_2026_paper.html) |
-| [SITCOM](https://arxiv.org/abs/2510.04041) | World-model planning | [arXiv 2025](https://arxiv.org/abs/2510.04041) |
 
 #### WAM
 
 | Method | Technique | Publication |
 | --- | --- | --- |
+| [RARE](https://arxiv.org/abs/2612.03768) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2612.03768) |
 | [WA-LQR](https://arxiv.org/abs/2607.14943) | Activation steering | [arXiv 2026](https://arxiv.org/abs/2607.14943) |
-| [WISE](https://arxiv.org/abs/2611.03585) | Candidate verification | [arXiv 2026](https://arxiv.org/abs/2611.03585) |
+| [Safe-Guard (WAtcher)](https://arxiv.org/abs/2611.34124) | Candidate verification | [arXiv 2026](https://arxiv.org/abs/2611.34124) |
 | [World-Coherent Decoding](https://arxiv.org/abs/2609.02159) | Candidate verification | [arXiv 2026](https://arxiv.org/abs/2609.02159) |
+| [CKT-WAM](https://arxiv.org/abs/2605.06247) | Distillation | [arXiv 2026](https://arxiv.org/abs/2605.06247) |
+| [MECo-WAM](https://arxiv.org/abs/2607.05468) | Distillation | [arXiv 2026](https://arxiv.org/abs/2607.05468) |
 | [LoRN](https://arxiv.org/abs/2611.23628) | Latent-noise steering | [arXiv 2026](https://arxiv.org/abs/2611.23628) |
+| [LoCo-WAM](https://arxiv.org/abs/2611.26853) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2611.26853) |
 | [WAM-TTT](https://arxiv.org/abs/2607.06988) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2607.06988) |
 | [SG-WAM](https://arxiv.org/abs/2608.08839) | Visual foresight conditioning | [arXiv 2026](https://arxiv.org/abs/2608.08839) |
+| [MA-WAM](https://arxiv.org/abs/2609.31281) | World-model planning | [arXiv 2026](https://arxiv.org/abs/2609.31281) |
 
 #### VGGT / 3D
 
 | Method | Technique | Publication |
 | --- | --- | --- |
+| [EventVGGT](https://arxiv.org/abs/2603.09385) | Distillation | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5713) |
+| [SFE-VGGT](https://arxiv.org/abs/2609.36929) | Distillation | [arXiv 2026](https://arxiv.org/abs/2609.36929) |
+| [PAGE-4D](https://openreview.net/forum?id=Nfmzp5PBzr) | Geometry-guided attention | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009841) |
+| [Co-VGGT](https://eccv.ecva.net/virtual/2026/poster/5911) | Loop-closure verification | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5911) |
+| [StereoVGGT](https://arxiv.org/abs/2603.29368) | Model composition | [arXiv 2026](https://arxiv.org/abs/2603.29368) |
 | [AdaVGGT](https://arxiv.org/abs/2612.03732) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2612.03732) |
 | [RayTun3R](https://arxiv.org/abs/2607.02711) | Test-time adaptation | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/151667) |
 | [Self-Geometry](https://arxiv.org/abs/2608.10708) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2608.10708) |
-| [VGGT-Align](https://arxiv.org/abs/2608.15260) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2608.15260) |
+| [VGGT-Align](https://arxiv.org/abs/2608.15260) | Test-time adaptation | [ACM MM 2026](https://doi.org/10.1145/3767308.3836543) |
 | [VGGT-Long++](https://arxiv.org/abs/2611.41137) | Test-time adaptation | [arXiv 2026](https://arxiv.org/abs/2611.41137) |
+| [StreamTTO](https://arxiv.org/abs/2603.01765) | Test-time optimization | [arXiv 2026](https://arxiv.org/abs/2603.01765) |
 | [Test3R](https://arxiv.org/abs/2506.13750) | Test-time optimization | [NeurIPS 2025](https://doi.org/10.52202/085713-3360) |
 
 #### MLLM
 
 | Method | Technique | Publication |
 | --- | --- | --- |
+| [AutoSteer](https://arxiv.org/abs/2507.13255) | Activation steering | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.41/) |
 | [AVIS](https://arxiv.org/abs/2606.11576) | Adaptive self-consistency | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/150182) |
-| [DAC](https://arxiv.org/abs/2502.01969) | Attention intervention | [arXiv 2025](https://arxiv.org/abs/2502.01969) |
+| [Dynamic Attention Calibration](https://arxiv.org/abs/2502.01969) | Attention intervention | [arXiv 2025](https://arxiv.org/abs/2502.01969) |
+| [Decoupling Contrastive Decoding](https://arxiv.org/abs/2504.08809) | Contrastive decoding | [NeurIPS 2025](https://neurips.cc/virtual/2025/poster/118235) |
+| [TTAdapt](https://arxiv.org/abs/2510.03574) | Test-time adaptation | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10007164) |
 
 ### Acceleration
 
@@ -442,7 +527,8 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [FASTER](https://arxiv.org/abs/2603.19199) | Adaptive sampling · Asynchronous execution | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/156001) |
 | [FiS-VLA](https://arxiv.org/abs/2506.01953) | Asynchronous execution | [arXiv 2025](https://arxiv.org/abs/2506.01953) |
 | [Fast-ThinkAct](https://arxiv.org/abs/2601.09708) | Distillation · Latent reasoning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Fast-ThinkAct_Efficient_Vision-Language-Action_Reasoning_via_Verbalizable_Latent_Planning_CVPR_2026_paper.html) |
-| [Shallow-π](https://arxiv.org/abs/2601.20262) | Distillation · Layer skipping | [arXiv 2026](https://arxiv.org/abs/2601.20262) |
+| [Hidden-state recovery for pruned VLAs](https://arxiv.org/abs/2609.19579) | Distillation · Layer skipping | [arXiv 2026](https://arxiv.org/abs/2609.19579) |
+| [Shallow-π](https://arxiv.org/abs/2601.20262) | Distillation · Layer skipping | [IROS 2026](https://doi.org/10.1109/IROS61738.2026.11776376) |
 | [SnapFlow](https://arxiv.org/abs/2604.05656) | Distillation · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2604.05656) |
 | [ActDistill](https://arxiv.org/abs/2511.18082) | Distillation | [arXiv 2025](https://arxiv.org/abs/2511.18082) |
 | [SP-VLA](https://arxiv.org/abs/2506.12723) | Dynamic routing · Token pruning | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009455) |
@@ -451,15 +537,15 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [DeeR-VLA](https://arxiv.org/abs/2411.02359) | Early exit | [NeurIPS 2024](https://neurips.cc/virtual/2024/poster/95242) |
 | [MambaAct](https://arxiv.org/abs/2610.22951) | Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2610.22951) |
 | [TurboVLA](https://arxiv.org/abs/2607.27205) | Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2607.27205) |
+| [VLA-Adapter](https://arxiv.org/abs/2509.09372) | Efficient architecture | [AAAI 2026](https://doi.org/10.1609/aaai.v40i22.38931) |
 | [HyperVLA](https://arxiv.org/abs/2510.04898) | Efficient architecture | [arXiv 2025](https://arxiv.org/abs/2510.04898) |
 | [SmolVLA](https://arxiv.org/abs/2506.01844) | Efficient architecture · Asynchronous execution | [arXiv 2025](https://arxiv.org/abs/2506.01844) |
-| [VLA-Adapter](https://arxiv.org/abs/2509.09372) | Efficient architecture | [arXiv 2025](https://arxiv.org/abs/2509.09372) |
-| [TinyVLA](https://arxiv.org/abs/2409.12514) | Efficient architecture | [arXiv 2024](https://arxiv.org/abs/2409.12514) |
+| [TinyVLA](https://arxiv.org/abs/2409.12514) | Efficient architecture | [IEEE RA-L 2025](https://doi.org/10.1109/LRA.2025.3544909) |
 | [Learnable Adaptive Caching](https://arxiv.org/abs/2602.00686) | Feature caching · Dynamic routing | [arXiv 2026](https://arxiv.org/abs/2602.00686) |
-| [CF-VLA](https://arxiv.org/abs/2604.24622) | Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2604.24622) |
+| [CF-VLA](https://arxiv.org/abs/2604.24622) | Few-step sampling | [ACM MM 2026](https://doi.org/10.1145/3767308.3836126) |
 | [One-Step VLA (noise-biased training)](https://arxiv.org/abs/2606.05737) | Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2606.05737) |
+| [KV-Efficient VLA](https://arxiv.org/abs/2509.21354) | KV cache compression | [arXiv 2025](https://arxiv.org/abs/2509.21354) |
 | [Efficient Embodied Reasoning](https://arxiv.org/abs/2505.08243) | Latent reasoning | [CoRL 2025](https://proceedings.mlr.press/v305/chen25a.html) |
-| [DySL-VLA](https://arxiv.org/abs/2602.22896) | Layer skipping · Distillation | [DAC 2026](https://arxiv.org/abs/2602.22896) |
 | [MoLe-VLA](https://arxiv.org/abs/2503.20384) | Layer skipping | [AAAI 2026](https://doi.org/10.1609/aaai.v40i22.38945) |
 | [FLOWER](https://arxiv.org/abs/2509.04996) | Layer skipping · Efficient architecture | [CoRL 2025](https://arxiv.org/abs/2509.04996) |
 | [BlockVLA](https://arxiv.org/abs/2605.13382) | Parallel decoding · KV caching | [arXiv 2026](https://arxiv.org/abs/2605.13382) |
@@ -469,13 +555,17 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Two Bits per Weight, One Demo per Task](https://arxiv.org/abs/2611.41603) | Quantization · Distillation | [arXiv 2026](https://arxiv.org/abs/2611.41603) |
 | [BitVLA](https://arxiv.org/abs/2506.07530) | Quantization · Distillation | [arXiv 2025](https://arxiv.org/abs/2506.07530) |
 | [SARA-RT](https://arxiv.org/abs/2312.01990) | Sparse attention | [ICRA 2024](https://doi.org/10.1109/icra57147.2024.10611597) |
+| [TrailBlazer-R](https://arxiv.org/abs/2611.36064) | Speculative decoding | [arXiv 2026](https://arxiv.org/abs/2611.36064) |
 | [Trailblazer](https://arxiv.org/abs/2612.01806) | Speculative decoding | [arXiv 2026](https://arxiv.org/abs/2612.01806) |
+| [VSpark](https://arxiv.org/abs/2611.22666) | Speculative decoding | [arXiv 2026](https://arxiv.org/abs/2611.22666) |
 | [Spec-VLA](https://arxiv.org/abs/2507.22424) | Speculative decoding | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1367/) |
 | [Compressor-VLA](https://arxiv.org/abs/2511.18950) | Token merging | [arXiv 2025](https://arxiv.org/abs/2511.18950) |
+| [APS-VLA](https://arxiv.org/abs/2611.13030) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2611.13030) |
 | [BFA++](https://arxiv.org/abs/2602.20566) | Token pruning | [IEEE RA-L 2026](https://doi.org/10.1109/lra.2026.3673974) |
 | [GridS](https://arxiv.org/abs/2605.11817) | Token pruning | [ICML 2026](https://icml.cc/virtual/2026/poster/65010) |
 | [POKE](https://arxiv.org/abs/2611.21033) | Token pruning · Distillation | [arXiv 2026](https://arxiv.org/abs/2611.21033) |
 | [SemanticVLA](https://arxiv.org/abs/2511.10518) | Token pruning | [AAAI 2026](https://doi.org/10.1609/aaai.v40i22.38904) |
+| [VLA-ACL](https://arxiv.org/abs/2610.08133) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2610.08133) |
 | [CogVLA](https://arxiv.org/abs/2508.21046) | Token pruning · Parallel decoding | [NeurIPS 2025](https://arxiv.org/abs/2508.21046) |
 | [LightVLA](https://arxiv.org/abs/2509.12594) | Token pruning and merging | [ICRA 2026](https://github.com/LiAutoAD/LightVLA) |
 | [SPAR](https://arxiv.org/abs/2610.26487) | Weight pruning | [arXiv 2026](https://arxiv.org/abs/2610.26487) |
@@ -491,7 +581,9 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [FlexWAM](https://arxiv.org/abs/2611.30024) | Adaptive computation | [arXiv 2026](https://arxiv.org/abs/2611.30024) |
 | [TempoWAM](https://arxiv.org/abs/2608.09492) | Adaptive computation | [arXiv 2026](https://arxiv.org/abs/2608.09492) |
 | [AHA-WAM](https://arxiv.org/abs/2606.09811) | Asynchronous execution · KV caching | [arXiv 2026](https://arxiv.org/abs/2606.09811) |
+| [Asynchronous WAM execution (prefix conditioning)](https://arxiv.org/abs/2608.01880) | Asynchronous execution | [arXiv 2026](https://arxiv.org/abs/2608.01880) |
 | [DualWAM](https://arxiv.org/abs/2609.24868) | Asynchronous execution | [arXiv 2026](https://arxiv.org/abs/2609.24868) |
+| [GlanceWAM](https://arxiv.org/abs/2608.23927) | Asynchronous execution | [arXiv 2026](https://arxiv.org/abs/2608.23927) |
 | [Rolling-WAM](https://arxiv.org/abs/2609.30247) | Asynchronous execution · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2609.30247) |
 | [X-WAM](https://arxiv.org/abs/2604.26694) | Asynchronous execution · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2604.26694) |
 | [Anchored Path Matching](https://arxiv.org/abs/2611.22592) | Distillation · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2611.22592) |
@@ -512,9 +604,9 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [FlowPilot](https://arxiv.org/abs/2608.00635) | Efficient architecture · Latent world modeling | [IEEE RA-L 2026](https://arxiv.org/abs/2608.00635) |
 | [Light-WAM](https://arxiv.org/abs/2606.08242) | Efficient architecture · Parallel decoding | [arXiv 2026](https://arxiv.org/abs/2606.08242) |
 | [Metis](https://arxiv.org/abs/2606.15869) | Efficient architecture · Latent world modeling | [arXiv 2026](https://arxiv.org/abs/2606.15869) |
-| [Parvulus](https://arxiv.org/abs/2611.37870) | Efficient architecture | [CoRL Workshop (The Action Gap) 2026](https://arxiv.org/abs/2611.37870) |
 | [TurboWAM](https://arxiv.org/abs/2610.33941) | Efficient architecture · Adaptive computation | [arXiv 2026](https://arxiv.org/abs/2610.33941) |
 | [1Step-WAM](https://arxiv.org/abs/2610.15625) | Few-step sampling · Parallel decoding | [arXiv 2026](https://arxiv.org/abs/2610.15625) |
+| [Simple-WAM](https://arxiv.org/abs/2609.34981) | Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2609.34981) |
 | [VITA-WAM](https://arxiv.org/abs/2611.31195) | Few-step sampling · Latent world modeling | [arXiv 2026](https://arxiv.org/abs/2611.31195) |
 | [ImageWAM](https://arxiv.org/abs/2606.19531) | KV caching · Latent world modeling | [arXiv 2026](https://arxiv.org/abs/2606.19531) |
 | [DINO-WAM](https://arxiv.org/abs/2611.41489) | Latent world modeling · Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2611.41489) |
@@ -523,6 +615,7 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [LAWA](https://arxiv.org/abs/2608.24882) | Latent world modeling | [arXiv 2026](https://arxiv.org/abs/2608.24882) |
 | [La-JEPA](https://arxiv.org/abs/2611.08156) | Latent world modeling · Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2611.08156) |
 | [LaWAM](https://arxiv.org/abs/2606.15768) | Latent world modeling | [CoRL 2026](https://arxiv.org/abs/2606.15768) |
+| [MoWAM](https://arxiv.org/abs/2609.20709) | Latent world modeling | [arXiv 2026](https://arxiv.org/abs/2609.20709) |
 | [SV-WAM](https://arxiv.org/abs/2609.03602) | Latent world modeling · Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2609.03602) |
 | [WAM4D](https://arxiv.org/abs/2606.14048) | Latent world modeling · Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2606.14048) |
 | [iWAM](https://arxiv.org/abs/2611.33141) | Latent world modeling · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2611.33141) |
@@ -532,6 +625,7 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [SANA-Robot](https://arxiv.org/abs/2611.28943) | Memory compression · Asynchronous execution | [arXiv 2026](https://arxiv.org/abs/2611.28943) |
 | [SReWAM](https://arxiv.org/abs/2611.36798) | Memory compression · Test-time optimization | [arXiv 2026](https://arxiv.org/abs/2611.36798) |
 | [Streaming visual memory](https://arxiv.org/abs/2611.40433) | Memory compression · KV caching | [arXiv 2026](https://arxiv.org/abs/2611.40433) |
+| [SteerQuant](https://arxiv.org/abs/2609.39056) | Quantization | [arXiv 2026](https://arxiv.org/abs/2609.39056) |
 | [SpecWAM](https://arxiv.org/abs/2612.05210) | Speculative inference · Distillation | [arXiv 2026](https://arxiv.org/abs/2612.05210) |
 
 #### VGGT / 3D
@@ -556,8 +650,11 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [QuantStream3D](https://arxiv.org/abs/2611.27901) | Quantization | [arXiv 2026](https://arxiv.org/abs/2611.27901) |
 | [LinearVGGT](https://arxiv.org/abs/2611.33650) | Recurrent memory | [arXiv 2026](https://arxiv.org/abs/2611.33650) |
 | [Mamba-VGGT](https://arxiv.org/abs/2605.17478) | Recurrent memory | [arXiv 2026](https://arxiv.org/abs/2605.17478) |
+| [ZipMap](https://arxiv.org/abs/2603.04385) | Recurrent memory | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Jin_ZipMap_Linear-Time_Stateful_3D_Reconstruction_via_Test-Time_Training_CVPR_2026_paper.html) |
 | [CUT3R](https://arxiv.org/abs/2501.12387) | Recurrent memory | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025_paper.html) |
+| [Point3R](https://openreview.net/forum?id=yk1iqV9Etr) | Recurrent memory | [NeurIPS 2025](https://neurips.cc/virtual/2025/poster/115114) |
 | [Calibrated BC attention](https://arxiv.org/abs/2610.09274) | Sparse attention | [IJCNN 2026](https://arxiv.org/abs/2610.09274) |
+| [LoG-VGGT](https://arxiv.org/abs/2609.21437) | Sparse attention | [arXiv 2026](https://arxiv.org/abs/2609.21437) |
 | [TurboVGGT](https://arxiv.org/abs/2605.14315) | Sparse attention | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/151960) |
 | [VGG-T³](https://arxiv.org/abs/2602.23361) | Test-time optimization | [CVPR 2026](https://arxiv.org/abs/2602.23361) |
 | [PrePARE (PaceVGGT)](https://arxiv.org/abs/2605.08371) | Token pruning | [arXiv 2026](https://arxiv.org/abs/2605.08371) |
@@ -586,10 +683,14 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [LLaMA-VID](https://arxiv.org/abs/2311.17043) | Learned visual projection | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/6290_ECCV_2024_paper.php) |
 | [BLIP-2](https://proceedings.mlr.press/v202/li23q.html) | Learned visual projection | [ICML 2023](https://proceedings.mlr.press/v202/li23q.html) |
 | [VideoNSA](https://arxiv.org/abs/2510.02295) | Sparse attention | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10006481) |
+| [LinearSpec](https://arxiv.org/abs/2612.02985) | Speculative decoding | [arXiv 2026](https://arxiv.org/abs/2612.02985) |
+| [MMFlash](https://arxiv.org/abs/2611.18482) | Speculative decoding | [arXiv 2026](https://arxiv.org/abs/2611.18482) |
 | [MSD](https://arxiv.org/abs/2505.14260) | Speculative decoding | [arXiv 2025](https://arxiv.org/abs/2505.14260) |
 | [SpecFLASH](https://arxiv.org/abs/2505.12728) | Speculative decoding | [arXiv 2025](https://arxiv.org/abs/2505.12728) |
 | [SpecVLM (elastic compressor)](https://arxiv.org/abs/2509.11815) | Speculative decoding | [arXiv 2025](https://arxiv.org/abs/2509.11815) |
 | [ViSpec](https://arxiv.org/abs/2509.15235) | Speculative decoding · Learned visual projection | [NeurIPS 2025](https://neurips.cc/virtual/2025/poster/115277) |
+| [HTC-VLM](https://arxiv.org/abs/2512.08240) | Token compression | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Hybrid_Token_Compression_for_Vision-Language_Models_CVPR_2026_paper.html) |
+| [DiFiT](https://arxiv.org/abs/2611.15069) | Token pruning · Distillation | [arXiv 2026](https://arxiv.org/abs/2611.15069) |
 | [FocusUI](https://arxiv.org/abs/2601.03928) | Token pruning | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Ouyang_FocusUI_Efficient_UI_Grounding_via_Position-Preserving_Visual_Token_Selection_CVPR_2026_paper.html) |
 | [LearnPruner](https://arxiv.org/abs/2604.23950) | Token pruning | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10010731) |
 | [DUET-VLM](https://arxiv.org/abs/2602.18846) | Token pruning and merging | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Singh_DUET-VLM_Dual_stage_Unified_Efficient_Token_reduction_for_VLM_Training_CVPR_2026_paper.html) |
@@ -598,6 +699,8 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [ATP-LLaVA](https://openaccess.thecvf.com/content/CVPR2025/html/Ye_ATP-LLaVA_Adaptive_Token_Pruning_for_Large_Vision_Language_Models_CVPR_2025_paper.html) | Token pruning and merging | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Ye_ATP-LLaVA_Adaptive_Token_Pruning_for_Large_Vision_Language_Models_CVPR_2025_paper.html) |
 | [LLaVA-Mini](https://arxiv.org/abs/2501.03895) | Token pruning and merging · Efficient architecture | [ICLR 2025](https://arxiv.org/abs/2501.03895) |
 | [TokenPacker](https://arxiv.org/abs/2407.02392) | Token pruning and merging · Efficient architecture | [IJCV 2025](https://doi.org/10.1007/s11263-025-02491-7) |
+| [EfficientLLaVA](https://arxiv.org/abs/2503.15369) | Weight pruning | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Liang_EfficientLLaVA_Generalizable_Auto-Pruning_for_Large_Vision-language_Models_CVPR_2025_paper.html) |
+| [UPop](https://arxiv.org/abs/2301.13741) | Weight pruning | [ICML 2023](https://proceedings.mlr.press/v202/shi23e.html) |
 
 #### Video generation
 
@@ -605,12 +708,16 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | --- | --- | --- |
 | [Adaptive Video Distillation](https://arxiv.org/abs/2603.21864) | Distillation · Few-step sampling | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/You_Adaptive_Video_Distillation_Mitigating_Oversaturation_and_Temporal_Collapse_in_Few-Step_CVPR_2026_paper.html) |
 | [AnyFlow](https://arxiv.org/abs/2605.13724) | Distillation · Few-step sampling | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5144) |
+| [BLADE](https://arxiv.org/abs/2508.10774) | Distillation · Sparse attention | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009809) |
 | [Causal Forcing](https://arxiv.org/abs/2602.02214) | Distillation · Efficient architecture | [ICML 2026](https://icml.cc/virtual/2026/poster/65646) |
+| [Diagonal Distillation](https://arxiv.org/abs/2603.09488) | Distillation | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10009003) |
 | [FlashMotion](https://openaccess.thecvf.com/content/CVPR2026/html/Li_FlashMotion_Few-Step_Controllable_Video_Generation_with_Trajectory_Guidance_CVPR_2026_paper.html) | Distillation · Few-step sampling | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Li_FlashMotion_Few-Step_Controllable_Video_Generation_with_Trajectory_Guidance_CVPR_2026_paper.html) |
 | [Phased DMD](https://arxiv.org/abs/2510.27684) | Distillation · Few-step sampling | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Fan_Phased_DMD_Few-step_Distribution_Matching_Distillation_via_Score_Matching_within_CVPR_2026_paper.html) |
 | [Reward Forcing](https://arxiv.org/abs/2512.04678) | Distillation · KV caching | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Lu_Reward_Forcing_Efficient_Streaming_Video_Generation_with_Rewarded_Distribution_Matching_CVPR_2026_paper.html) |
 | [Rolling Forcing](https://arxiv.org/abs/2509.25161) | Distillation · KV caching · Step reduction | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10010326) |
+| [SGMD](https://arxiv.org/abs/2605.30116) | Distillation | [ICML 2026](https://icml.cc/virtual/2026/poster/61821) |
 | [StreamDiT](https://openaccess.thecvf.com/content/CVPR2026/html/Kodaira_StreamDiT_Real-Time_Streaming_Text-to-Video_Generation_CVPR_2026_paper.html) | Distillation · Parallel inference | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Kodaira_StreamDiT_Real-Time_Streaming_Text-to-Video_Generation_CVPR_2026_paper.html) |
+| [Transition Matching Distillation](https://arxiv.org/abs/2601.09881) | Distillation | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Nie_Transition_Matching_Distillation_for_Fast_Video_Generation_CVPR_2026_paper.html) |
 | [VDOT](https://arxiv.org/abs/2512.06802) | Distillation · Few-step sampling | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_VDOT_Efficient_Unified_Video_Creation_via_Optimal_Transport_Distillation_CVPR_2026_paper.html) |
 | [Adversarial Post-Training](https://proceedings.mlr.press/v267/lin25m.html) | Distillation · Few-step sampling | [ICML 2025](https://proceedings.mlr.press/v267/lin25m.html) |
 | [CausVid](https://arxiv.org/abs/2412.07772) | Distillation · Efficient architecture | [CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Yin_From_Slow_Bidirectional_to_Fast_Autoregressive_Video_Diffusion_Models_CVPR_2025_paper.html) |
@@ -621,7 +728,7 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Turbo2K](https://openaccess.thecvf.com/content/ICCV2025/html/Ren_Turbo2K_Towards_Ultra-Efficient_and_High-Quality_2K_Video_Synthesis_ICCV_2025_paper.html) | Distillation · Latent compression | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Ren_Turbo2K_Towards_Ultra-Efficient_and_High-Quality_2K_Video_Synthesis_ICCV_2025_paper.html) |
 | [TurboDiffusion](https://arxiv.org/abs/2512.16093) | Distillation · Sparse attention · Quantization | [arXiv 2025](https://arxiv.org/abs/2512.16093) |
 | [V.I.P.](https://arxiv.org/abs/2508.03254) | Distillation · Model pruning | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Kim_V.I.P.__Iterative_Online_Preference_Distillation_for_Efficient_Video_Diffusion_ICCV_2025_paper.html) |
-| [AnimateLCM](https://arxiv.org/abs/2402.00769) | Distillation · Step reduction | [SIGGRAPH Asia Technical Communications 2024](https://arxiv.org/abs/2402.00769) |
+| [Motion Consistency Model](https://arxiv.org/abs/2406.06890) | Distillation | [NeurIPS 2024](https://neurips.cc/virtual/2024/poster/95405) |
 | [T2V-Turbo](https://arxiv.org/abs/2405.18750) | Distillation · Step reduction | [NeurIPS 2024](https://neurips.cc/virtual/2024/poster/96616) |
 | [VideoLCM](https://arxiv.org/abs/2312.09109) | Distillation · Step reduction | [arXiv 2023](https://arxiv.org/abs/2312.09109) |
 | [M4V](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_M4V_Multimodal_Mamba_for_Efficient_Text-to-Video_Generation_CVPR_2026_paper.html) | Efficient architecture | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_M4V_Multimodal_Mamba_for_Efficient_Text-to-Video_Generation_CVPR_2026_paper.html) |
@@ -631,7 +738,7 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [LinVideo](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_LinVideo_A_Post-Training_Framework_towards_On_Attention_in_Efficient_Video_CVPR_2026_paper.html) | Efficient attention · Distillation | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_LinVideo_A_Post-Training_Framework_towards_On_Attention_in_Efficient_Video_CVPR_2026_paper.html) |
 | [DisCa](https://arxiv.org/abs/2602.05449) | Feature caching · Distillation | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zou_DisCa_Accelerating_Video_Diffusion_Transformers_with_Distillation-Compatible_Learnable_Feature_Caching_CVPR_2026_paper.html) |
 | [VideoMLA](https://arxiv.org/abs/2605.30351) | KV caching · Efficient architecture | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/153411) |
-| [Helios](https://arxiv.org/abs/2603.04379) | Latent compression · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2603.04379) |
+| [Helios](https://arxiv.org/abs/2603.04379) | Latent compression · Few-step sampling | [TPAMI 2026](https://doi.org/10.1109/tpami.2026.3750238) |
 | [LTX-Video](https://arxiv.org/abs/2501.00103) | Latent compression · Efficient architecture | [arXiv 2025](https://arxiv.org/abs/2501.00103) |
 | [MobileVD](https://openaccess.thecvf.com/content/ICCV2025/html/Yahia_Mobile_Video_Diffusion_ICCV_2025_paper.html) | Model pruning · Distillation | [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Yahia_Mobile_Video_Diffusion_ICCV_2025_paper.html) |
 | [Pyramid Flow](https://arxiv.org/abs/2410.05954) | Progressive resolution · Efficient architecture | [ICLR 2025](https://iclr.cc/virtual/2025/poster/30909) |
@@ -657,9 +764,11 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 
 | Method | Technique | Publication |
 | --- | --- | --- |
+| [Dynamic Memory Compression](https://arxiv.org/abs/2403.09636) | KV cache compression | [ICML 2024](https://proceedings.mlr.press/v235/nawrot24a.html) |
 | [LayerSkip](https://arxiv.org/abs/2404.16710) | Layer and step skipping · Speculative decoding | [ACL 2024](https://aclanthology.org/2024.acl-long.681/) |
 | [EAGLE](https://arxiv.org/abs/2401.15077) | Speculative decoding | [ICML 2024](https://proceedings.mlr.press/v235/li24bt.html) |
 | [Medusa](https://arxiv.org/abs/2401.10774) | Speculative decoding · Parallel decoding | [ICML 2024](https://proceedings.mlr.press/v235/cai24b.html) |
+| [LLM-Pruner](https://arxiv.org/abs/2305.11627) | Weight pruning | [NeurIPS 2023](https://neurips.cc/virtual/2023/poster/72074) |
 
 ## Contributing
 
