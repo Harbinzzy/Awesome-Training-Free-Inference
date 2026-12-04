@@ -1,0 +1,281 @@
+[
+  {
+    "family": "WAM",
+    "title": "Cosmos Policy · LIBERO",
+    "protocol": "NVIDIA A40 · 四个任务套件 · 端到端策略查询",
+    "source": "https://arxiv.org/html/2610.17141#S4.T1",
+    "columns": [
+      "加速比 ↑",
+      "成功率 (%) ↑",
+      "时延 (s) ↓"
+    ],
+    "rows": [
+      [
+        "MARS (Speed)",
+        "4.00",
+        "97.42",
+        "0.3498"
+      ],
+      [
+        "MARS (Acc.)",
+        "3.17",
+        "98.12",
+        "0.4414"
+      ],
+      [
+        "C³ache*",
+        "2.24",
+        "97.20",
+        "0.6256"
+      ],
+      [
+        "DiCache",
+        "1.69",
+        "98.25",
+        "0.8273"
+      ],
+      [
+        "X-Cache*",
+        "1.17",
+        "98.00",
+        "1.2017"
+      ],
+      [
+        "Cosmos Policy",
+        "1.00",
+        "98.05",
+        "1.4001"
+      ]
+    ],
+    "note": "三次随机种子取均值。C³ache* 和 X-Cache* 为 MARS 作者复现。成功率是四个任务套件的平均值。"
+  },
+  {
+    "family": "WAM",
+    "title": "Cosmos Policy · LIBERO-PRO",
+    "protocol": "NVIDIA A40 · 四个扰动任务套件 · 端到端策略查询",
+    "source": "https://arxiv.org/html/2610.17141#S4.T1",
+    "columns": [
+      "加速比 ↑",
+      "成功率 (%) ↑",
+      "时延 (s) ↓"
+    ],
+    "rows": [
+      [
+        "MARS (Speed)",
+        "3.94",
+        "45.53",
+        "0.3564"
+      ],
+      [
+        "MARS (Acc.)",
+        "3.08",
+        "45.72",
+        "0.4558"
+      ],
+      [
+        "C³ache*",
+        "2.26",
+        "44.62",
+        "0.6222"
+      ],
+      [
+        "DiCache",
+        "1.68",
+        "45.80",
+        "0.8347"
+      ],
+      [
+        "X-Cache*",
+        "1.22",
+        "45.52",
+        "1.1549"
+      ],
+      [
+        "Cosmos Policy",
+        "1.00",
+        "45.63",
+        "1.4044"
+      ]
+    ],
+    "note": "三次随机种子取均值。C³ache* 和 X-Cache* 为 MARS 作者复现。成功率是四个任务套件的平均值。"
+  },
+  {
+    "family": "VLA",
+    "title": "OpenVLA · LIBERO-Long",
+    "protocol": "NVIDIA A100 · 单张 224 × 224 外部相机图像 + 语言指令 · 100 次查询",
+    "source": "https://arxiv.org/html/2502.19645#S5.T2",
+    "columns": [
+      "动作吞吐 (Hz) ↑",
+      "单次查询 (s) ↓",
+      "Long 成功率 (%) ↑"
+    ],
+    "rows": [
+      [
+        "PD + AC + Cont-L1",
+        "109.7",
+        "0.0729",
+        "90.7"
+      ],
+      [
+        "PD + AC",
+        "108.8",
+        "0.0735",
+        "86.5"
+      ],
+      [
+        "PD + AC + Diffusion (5 步)",
+        "35.1",
+        "0.2279",
+        "90.0"
+      ],
+      [
+        "PD + AC + Diffusion (50 步)",
+        "4.2",
+        "1.9070",
+        "91.1"
+      ],
+      [
+        "OpenVLA",
+        "4.2",
+        "0.2396",
+        "53.7"
+      ]
+    ],
+    "note": "表 II 的单视角配置。PD 为并行解码，AC 的动作块长为 8。吞吐量按动作步计算，时延按一次查询计算。"
+  },
+  {
+    "family": "MLLM",
+    "title": "LLaVA-7B · 视觉 token 压缩",
+    "protocol": "单张 A100 80GB · 576 token 基线 · 压缩方法保留 192 token",
+    "source": "https://arxiv.org/html/2410.04417#S4.T1",
+    "columns": [
+      "相对基线质量 (%) ↑",
+      "时延 (ms) ↓",
+      "FLOPs (T) ↓"
+    ],
+    "rows": [
+      [
+        "LLaVA (576 token)",
+        "100.0",
+        "57.82",
+        "4.62"
+      ],
+      [
+        "SparseVLM",
+        "99.1",
+        "36.50",
+        "2.14"
+      ],
+      [
+        "PDrop",
+        "95.9",
+        "36.74",
+        "2.03"
+      ],
+      [
+        "ToMe",
+        "88.9",
+        "34.06",
+        "2.05"
+      ],
+      [
+        "FastV",
+        "87.9",
+        "34.87",
+        "2.11"
+      ]
+    ],
+    "note": "质量使用原表八项理解任务相对基线的平均保留率。100 表示各任务归一化后的基准水平。"
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "VGGT · ScanNet-50",
+    "protocol": "单张 A800 80 GiB · 每场景 500 张输入 · 点云重建",
+    "source": "https://arxiv.org/html/2509.02560#S4.T2",
+    "columns": [
+      "用时 (s) ↓",
+      "Chamfer 距离 ↓"
+    ],
+    "rows": [
+      [
+        "FastVGGT",
+        "55.2",
+        "0.411"
+      ],
+      [
+        "VGGT*",
+        "177.5",
+        "0.420"
+      ]
+    ],
+    "note": "摘录表 2 的 500 视图列。VGGT* 沿用作者对对照实现的命名；Chamfer 距离越低表示几何误差越小。"
+  },
+  {
+    "family": "视频生成",
+    "title": "Open-Sora 1.2 · VBench",
+    "protocol": "NVIDIA A800 80GB · 480p · 51 帧 · 基线 30 步 · FlashAttention",
+    "source": "https://arxiv.org/html/2411.19108#S3.T1",
+    "columns": [
+      "加速比 ↑",
+      "VBench (%) ↑",
+      "时延 (s) ↓"
+    ],
+    "rows": [
+      [
+        "TeaCache-fast",
+        "2.25",
+        "78.48",
+        "19.84"
+      ],
+      [
+        "TeaCache-slow",
+        "1.55",
+        "79.28",
+        "28.78"
+      ],
+      [
+        "PAB-fast",
+        "1.40",
+        "76.95",
+        "31.85"
+      ],
+      [
+        "PAB-slow",
+        "1.33",
+        "77.64",
+        "33.40"
+      ],
+      [
+        "Open-Sora 1.2",
+        "1.00",
+        "79.22",
+        "44.56"
+      ]
+    ],
+    "note": "摘录表 1 中同时报告质量、加速和时延的配置。fast / slow 为论文给出的缓存配置。"
+  },
+  {
+    "family": "LLM",
+    "title": "LLaMA2-Chat 7B · MT-Bench",
+    "protocol": "单张 RTX 3090 · FP16 · 温度 0 · 解码吞吐",
+    "source": "https://arxiv.org/html/2401.15077#S4.T4",
+    "columns": [
+      "吞吐 (tokens/s) ↑"
+    ],
+    "rows": [
+      [
+        "EAGLE + gpt-fast",
+        "100.2"
+      ],
+      [
+        "gpt-fast",
+        "55.1"
+      ],
+      [
+        "原始 Hugging Face 实现",
+        "24.5"
+      ]
+    ],
+    "note": "表 4 的 FP16 列。EAGLE 使用已训练的草稿网络。"
+  }
+]

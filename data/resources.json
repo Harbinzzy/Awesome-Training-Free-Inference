@@ -1,0 +1,135 @@
+[
+  {
+    "family": "VLA",
+    "title": "A Survey on Efficient Vision-Language-Action Models",
+    "kind": "TPAMI · 2026",
+    "summary": "覆盖 VLA 高效设计、模型压缩、训练与数据。",
+    "url": "https://doi.org/10.1109/TPAMI.2026.3734740"
+  },
+  {
+    "family": "VLA",
+    "title": "Efficient VLAs Survey",
+    "kind": "论文目录",
+    "summary": "配套综述的分类书目与方法实现。",
+    "url": "https://github.com/YuZhaoshu/Efficient-VLAs-Survey"
+  },
+  {
+    "family": "VLA",
+    "title": "Awesome Efficient VLA",
+    "kind": "论文目录",
+    "summary": "按动作生成、推理缓存和 token 压缩等方向索引。",
+    "url": "https://github.com/guanweifan/awesome-efficient-vla"
+  },
+  {
+    "family": "VLA",
+    "title": "Awesome Policy Steering",
+    "kind": "论文目录",
+    "summary": "策略内部干预、动作重排、生成引导与部署控制。",
+    "url": "https://github.com/lyuyiqi/awesome-policy-steering"
+  },
+  {
+    "family": "WAM",
+    "title": "Awesome WAM",
+    "kind": "论文目录",
+    "summary": "覆盖世界动作模型架构、世界预测与动作接口。",
+    "url": "https://github.com/OpenMOSS/Awesome-WAM"
+  },
+  {
+    "family": "WAM",
+    "title": "Awesome VLA-WAM",
+    "kind": "论文目录",
+    "summary": "具身策略、推理加速和失败检测的交叉索引。",
+    "url": "https://github.com/wangskyone/awesome-VLA-WAM"
+  },
+  {
+    "family": "MLLM",
+    "title": "Efficient LVLMs Inference",
+    "kind": "推理综述",
+    "summary": "从视觉编码、prefill 与逐 token 解码定位瓶颈。",
+    "url": "https://github.com/SuDIS-ZJU/Efficient-LVLMs-Inference"
+  },
+  {
+    "family": "MLLM",
+    "title": "MLLM Token Compression",
+    "kind": "论文目录",
+    "summary": "按视觉输入、模型位置与压缩方式查方法。",
+    "url": "https://github.com/yaolinli/MLLM-Token-Compression"
+  },
+  {
+    "family": "MLLM",
+    "title": "Train-Free Hallucination Mitigation",
+    "kind": "论文目录",
+    "summary": "减少物体幻觉的解码、注意力干预与后处理方法。",
+    "url": "https://github.com/zhongjingyu1/Awesome-Train-Free-MLLM-LVLM-Hallucination-Mitigation"
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "Awesome Efficient VGGT",
+    "kind": "论文目录",
+    "summary": "VGGT 稀疏注意力、token 合并、量化与测试时训练。",
+    "url": "https://github.com/Sprinter1999/Awesome-Efficient-VGGT"
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "Awesome Feed-Forward 3D",
+    "kind": "论文目录",
+    "summary": "前馈几何重建的主干模型、输入形态与高效扩展。",
+    "url": "https://github.com/ziplab/Awesome-Feed-Forward-3D"
+  },
+  {
+    "family": "视频生成",
+    "title": "Awesome Video Diffusion Models",
+    "kind": "论文目录",
+    "summary": "视频生成、长视频建模与可控生成。",
+    "url": "https://github.com/ChenHsing/Awesome-Video-Diffusion-Models"
+  },
+  {
+    "family": "图像生成",
+    "title": "Awesome Efficient Diffusion",
+    "kind": "论文目录",
+    "summary": "缓存、少步采样、蒸馏、量化与稀疏注意力。",
+    "url": "https://github.com/AI-Efficiency/Awesome-Efficient-Diffusion"
+  },
+  {
+    "family": "LLM",
+    "title": "Awesome Speculative Decoding",
+    "kind": "论文目录",
+    "summary": "从自起草到学习草稿网络的推测解码谱系。",
+    "url": "https://github.com/NeuraLiying/awesome-speculative-decoding"
+  },
+  {
+    "family": "LLM",
+    "title": "Awesome Activation Steering",
+    "kind": "论文目录",
+    "summary": "激活方向的提取与推理干预。",
+    "url": "https://github.com/jeewoo1025/Awesome-Activation-Steering"
+  },
+  {
+    "family": "视觉分割",
+    "title": "PerSeg / Personalize-SAM",
+    "kind": "评测数据",
+    "summary": "个性化分割与单样本参考掩码的评测。",
+    "url": "https://github.com/ZrrSkywalker/Personalize-SAM"
+  },
+  {
+    "family": "视频生成",
+    "title": "VBench Leaderboard",
+    "kind": "公开榜单",
+    "summary": "视频生成质量分维度评测，模型版本和评测设置见原榜。",
+    "url": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard"
+  },
+  {
+    "family": "MLLM",
+    "title": "OpenCompass · OpenVLM",
+    "kind": "公开榜单",
+    "summary": "多模态理解任务的模型对比，可查看数据集分项。",
+    "url": "https://huggingface.co/spaces/opencompass/open_vlm_leaderboard"
+  },
+  {
+    "family": "VLA / WAM",
+    "title": "LIBERO",
+    "kind": "评测基准",
+    "summary": "Spatial、Object、Goal 与 Long 四个机器人操控任务套件。",
+    "url": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+  }
+]

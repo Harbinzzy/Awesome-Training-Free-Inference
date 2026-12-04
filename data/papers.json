@@ -1,0 +1,1651 @@
+[
+  {
+    "name": "EfficientVLA",
+    "title": "EfficientVLA: Training-Free Acceleration and Compression for Vision-Language-Action Models",
+    "authors": [
+      "Yang, Yantai",
+      "Wang, Yuhao",
+      "Wen, Zichen",
+      "Zhongwei, Luo",
+      "Zou, Chang",
+      "Zhang, Zhipeng",
+      "Wen, Chuan",
+      "Zhang, Linfeng"
+    ],
+    "family": "VLA",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "层与步数裁剪",
+      "Token 剪枝与合并",
+      "缓存复用"
+    ],
+    "summary": "先识别冗余语言层，再选择视觉 token，并在相邻控制时刻复用特征。三个环节共同影响闭环成功率。",
+    "training": "分析冗余后直接裁剪冻结策略。",
+    "venue": "NeurIPS",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2506.10100",
+    "venueSource": "https://neurips.cc/virtual/2025/poster/117949",
+    "code": null
+  },
+  {
+    "name": "VLA-Cache",
+    "title": "VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching",
+    "authors": [
+      "Xu, Siyu",
+      "Wang, Yunke",
+      "Xia, Chenghao",
+      "Zhu, Dihao",
+      "Huang, Tao",
+      "Xu, Chang"
+    ],
+    "family": "VLA",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用",
+      "动态路由"
+    ],
+    "summary": "比较相邻帧的图像块，复用静态区域的 KV，对任务相关区域重新计算。机械臂靠近物体时，两种区域的区分尤为重要。",
+    "training": "复用比例由当前输入与注意力决定。",
+    "venue": "NeurIPS",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2502.02175",
+    "venueSource": "https://doi.org/10.52202/085713-5484",
+    "code": "https://github.com/siyuhsu/vla-cache"
+  },
+  {
+    "name": "PD-VLA",
+    "title": "PD-VLA: Accelerating Vision-Language-Action Model Integrated with Action Chunking via Parallel Decoding",
+    "authors": [
+      "Song, Wenxuan",
+      "Chen, Jiayi",
+      "Ding, Pengxiang",
+      "Zhao, Han",
+      "Zhao, Wei",
+      "Zhong, Zhide",
+      "Ge, Zongyuan",
+      "Li, Zhijun",
+      "Wang, Donglin",
+      "Ma, Jun",
+      "Wang, Lujia",
+      "Li, Haoang"
+    ],
+    "family": "VLA",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "并行解码"
+    ],
+    "summary": "把动作块的自回归解码写成不动点问题，通过并行迭代求解，减轻动作维度和块长带来的串行开销。",
+    "training": "直接应用于支持动作分块的既有模型。",
+    "venue": "IROS",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2503.02310",
+    "venueSource": "https://arxiv.org/abs/2503.02310",
+    "code": null
+  },
+  {
+    "name": "VLA Activation Steering",
+    "title": "Mechanistic interpretability for steering vision-language-action models",
+    "authors": [
+      "Häon, Bear",
+      "Stocking, Kaylene",
+      "Chuang, Ian",
+      "Tomlin, Claire"
+    ],
+    "family": "VLA",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "激活干预"
+    ],
+    "summary": "将前馈层激活投影到词嵌入基底，找到与速度或方向有关的分量，再在 π₀ 和 OpenVLA 执行时调节动作。",
+    "training": "使用已有表征构造干预方向。",
+    "venue": "CoRL",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2509.00328",
+    "venueSource": "https://proceedings.mlr.press/v305/haon25a.html",
+    "code": null
+  },
+  {
+    "name": "Policy Contrastive Decoding",
+    "title": "Policy Contrastive Decoding for Robotic Foundation Models",
+    "authors": [
+      "Wu, Shihan",
+      "Luo, Xu",
+      "Zhang, Ji",
+      "Xie, Junlin",
+      "Song, Jingkuan",
+      "Shen, Heng Tao",
+      "Gao, Lianli"
+    ],
+    "family": "VLA",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "对比解码"
+    ],
+    "summary": "对原始观测与遮住目标的观测分别预测动作，利用分布差异让策略更关注语言指令指定的物体。",
+    "training": "使用冻结策略，可产生额外前向开销。",
+    "venue": "ICLR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2505.13255",
+    "venueSource": "https://iclr.cc/virtual/2026/poster/10009706",
+    "code": null
+  },
+  {
+    "name": "OpenVLA-OFT",
+    "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+    "authors": [
+      "Kim, Moo Jin",
+      "Finn, Chelsea",
+      "Liang, Percy"
+    ],
+    "family": "VLA",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "并行解码",
+      "动作分块"
+    ],
+    "summary": "并行预测一段连续动作，通过 L1 回归学习动作头。动作吞吐量和每次策略查询的延迟分别报告。",
+    "training": "微调 OpenVLA 并训练连续动作输出。",
+    "venue": "RSS",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2502.19645",
+    "venueSource": "https://arxiv.org/abs/2502.19645",
+    "code": "https://github.com/moojink/openvla-oft"
+  },
+  {
+    "name": "V-GPS",
+    "title": "Steering Your Generalists: Improving Robotic Foundation Models via Value Guidance",
+    "authors": [
+      "Nakamoto, Mitsuhiko",
+      "Mees, Oier",
+      "Kumar, Aviral",
+      "Levine, Sergey"
+    ],
+    "family": "VLA",
+    "track": "training-required",
+    "objective": "Steering",
+    "techniques": [
+      "价值引导与重排"
+    ],
+    "summary": "从现有机器人策略采样候选动作，用离线数据训练的价值函数给候选打分，再选择执行动作。",
+    "training": "部署时策略可冻结，排序依赖学习到的价值函数。",
+    "venue": "CoRL",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2410.13816",
+    "venueSource": "https://proceedings.mlr.press/v270/nakamoto25a.html",
+    "code": null
+  },
+  {
+    "name": "SARA-RT",
+    "title": "SARA-RT: Scaling up Robotics Transformers with Self-Adaptive Robust Attention",
+    "authors": [
+      "Leal, Isabel",
+      "Choromanski, Krzysztof",
+      "Jain, Deepali",
+      "Dubey, Avinava",
+      "Varley, Jake",
+      "Ryoo, Michael",
+      "Lu, Yao",
+      "Liu, Frederick",
+      "Sindhwani, Vikas",
+      "Vuong, Quan",
+      "Sarlos, Tamas",
+      "Oslund, Ken",
+      "Hausman, Karol",
+      "Rao, Kanishka"
+    ],
+    "family": "VLA",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "高效注意力"
+    ],
+    "summary": "把 RT-2 等机器人 Transformer 的二次注意力替换为线性注意力，用 up-training 恢复控制质量。",
+    "training": "注意力替换后需再训练。",
+    "venue": "ICRA",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2312.01990",
+    "venueSource": "https://doi.org/10.1109/icra57147.2024.10611597",
+    "code": null
+  },
+  {
+    "name": "LightVLA",
+    "title": "The Better You Learn, The Smarter You Prune: Towards Efficient Vision-language-action Models via Differentiable Token Pruning",
+    "authors": [
+      "Jiang, Titong",
+      "Jiang, Xuefeng",
+      "Ma, Yuan",
+      "Wen, Xin",
+      "Li, Bailin",
+      "Zhan, Kun",
+      "Jia, Peng",
+      "Liu, Yahui",
+      "Sun, Sheng",
+      "Lang, Xianpeng"
+    ],
+    "family": "VLA",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并"
+    ],
+    "summary": "用动态查询与 Gumbel-Softmax 学习保留哪些视觉 token，把动作任务损失传回选择过程。",
+    "training": "基础版本虽无新增可训练参数，仍需微调。",
+    "venue": "ICRA",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2509.12594",
+    "venueSource": "https://github.com/LiAutoAD/LightVLA",
+    "code": "https://github.com/LiAutoAD/LightVLA"
+  },
+  {
+    "name": "MARS",
+    "title": "MARS: Systematic Multi-Level Acceleration for World Action Models",
+    "authors": [
+      "Zuo, Zengyuan",
+      "Zhang, Yongchang",
+      "Zhao, Guangyu",
+      "Zhang, Tianze",
+      "Wu, Biao",
+      "Fang, Meng",
+      "Zhong, Yiwu"
+    ],
+    "family": "WAM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "层与步数裁剪",
+      "缓存复用",
+      "动态路由"
+    ],
+    "summary": "按动作敏感度跳过部分注意力，根据运动粗细选择去噪步数，再验证能否跨策略查询复用预测视觉特征。",
+    "training": "离线统计组件重要性，在线验证复用条件。",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2610.17141",
+    "venueSource": null,
+    "code": "https://github.com/Harbinzzy/MARS"
+  },
+  {
+    "name": "C³ache",
+    "title": "C³ache: Accelerating World Action Models with Cross Inference Chunk Cache",
+    "authors": [
+      "Zhao, Weisen",
+      "Nguyen, Lam",
+      "Lu, Zhicong",
+      "Shang, Yuzhang"
+    ],
+    "family": "WAM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用"
+    ],
+    "summary": "在连续动作块中，对齐相同去噪步并复用残差。它利用相邻控制周期的轨迹相似性，原文评测基于 Fast-WAM。",
+    "training": "以推理历史建立缓存。",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2606.08962",
+    "venueSource": null,
+    "code": null
+  },
+  {
+    "name": "Fast-WAM",
+    "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+    "authors": [
+      "Yuan, Tianyuan",
+      "Dong, Zibin",
+      "Liu, Yicheng",
+      "Zhao, Hang"
+    ],
+    "family": "WAM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "高效架构",
+      "动作分块"
+    ],
+    "summary": "训练时借助视频预测学习动力学，部署时可绕过未来视频生成，直接产生动作。",
+    "training": "训练解耦的世界与动作模型。",
+    "venue": "NeurIPS",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2603.16666",
+    "venueSource": "https://neurips.cc/virtual/2026/poster/149922",
+    "code": "https://github.com/yuantianyuan01/FastWAM"
+  },
+  {
+    "name": "Flash-WAM",
+    "title": "Flash-WAM: Modality-Aware Distillation for World Action Models",
+    "authors": [
+      "Akbari, Arman",
+      "Zhang, Ci",
+      "Akbari, Arash",
+      "Zhao, Lin",
+      "Chen, Yixiao",
+      "Chen, Weiwei",
+      "Zhang, Xuan",
+      "Yuan, Geng",
+      "Wang, Yanzhi"
+    ],
+    "family": "WAM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "蒸馏",
+      "层与步数裁剪"
+    ],
+    "summary": "针对视频和动作两条流各自的噪声区间选择一致性参数化，把 LingBot-VA 的多步联合采样蒸馏到每种模态一步。",
+    "training": "训练少步学生模型。",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2606.05254",
+    "venueSource": null,
+    "code": null
+  },
+  {
+    "name": "Efficient-WAM",
+    "title": "Efficient-WAM: A 1B-Parameter World-Action Model with Low-Cost Future Imagination",
+    "authors": [
+      "Li, Jiajun",
+      "Guo, Tiecheng",
+      "Ye, Yifan",
+      "Zhang, Rongyu",
+      "Chi, Xiaowei",
+      "Sun, Qianpu",
+      "Li, Ying",
+      "Lou, Yunfan",
+      "Wang, Jinqiao",
+      "Lu, Zhihe",
+      "Guo, Meng",
+      "Zhang, Shanghang"
+    ],
+    "family": "WAM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "高效架构",
+      "层与步数裁剪"
+    ],
+    "summary": "用紧凑的视频专家提供低成本未来信息，压缩视频 latent，并为视频与动作分配不同去噪步数。",
+    "training": "从视频模型迁移参数后训练紧凑 WAM。",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2606.10040",
+    "venueSource": null,
+    "code": null
+  },
+  {
+    "name": "Cosmos Policy",
+    "family": "WAM",
+    "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+    "authors": [
+      "Kim, Moo Jin",
+      "Gao, Yihuai",
+      "Lin, Tsung-Yi",
+      "Lin, Yen-Chen",
+      "Ge, Yunhao",
+      "Lam, Grace",
+      "Liang, Percy",
+      "Song, Shuran",
+      "Liu, Ming-Yu",
+      "Finn, Chelsea",
+      "Gu, Jinwei"
+    ],
+    "track": "training-required",
+    "objective": "Steering",
+    "techniques": [
+      "价值引导与重排",
+      "条件控制"
+    ],
+    "summary": "把动作、未来观测和价值都编码成视频 latent，再用预测价值选择更可能成功的动作轨迹。",
+    "training": "先用机器人示范后训练视频模型，规划所需的世界预测和价值估计可用策略 rollout 进一步学习。",
+    "venue": "ICLR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2601.16163",
+    "venueSource": "https://iclr.cc/virtual/2026/poster/10006732",
+    "code": "https://github.com/NVlabs/cosmos-policy"
+  },
+  {
+    "name": "FastV",
+    "title": "An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models",
+    "authors": [
+      "Chen, Liang",
+      "Zhao, Haozhe",
+      "Liu, Tianyu",
+      "Bai, Shuai",
+      "Lin, Junyang",
+      "Zhou, Chang",
+      "Chang, Baobao"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并"
+    ],
+    "summary": "利用浅层语言模型注意力筛选图像 token，后续层处理缩短的序列。实际延迟取决于实现是否真正缩短张量。",
+    "training": "直接修改冻结 LVLM 的前向过程。",
+    "venue": "ECCV",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2403.06764",
+    "venueSource": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10478_ECCV_2024_paper.php",
+    "code": "https://github.com/pkunlp-icler/FastV"
+  },
+  {
+    "name": "SparseVLM",
+    "title": "SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference",
+    "authors": [
+      "Zhang, Yuan",
+      "Fan, Chun-Kai",
+      "Ma, Junpeng",
+      "Zheng, Wenzhao",
+      "Huang, Tao",
+      "Cheng, Kuan",
+      "Gudovskiy, Denis",
+      "Okuno, Tomoyuki",
+      "Nakata, Yohei",
+      "Keutzer, Kurt",
+      "Zhang, Shanghang"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并",
+      "动态路由"
+    ],
+    "summary": "挑选与图像关联的文本 token 作为评分依据，在不同层逐步稀疏化视觉序列，并回收部分被裁特征。",
+    "training": "使用已有跨模态注意力。",
+    "venue": "ICML",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2410.04417",
+    "venueSource": "https://proceedings.mlr.press/v267/zhang25s.html",
+    "code": "https://github.com/Gumpest/SparseVLMs"
+  },
+  {
+    "name": "VCD",
+    "title": "Mitigating Object Hallucinations in Large Vision-Language Models through Visual Contrastive Decoding",
+    "authors": [
+      "Leng, Sicong",
+      "Zhang, Hang",
+      "Chen, Guanzheng",
+      "Li, Xin",
+      "Lu, Shijian",
+      "Miao, Chunyan",
+      "Bing, Lidong"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "对比解码"
+    ],
+    "summary": "同时计算原图与噪声扰动图像的输出分布，抑制在视觉证据变差后仍被语言先验支持的词。",
+    "training": "两次条件前向，共用冻结权重。",
+    "venue": "CVPR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2311.16922",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2024/html/Leng_Mitigating_Object_Hallucinations_in_Large_Vision-Language_Models_through_Visual_Contrastive_CVPR_2024_paper.html",
+    "code": "https://github.com/DAMO-NLP-SG/VCD"
+  },
+  {
+    "name": "OPERA",
+    "title": "OPERA: Alleviating Hallucination in Multi-Modal Large Language Models via Over-Trust Penalty and Retrospection-Allocation",
+    "authors": [
+      "Huang, Qidong",
+      "Dong, Xiaoyi",
+      "Zhang, Pan",
+      "Wang, Bin",
+      "He, Conghui",
+      "Wang, Jiaqi",
+      "Lin, Dahua",
+      "Zhang, Weiming",
+      "Yu, Nenghai"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "注意力干预",
+      "解码搜索"
+    ],
+    "summary": "在 beam search 中惩罚过度集中的注意力模式，并允许回溯重新分配候选，以减少物体幻觉。",
+    "training": "调整搜索与打分规则。",
+    "venue": "CVPR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2311.17911",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2024/html/Huang_OPERA_Alleviating_Hallucination_in_Multi-Modal_Large_Language_Models_via_Over-Trust_CVPR_2024_paper.html",
+    "code": "https://github.com/shikiw/OPERA"
+  },
+  {
+    "name": "ASCD",
+    "title": "ASCD: Attention-Steerable Contrastive Decoding for Reducing Hallucination in MLLM",
+    "authors": [
+      "Wang, Yujun",
+      "Aniri",
+      "Bi, Jinhe",
+      "Pirk, Soeren",
+      "Ma, Yunpu"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "对比解码",
+      "注意力干预"
+    ],
+    "summary": "在解码时调节注意力，构造正、负视觉条件的对比信号，以降低对虚假线索的依赖。",
+    "training": "使用自动识别的注意力头进行干预。",
+    "venue": "AAAI",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2506.14766",
+    "venueSource": "https://arxiv.org/abs/2506.14766",
+    "code": "https://github.com/BroJunn/ASCD"
+  },
+  {
+    "name": "SPIN",
+    "title": "Mitigating Hallucinations in Vision-Language Models through Image-Guided Head Suppression",
+    "authors": [
+      "Sreetama Sarkar",
+      "Yue Che",
+      "Alex Gavin",
+      "Peter Anthony Beerel",
+      "Souvik Kundu"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "注意力干预"
+    ],
+    "summary": "对每个文本查询估计各头分配给图像的注意力，抑制视觉关注度低的头，以减少幻觉。",
+    "training": "按当前样本动态选择注意力头。",
+    "venue": "EMNLP",
+    "year": 2025,
+    "paper": "https://aclanthology.org/2025.emnlp-main.631/",
+    "venueSource": "https://aclanthology.org/2025.emnlp-main.631/",
+    "code": "https://github.com/yueche77/spin"
+  },
+  {
+    "name": "Activation Steering Decoding",
+    "title": "Activation Steering Decoding: Mitigating Hallucination in Large Vision-Language Models through Bidirectional Hidden State Intervention",
+    "authors": [
+      "Jingran Su",
+      "Jingfan Chen",
+      "Hongxin Li",
+      "Yuntao Chen",
+      "Qing Li",
+      "Zhaoxiang Zhang"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "激活干预",
+      "对比解码"
+    ],
+    "summary": "从少量校准样本估计幻觉相关方向，比较正、负干预后的预测，改变下一词分布。",
+    "training": "需要小规模校准集来估计方向。",
+    "venue": "ACL",
+    "year": 2025,
+    "paper": "https://aclanthology.org/2025.acl-long.634/",
+    "venueSource": "https://aclanthology.org/2025.acl-long.634/",
+    "code": null
+  },
+  {
+    "name": "PruneVid",
+    "title": "PruneVid: Visual Token Pruning for Efficient Video Large Language Models",
+    "authors": [
+      "Xiaohu Huang",
+      "Hao Zhou",
+      "Kai Han"
+    ],
+    "family": "MLLM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并"
+    ],
+    "summary": "先合并时间上静止和空间上相似的视频 token，再根据提问裁掉无关部分，减轻视频理解的输入开销。",
+    "training": "基于输入和模型自身注意力选 token。",
+    "venue": "Findings of ACL",
+    "year": 2025,
+    "paper": "https://aclanthology.org/2025.findings-acl.1024/",
+    "venueSource": "https://aclanthology.org/2025.findings-acl.1024/",
+    "code": null
+  },
+  {
+    "name": "LLaVA-Mini",
+    "title": "LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token",
+    "authors": [
+      "Zhang, Shaolei",
+      "Fang, Qingkai",
+      "Yang, Zhe",
+      "Feng, Yang"
+    ],
+    "family": "MLLM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并",
+      "高效架构"
+    ],
+    "summary": "在送入语言模型前先融合视觉与文本，再压缩视觉表示，单图可用一个视觉 token 表达。",
+    "training": "训练预融合与视觉压缩模块。",
+    "venue": "ICLR",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2501.03895",
+    "venueSource": "https://arxiv.org/abs/2501.03895",
+    "code": "https://github.com/ictnlp/LLaVA-Mini"
+  },
+  {
+    "name": "TokenPacker",
+    "title": "TokenPacker: Efficient Visual Projector for Multimodal LLM",
+    "authors": [
+      "Li, Wentong",
+      "Yuan, Yuqian",
+      "Liu, Jian",
+      "Tang, Dongqi",
+      "Wang, Song",
+      "Qin, Jie",
+      "Zhu, Jianke",
+      "Zhang, Lei"
+    ],
+    "family": "MLLM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并",
+      "高效架构"
+    ],
+    "summary": "用少量粗粒度查询从高分辨率局部特征补充细节，在视觉投影器处减少语言模型的输入长度。",
+    "training": "需要训练视觉投影器。",
+    "venue": "IJCV",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2407.02392",
+    "venueSource": "https://doi.org/10.1007/s11263-025-02491-7",
+    "code": "https://github.com/CircleRadon/TokenPacker"
+  },
+  {
+    "name": "FastVGGT",
+    "title": "FastVGGT: Training-Free Acceleration of Visual Geometry Transformer",
+    "authors": [
+      "Shen, You",
+      "Zhang, Zhipeng",
+      "Qu, Yansong",
+      "Zheng, Xiawu",
+      "Ji, Jiayi",
+      "Zhang, Shengchuan",
+      "Cao, Liujuan"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并"
+    ],
+    "summary": "在全局注意力中按空间布局划分源与目标 token，合并冗余视图特征，同时保留稠密预测所需的信息。",
+    "training": "直接应用于冻结 VGGT。",
+    "venue": "ICLR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2509.02560",
+    "venueSource": "https://github.com/mystorm16/FastVGGT",
+    "code": "https://github.com/mystorm16/FastVGGT"
+  },
+  {
+    "name": "Sparse-VGGT",
+    "title": "Block-Sparse Global Attention for Efficient Multi-View Geometry Transformers",
+    "authors": [
+      "Wang, Chung-Shien Brian",
+      "Schmidt, Christian",
+      "Piekenbrinck, Jens",
+      "Leibe, Bastian"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "高效注意力"
+    ],
+    "summary": "将跨视图匹配集中的区域组织为稀疏块，以专用算子替换全局稠密注意力。论文同时评测 VGGT、π³ 和 MapAnything。",
+    "training": "块选择复用当前注意力的几何特征。",
+    "venue": "CVPR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2509.07120",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Block-Sparse_Global_Attention_for_Efficient_Multi-View_Geometry_Transformers_CVPR_2026_paper.html",
+    "code": "https://github.com/brianwang00001/sparse-vggt"
+  },
+  {
+    "name": "HTTM",
+    "title": "HTTM: Head-wise Temporal Token Merging for Faster VGGT",
+    "authors": [
+      "Wang, Weitian",
+      "Meiner, Lukas",
+      "Shubham, Rai",
+      "De La Parra, Cecilia",
+      "Kumar, Akash"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并"
+    ],
+    "summary": "各注意力头独立合并时间上对应的 token，避免所有头丢弃相同的空间细节。",
+    "training": "按头计算对应关系。",
+    "venue": "CVPR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2511.21317",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_HTTM_Head-wise_Temporal_Token_Merging_for_Faster_VGGT_CVPR_2026_paper.html",
+    "code": null
+  },
+  {
+    "name": "LiteVGGT",
+    "title": "LiteVGGT: Boosting Vanilla VGGT via Geometry-aware Cached Token Merging",
+    "authors": [
+      "Shu, Zhijian",
+      "Lin, Cheng",
+      "Xie, Tao",
+      "Yin, Wei",
+      "Li, Ben",
+      "Pu, Zhiyuan",
+      "Li, Weize",
+      "Yao, Yao",
+      "Cao, Xun",
+      "Guo, Xiaoyang",
+      "Long, Xiao-Xiao"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并",
+      "缓存复用"
+    ],
+    "summary": "利用局部几何相关性选择合并锚点，并跨层缓存合并索引，减少每层重新匹配的开销。",
+    "training": "此处收录基础免训练配置，论文另有微调扩展。",
+    "venue": "CVPR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2512.04939",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Shu_LiteVGGT_Boosting_Vanilla_VGGT_via_Geometry-aware_Cached_Token_Merging_CVPR_2026_paper.html",
+    "code": "https://github.com/GarlicBa/LiteVGGT-repo"
+  },
+  {
+    "name": "AVGGT",
+    "title": "AVGGT: Rethinking Global Attention for Accelerating VGGT",
+    "authors": [
+      "Sun, Xianbing",
+      "Zhu, Zhikai",
+      "Lou, Zhengyu",
+      "Yang, Bo",
+      "Tang, Jinyang",
+      "Zhang, Liqing",
+      "Wang, He",
+      "Zhang, Jianfu"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "高效注意力",
+      "层与步数裁剪"
+    ],
+    "summary": "浅层先用帧内注意力，后续全局层再下采样 K/V，同时保留对角对应，适应不同深度的跨帧匹配需求。",
+    "training": "按层改变冻结模型的注意力计算。",
+    "venue": "CVPR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2512.02541",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Sun_AVGGT_Rethinking_Global_Attention_for_Accelerating_VGGT_CVPR_2026_paper.html",
+    "code": null
+  },
+  {
+    "name": "XStreamVGGT",
+    "title": "XStreamVGGT: Extremely Memory-Efficient Streaming Vision Geometry Grounded Transformer with KV Cache Compression",
+    "authors": [
+      "Su, Zunhai",
+      "Ye, Weihao",
+      "Feng, Hansen",
+      "Fan, Keyu",
+      "Zhang, Jing",
+      "Yu, Dahai",
+      "Liu, Zhengwu",
+      "Wong, Ngai"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用",
+      "量化"
+    ],
+    "summary": "在已训练的 StreamVGGT 上，剪掉冗余历史 KV 并量化保留项，为流式重建控制显存预算。",
+    "training": "免训练指对 StreamVGGT 的缓存改造。",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2601.01204",
+    "venueSource": null,
+    "code": "https://github.com/ywh187/XStreamVGGT"
+  },
+  {
+    "name": "Spark3R",
+    "title": "Spark3R: Asymmetric Token Reduction Makes Fast Feed-Forward 3D Reconstruction",
+    "authors": [
+      "Tang, Zecheng",
+      "Fu, Jiaye",
+      "Gao, Qiankun",
+      "Li, Haijie",
+      "Wu, Yanmin",
+      "Zhang, Jiaqi",
+      "Ma, Siwei",
+      "Zhang, Jian"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并"
+    ],
+    "summary": "为查询与键值设置不同压缩率。查询承载逐视图几何请求，键值共享场景上下文，二者对压缩的敏感度不同。",
+    "training": "在已有几何模型上非对称降采样。",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2605.06270",
+    "venueSource": null,
+    "code": null
+  },
+  {
+    "name": "RetrieveVGGT",
+    "title": "Attention Itself Could Retrieve.RetrieveVGGT: Training-Free Long Context Streaming 3D Reconstruction via Query-Key Similarity Retrieval",
+    "authors": [
+      "Zou, Zichen",
+      "Jia, Xiaosong",
+      "Wu, Zuxuan",
+      "Jiang, Yu-Gang"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "检索与视图组织",
+      "缓存复用"
+    ],
+    "summary": "用当前帧的 query 与历史 key 的相似度检索有限数量的帧，再跨片段采样以覆盖不同视角。",
+    "training": "利用第一层全局注意力的现成表征。",
+    "venue": "NeurIPS",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2605.09644",
+    "venueSource": "https://neurips.cc/virtual/2026/poster/150300",
+    "code": null
+  },
+  {
+    "name": "RegimeVGGT",
+    "title": "RegimeVGGT: Layer-Wise Spatially Preserving Redundancy Removal for Visual Geometry Grounded Transformer",
+    "authors": [
+      "You, Jinhao",
+      "Lyu, Shuo",
+      "Lyu, Zhuohang",
+      "Li, Tanxuan",
+      "Zhao, Zibo",
+      "Hu, Jiaxiang",
+      "Tang, Kai",
+      "Guo, Yichen"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并",
+      "高效注意力"
+    ],
+    "summary": "依据浅、中、深层的几何作用分别分配压缩率，保护边缘、位姿路径与关键相机 token。",
+    "training": "按层设置合并和 K/V 下采样规则。",
+    "venue": "NeurIPS",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2606.18439",
+    "venueSource": "https://neurips.cc/virtual/2026/poster/155954",
+    "code": null
+  },
+  {
+    "name": "DiversityVP",
+    "title": "Diversity-aware View Partitioning for Scalable VGGT",
+    "authors": [
+      "Park, Jinsoo",
+      "Choi, Donggyu",
+      "Seo, Ahyun",
+      "Cho, Minsu",
+      "Son, Jeany"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "检索与视图组织"
+    ],
+    "summary": "用视觉差异与空间分散度构图，把视图分成具备多样性的均衡子集，减少重复视角对全局推理的干扰。",
+    "training": "推理前对输入视图做图划分。",
+    "venue": "ECCV",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2607.01885",
+    "venueSource": "https://eccv.ecva.net/virtual/2026/poster/5571",
+    "code": null
+  },
+  {
+    "name": "RobustVGGT",
+    "title": "Emergent Outlier View Rejection in Visual Geometry Grounded Transformers",
+    "authors": [
+      "Han, Jisang",
+      "Hong, Sunghwan",
+      "Jung, Jaewoo",
+      "Jang, Wooseok",
+      "An, Honggyu",
+      "Wang, Qianqian",
+      "Kim, Seungryong",
+      "Feng, Chen"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "检索与视图组织"
+    ],
+    "summary": "用中间层表征识别与场景缺乏重叠的干扰视图，先过滤再重建，以提高杂乱图像集合的鲁棒性。",
+    "training": "使用原模型已有的离群视图信号。",
+    "venue": "CVPR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2512.04012",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026_paper.html",
+    "code": "https://github.com/cvlab-kaist/RobustVGGT"
+  },
+  {
+    "name": "Co-Me",
+    "title": "Co-Me: Confidence-Guided Token Merging for Visual Geometric Transformers",
+    "authors": [
+      "Chen, Yutian",
+      "Qiu, Yuheng",
+      "Li, Ruogu",
+      "Agha, Ali",
+      "Omidshafiei, Shayegan",
+      "Patrikar, Jay",
+      "Scherer, Sebastian"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "Token 剪枝与合并",
+      "蒸馏"
+    ],
+    "summary": "通过轻量置信度预测器估计 token 的不确定性，优先合并低置信项并维持空间覆盖。",
+    "training": "主干冻结，需蒸馏置信度预测器。",
+    "venue": "CVPR",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2511.14751",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Co-Me_Confidence_Guided_Token_Merging_for_Visual_Geometric_Transformers_CVPR_2026_paper.html",
+    "code": "https://github.com/co-me-tokens/CoMe"
+  },
+  {
+    "name": "StreamVGGT",
+    "title": "Streaming 4D Visual Geometry Transformer",
+    "authors": [
+      "Zhuo, Dong",
+      "Zheng, Wenzhao",
+      "Guo, Jiahe",
+      "Wu, Yuqi",
+      "Zhou, Jie",
+      "Lu, Jiwen"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "高效架构",
+      "缓存复用",
+      "蒸馏"
+    ],
+    "summary": "将离线双向几何 Transformer 转为因果时序注意力，并以历史 KV 为记忆，逐帧输出几何。",
+    "training": "需要训练流式学生网络。",
+    "venue": "arXiv",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2507.11539",
+    "venueSource": null,
+    "code": "https://github.com/wzzheng/StreamVGGT"
+  },
+  {
+    "name": "Test3R",
+    "title": "Test3R: Learning to Reconstruct 3D at Test Time",
+    "authors": [
+      "Yuan, Yuheng",
+      "Shen, Qiuhong",
+      "Wang, Shizun",
+      "Yang, Xingyi",
+      "Wang, Xinchao"
+    ],
+    "family": "VGGT / 3D",
+    "track": "training-required",
+    "objective": "Steering",
+    "techniques": [
+      "测试时优化"
+    ],
+    "summary": "在 DUSt3R 等稠密匹配模型中，用共享参考图像的三元组约束点图一致性，优化当前测试样本的提示参数。",
+    "training": "测试时训练（TTT），有显式参数优化。",
+    "venue": "NeurIPS",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2506.13750",
+    "venueSource": "https://doi.org/10.52202/085713-3360",
+    "code": "https://github.com/nopQAQ/Test3R"
+  },
+  {
+    "name": "TeaCache",
+    "title": "Timestep Embedding Tells: It's Time to Cache for Video Diffusion Model",
+    "authors": [
+      "Liu, Feng",
+      "Zhang, Shiwei",
+      "Wang, Xiaofeng",
+      "Wei, Yujie",
+      "Qiu, Haonan",
+      "Zhao, Yuzhong",
+      "Zhang, Yingya",
+      "Ye, Qixiang",
+      "Wan, Fang"
+    ],
+    "family": "视频生成",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用"
+    ],
+    "summary": "用时间步嵌入的变化预测相邻去噪步的输出变化，再决定是否复用上一轮残差。",
+    "training": "需要模型相关的离线多项式校准，生成主干冻结。",
+    "venue": "CVPR",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2411.19108",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Timestep_Embedding_Tells_Its_Time_to_Cache_for_Video_Diffusion_CVPR_2025_paper.html",
+    "code": "https://github.com/ali-vilab/TeaCache"
+  },
+  {
+    "name": "FasterCache",
+    "title": "FasterCache: Training-Free Video Diffusion Model Acceleration with High Quality",
+    "authors": [
+      "Lv, Zhengyao",
+      "Si, Chenyang",
+      "Song, Junhao",
+      "Yang, Zhenyu",
+      "Qiao, Yu",
+      "Liu, Ziwei",
+      "Wong, Kwan-Yee K."
+    ],
+    "family": "视频生成",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用"
+    ],
+    "summary": "利用相邻步注意力特征的变化趋势重用计算，并利用条件与无条件分支的频域相似性降低 CFG 开销。",
+    "training": "在冻结视频扩散模型的采样环中复用特征。",
+    "venue": "ICLR",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2410.19355",
+    "venueSource": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/518046d86bbc41a0707727c38301ad8e-Abstract-Conference.html",
+    "code": "https://github.com/Vchitect/FasterCache"
+  },
+  {
+    "name": "FreeInit",
+    "title": "FreeInit: Bridging Initialization Gap in Video Diffusion Models",
+    "authors": [
+      "Wu, Tianxing",
+      "Si, Chenyang",
+      "Jiang, Yuming",
+      "Huang, Ziqi",
+      "Liu, Ziwei"
+    ],
+    "family": "视频生成",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "噪声与采样引导"
+    ],
+    "summary": "在多轮初始化中融合低频时空信息与新噪声，减小训练和推理的初始化差异，改善视频一致性。",
+    "training": "更新采样噪声，额外轮次会增加计算。",
+    "venue": "ECCV",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2312.07537",
+    "venueSource": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/423_ECCV_2024_paper.php",
+    "code": "https://github.com/TianxingWu/FreeInit"
+  },
+  {
+    "name": "FreeNoise",
+    "title": "FreeNoise: Tuning-Free Longer Video Diffusion via Noise Rescheduling",
+    "authors": [
+      "Qiu, Haonan",
+      "Xia, Menghan",
+      "Zhang, Yong",
+      "He, Yingqing",
+      "Wang, Xintao",
+      "Shan, Ying",
+      "Liu, Ziwei"
+    ],
+    "family": "视频生成",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "噪声与采样引导"
+    ],
+    "summary": "重排长序列噪声，并在局部时间窗口内融合注意力，使短片段模型能够合成长视频。",
+    "training": "复用冻结的视频扩散模型。",
+    "venue": "ICLR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2310.15169",
+    "venueSource": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/15ce8e7afe5ee95bad56e3b9be28d3d1-Abstract-Conference.html",
+    "code": "https://github.com/AILab-CVC/FreeNoise"
+  },
+  {
+    "name": "CausVid",
+    "title": "From Slow Bidirectional to Fast Autoregressive Video Diffusion Models",
+    "authors": [
+      "Yin, Tianwei",
+      "Zhang, Qiang",
+      "Zhang, Richard",
+      "Freeman, William T.",
+      "Durand, Fredo",
+      "Shechtman, Eli",
+      "Huang, Xun"
+    ],
+    "family": "视频生成",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "蒸馏",
+      "高效架构"
+    ],
+    "summary": "将双向视频扩散教师蒸馏到少步因果生成器，使模型可以按时间块流式输出。",
+    "training": "需要训练因果学生网络。",
+    "venue": "CVPR",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2412.07772",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2025/html/Yin_From_Slow_Bidirectional_to_Fast_Autoregressive_Video_Diffusion_Models_CVPR_2025_paper.html",
+    "code": null
+  },
+  {
+    "name": "Self Forcing",
+    "title": "Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion",
+    "authors": [
+      "Huang, Xun",
+      "Li, Zhengqi",
+      "He, Guande",
+      "Zhou, Mingyuan",
+      "Shechtman, Eli"
+    ],
+    "family": "视频生成",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "蒸馏",
+      "高效架构"
+    ],
+    "summary": "训练阶段让因果扩散模型使用自己生成的视频历史，缓解流式生成时误差累积。",
+    "training": "训练生成器以适应自身滚动输出。",
+    "venue": "NeurIPS",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2506.08009",
+    "venueSource": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f4823f831af67a3ef15e41a85434422a-Abstract-Conference.html",
+    "code": null
+  },
+  {
+    "name": "DeepCache",
+    "title": "DeepCache: Accelerating Diffusion Models for Free",
+    "authors": [
+      "Ma, Xinyin",
+      "Fang, Gongfan",
+      "Wang, Xinchao"
+    ],
+    "family": "图像生成",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用"
+    ],
+    "summary": "缓存 U-Net 深层分支的高层特征，在相邻扩散步只更新浅层分支，减少重复卷积和注意力计算。",
+    "training": "复用预训练扩散模型的特征。",
+    "venue": "CVPR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2312.00858",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2024/html/Ma_DeepCache_Accelerating_Diffusion_Models_for_Free_CVPR_2024_paper.html",
+    "code": "https://github.com/horseee/DeepCache"
+  },
+  {
+    "name": "DPM-Solver",
+    "title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+    "authors": [
+      "Lu, Cheng",
+      "Zhou, Yuhao",
+      "Bao, Fan",
+      "Chen, Jianfei",
+      "Li, Chongxuan",
+      "Zhu, Jun"
+    ],
+    "family": "图像生成",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "数值求解与少步采样"
+    ],
+    "summary": "对扩散 ODE 的线性部分解析积分，用高阶近似减少采样所需的网络调用次数。",
+    "training": "直接替换预训练扩散模型的采样器。",
+    "venue": "NeurIPS",
+    "year": 2022,
+    "paper": "https://arxiv.org/abs/2206.00927",
+    "venueSource": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html",
+    "code": "https://github.com/LuChengTHU/dpm-solver"
+  },
+  {
+    "name": "SpeCa",
+    "title": "SpeCa: Accelerating Diffusion Transformers with Speculative Feature Caching",
+    "authors": [
+      "Liu, Jiacheng",
+      "Zou, Chang",
+      "Lyu, Yuanhuiyi",
+      "Ren, Fei",
+      "Wang, Shaobo",
+      "Li, Kaixin",
+      "Zhang, Linfeng"
+    ],
+    "family": "图像生成",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用",
+      "推测验证"
+    ],
+    "summary": "从完整计算的去噪步预测后续特征，以参数无关的验证器决定是否回退重算。原文也覆盖 HunyuanVideo。",
+    "training": "使用无参数验证规则。",
+    "venue": "ACM MM",
+    "year": 2025,
+    "paper": "https://arxiv.org/abs/2509.11628",
+    "venueSource": "https://arxiv.org/abs/2509.11628",
+    "code": "https://github.com/Shenyi-Z/Cache4Diffusion"
+  },
+  {
+    "name": "Attend-and-Excite",
+    "title": "Attend-and-Excite: Attention-Based Semantic Guidance for Text-to-Image Diffusion Models",
+    "authors": [
+      "Chefer, Hila",
+      "Alaluf, Yuval",
+      "Vinker, Yael",
+      "Wolf, Lior",
+      "Cohen-Or, Daniel"
+    ],
+    "family": "图像生成",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "注意力干预",
+      "噪声与采样引导"
+    ],
+    "summary": "对欠表达的提示词检查交叉注意力响应，沿梯度更新当前 latent，帮助多个目标出现在同一图像中。",
+    "training": "梯度作用于样本 latent，模型权重冻结。",
+    "venue": "SIGGRAPH",
+    "year": 2023,
+    "paper": "https://arxiv.org/abs/2301.13826",
+    "venueSource": "https://arxiv.org/abs/2301.13826",
+    "code": null
+  },
+  {
+    "name": "Consistency Models",
+    "title": "Consistency Models",
+    "authors": [
+      "Song, Yang",
+      "Dhariwal, Prafulla",
+      "Chen, Mark",
+      "Sutskever, Ilya"
+    ],
+    "family": "图像生成",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "蒸馏",
+      "数值求解与少步采样"
+    ],
+    "summary": "学习将同一概率流轨迹上的噪声状态映射到一致终点，使生成支持一步或少步采样。",
+    "training": "训练一致性模型，可从教师蒸馏或独立训练。",
+    "venue": "ICML",
+    "year": 2023,
+    "paper": "https://arxiv.org/abs/2303.01469",
+    "venueSource": "https://proceedings.mlr.press/v202/song23a.html",
+    "code": null
+  },
+  {
+    "name": "ControlNet",
+    "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
+    "authors": [
+      "Zhang, Lvmin",
+      "Rao, Anyi",
+      "Agrawala, Maneesh"
+    ],
+    "family": "图像生成",
+    "track": "training-required",
+    "objective": "Steering",
+    "techniques": [
+      "条件控制"
+    ],
+    "summary": "向冻结的文本到图像模型添加可训练控制分支，通过边缘、姿态或深度图引导空间布局。",
+    "training": "必须先训练与控制信号对应的分支。",
+    "venue": "ICCV",
+    "year": 2023,
+    "paper": "https://arxiv.org/abs/2302.05543",
+    "venueSource": "https://openaccess.thecvf.com/content/ICCV2023/html/Zhang_Adding_Conditional_Control_to_Text-to-Image_Diffusion_Models_ICCV_2023_paper.html",
+    "code": "https://github.com/lllyasviel/ControlNet"
+  },
+  {
+    "name": "Draft & Verify",
+    "title": "Draft & Verify: Lossless Large Language Model Acceleration via Self-Speculative Decoding",
+    "authors": [
+      "Zhang, Jun",
+      "Wang, Jue",
+      "Li, Huan",
+      "Shou, Lidan",
+      "Chen, Ke",
+      "Chen, Gang",
+      "Mehrotra, Sharad"
+    ],
+    "family": "LLM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "推测验证",
+      "层与步数裁剪"
+    ],
+    "summary": "用跳过部分中间层的同一模型起草候选，再由完整模型并行验证，减少逐 token 串行调用。",
+    "training": "使用已有模型自起草，需要选择跳层方案。",
+    "venue": "ACL",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2309.08168",
+    "venueSource": "https://aclanthology.org/2024.acl-long.607/",
+    "code": null
+  },
+  {
+    "name": "Lookahead Decoding",
+    "title": "Break the Sequential Dependency of LLM Inference Using Lookahead Decoding",
+    "authors": [
+      "Fu, Yichao",
+      "Bailis, Peter",
+      "Stoica, Ion",
+      "Zhang, Hao"
+    ],
+    "family": "LLM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "推测验证",
+      "并行解码"
+    ],
+    "summary": "通过 Jacobi 迭代产生 n-gram 候选，边收集候选边在同一前向中验证，适合重复模式较多的生成。",
+    "training": "从当前生成轨迹获得候选。",
+    "venue": "ICML",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2402.02057",
+    "venueSource": "https://proceedings.mlr.press/v235/fu24a.html",
+    "code": "https://github.com/hao-ai-lab/LookaheadDecoding"
+  },
+  {
+    "name": "H₂O",
+    "title": "H₂O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+    "authors": [
+      "Zhang, Zhenyu",
+      "Sheng, Ying",
+      "Zhou, Tianyi",
+      "Chen, Tianlong",
+      "Zheng, Lianmin",
+      "Cai, Ruisi",
+      "Song, Zhao",
+      "Tian, Yuandong",
+      "Ré, Christopher",
+      "Barrett, Clark",
+      "Wang, Zhangyang",
+      "Chen, Beidi"
+    ],
+    "family": "LLM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "缓存复用"
+    ],
+    "summary": "按累计注意力与最近访问保留少量 KV，在受限缓存中维持常被注意到的历史 token。",
+    "training": "在线估计重要性并淘汰缓存。",
+    "venue": "NeurIPS",
+    "year": 2023,
+    "paper": "https://arxiv.org/abs/2306.14048",
+    "venueSource": "https://doi.org/10.52202/075280-1506",
+    "code": "https://github.com/FMInference/H2O"
+  },
+  {
+    "name": "AWQ",
+    "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "authors": [
+      "Lin, Ji",
+      "Tang, Jiaming",
+      "Tang, Haotian",
+      "Yang, Shang",
+      "Chen, Wei-Ming",
+      "Wang, Wei-Chen",
+      "Xiao, Guangxuan",
+      "Dang, Xingyu",
+      "Gan, Chuang",
+      "Han, Song"
+    ],
+    "family": "LLM",
+    "track": "training-free",
+    "objective": "Acceleration",
+    "techniques": [
+      "量化"
+    ],
+    "summary": "从激活统计识别重要的权重通道，通过等价缩放降低低比特权重量化的误差。",
+    "training": "依赖代表性输入校准缩放系数，无反向传播。",
+    "venue": "MLSys",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2306.00978",
+    "venueSource": "https://arxiv.org/abs/2306.00978",
+    "code": "https://github.com/mit-han-lab/llm-awq"
+  },
+  {
+    "name": "DoLa",
+    "title": "DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models",
+    "authors": [
+      "Chuang, Yung-Sung",
+      "Xie, Yujia",
+      "Luo, Hongyin",
+      "Kim, Yoon",
+      "Glass, James",
+      "He, Pengcheng"
+    ],
+    "family": "LLM",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "对比解码"
+    ],
+    "summary": "将浅层与深层的隐藏状态投影到词表，对比 logits，以突出后层形成的事实信息。",
+    "training": "读取冻结模型不同层的预测。",
+    "venue": "ICLR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2309.03883",
+    "venueSource": "https://arxiv.org/abs/2309.03883",
+    "code": "https://github.com/voidism/DoLa"
+  },
+  {
+    "name": "EAGLE",
+    "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+    "authors": [
+      "Li, Yuhui",
+      "Wei, Fangyun",
+      "Zhang, Chao",
+      "Zhang, Hongyang"
+    ],
+    "family": "LLM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "推测验证"
+    ],
+    "summary": "在目标模型的特征空间预测下一步表示，配合 token 信息降低不确定性，再由目标模型校验候选树。",
+    "training": "目标 LLM 冻结，草稿网络需要专门训练。",
+    "venue": "ICML",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2401.15077",
+    "venueSource": "https://proceedings.mlr.press/v235/li24bt.html",
+    "code": "https://github.com/SafeAILab/EAGLE"
+  },
+  {
+    "name": "Medusa",
+    "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+    "authors": [
+      "Cai, Tianle",
+      "Li, Yuhong",
+      "Geng, Zhengyang",
+      "Peng, Hongwu",
+      "Lee, Jason D.",
+      "Chen, Deming",
+      "Dao, Tri"
+    ],
+    "family": "LLM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "推测验证",
+      "并行解码"
+    ],
+    "summary": "多个解码头同时预测后续位置，树状注意力验证候选，减少串行解码轮数。",
+    "training": "新增草稿头需要训练。",
+    "venue": "ICML",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2401.10774",
+    "venueSource": "https://proceedings.mlr.press/v235/cai24b.html",
+    "code": "https://github.com/FasterDecoding/Medusa"
+  },
+  {
+    "name": "LayerSkip",
+    "title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+    "authors": [
+      "Elhoushi, Mostafa",
+      "Shrivastava, Akshat",
+      "Liskovich, Diana",
+      "Hosmer, Basil",
+      "Wasti, Bram",
+      "Lai, Liangzhen",
+      "Mahmoud, Anas",
+      "Acun, Bilge",
+      "Agarwal, Saurabh",
+      "Roman, Ahmed",
+      "Aly, Ahmed A",
+      "Chen, Beidi",
+      "Wu, Carole-Jean"
+    ],
+    "family": "LLM",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "层与步数裁剪",
+      "推测验证"
+    ],
+    "summary": "训练时引入分层随机丢弃和早退损失，让浅层具备可用于自推测解码的预测能力。",
+    "training": "需要接受 LayerSkip 训练的检查点。",
+    "venue": "ACL",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2404.16710",
+    "venueSource": "https://aclanthology.org/2024.acl-long.681/",
+    "code": "https://github.com/facebookresearch/LayerSkip"
+  },
+  {
+    "name": "PerSAM",
+    "title": "Personalize Segment Anything Model with One Shot",
+    "authors": [
+      "Zhang, Renrui",
+      "Jiang, Zhengkai",
+      "Guo, Ziyu",
+      "Yan, Shilin",
+      "Pan, Junting",
+      "Ma, Xianzheng",
+      "Dong, Hao",
+      "Gao, Peng",
+      "Li, Hongsheng"
+    ],
+    "family": "视觉分割",
+    "track": "training-free",
+    "objective": "Steering",
+    "techniques": [
+      "条件控制",
+      "注意力干预"
+    ],
+    "summary": "给 SAM 一张带掩码的参考图，通过目标定位、注意力引导和掩码细化，在新图中分割同一对象。",
+    "training": "此条对应基础 PerSAM。参考图和掩码由用户提供。",
+    "venue": "ICLR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2305.03048",
+    "venueSource": "https://iclr.cc/virtual/2024/poster/19398",
+    "code": "https://github.com/ZrrSkywalker/Personalize-SAM"
+  },
+  {
+    "name": "PerSAM-F",
+    "title": "Personalize Segment Anything Model with One Shot",
+    "authors": [
+      "Zhang, Renrui",
+      "Jiang, Zhengkai",
+      "Guo, Ziyu",
+      "Yan, Shilin",
+      "Pan, Junting",
+      "Ma, Xianzheng",
+      "Dong, Hao",
+      "Gao, Peng",
+      "Li, Hongsheng"
+    ],
+    "family": "视觉分割",
+    "track": "training-required",
+    "objective": "Steering",
+    "techniques": [
+      "条件控制",
+      "测试时优化"
+    ],
+    "summary": "对单个参考对象拟合多个尺度掩码的组合权重，改善物体尺度存在歧义时的分割结果。",
+    "training": "每个新对象需学习两个权重，与基础 PerSAM 分列。",
+    "venue": "ICLR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2305.03048",
+    "venueSource": "https://iclr.cc/virtual/2024/poster/19398",
+    "code": "https://github.com/ZrrSkywalker/Personalize-SAM"
+  },
+  {
+    "name": "EfficientSAM",
+    "title": "EfficientSAM: Leveraged Masked Image Pretraining for Efficient Segment Anything",
+    "authors": [
+      "Xiong, Yunyang",
+      "Varadarajan, Bala",
+      "Wu, Lemeng",
+      "Xiang, Xiaoyu",
+      "Xiao, Fanyi",
+      "Zhu, Chenchen",
+      "Dai, Xiaoliang",
+      "Wang, Dilin",
+      "Sun, Fei",
+      "Iandola, Forrest",
+      "Krishnamoorthi, Raghuraman",
+      "Chandra, Vikas"
+    ],
+    "family": "视觉分割",
+    "track": "training-required",
+    "objective": "Acceleration",
+    "techniques": [
+      "蒸馏",
+      "高效架构"
+    ],
+    "summary": "通过掩码图像预训练让轻量视觉编码器重建 SAM 表征，再用于提示式分割，降低编码开销。",
+    "training": "需预训练学生编码器并训练分割模型。",
+    "venue": "CVPR",
+    "year": 2024,
+    "paper": "https://arxiv.org/abs/2312.00863",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2024/html/Xiong_EfficientSAM_Leveraged_Masked_Image_Pretraining_for_Efficient_Segment_Anything_CVPR_2024_paper.html",
+    "code": "https://github.com/yformer/EfficientSAM"
+  }
+]
