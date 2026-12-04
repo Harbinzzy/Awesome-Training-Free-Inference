@@ -37,7 +37,7 @@ function setupCatalogue(form) {
     }
     for (const group of groups) group.hidden = !group.querySelector(".paper:not([hidden])");
     for (const button of families) button.setAttribute("aria-pressed", String(button.dataset.familyBtn === family));
-    status.textContent = count + " 个方法配置";
+    status.textContent = count + (count === 1 ? " entry" : " entries");
     empty.hidden = count !== 0;
     if (sync && location.protocol !== "file:") {
       const url = new URL(location.href);
@@ -84,6 +84,11 @@ const form = document.querySelector("#filters");
 if (form) setupCatalogue(form);
 
 for (const table of document.querySelectorAll(".board table")) {
+  const selector = table.closest(".board").querySelector(".protocol-select");
+  if (selector) selector.addEventListener("change", () => {
+    for (const body of table.tBodies) body.hidden = body.dataset.setting !== selector.value;
+    for (const header of table.querySelectorAll("[aria-sort]")) header.removeAttribute("aria-sort");
+  });
   for (const button of table.querySelectorAll(".sort")) {
     button.addEventListener("click", () => {
       const header = button.closest("th");
@@ -92,9 +97,15 @@ for (const table of document.querySelectorAll(".board table")) {
       for (const other of table.querySelectorAll("[aria-sort]")) other.removeAttribute("aria-sort");
       header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
       const col = Number(button.dataset.col);
-      const body = table.tBodies[0];
+      const body = table.querySelector("tbody:not([hidden])");
       const rows = Array.from(body.rows);
-      rows.sort((a,b) => (Number(a.cells[col].textContent) - Number(b.cells[col].textContent)) * (ascending ? 1 : -1));
+      rows.sort((a,b) => {
+        const left = Number(a.cells[col].textContent);
+        const right = Number(b.cells[col].textContent);
+        if (!Number.isFinite(left)) return Number.isFinite(right) ? 1 : 0;
+        if (!Number.isFinite(right)) return -1;
+        return (left - right) * (ascending ? 1 : -1);
+      });
       body.append(...rows);
     });
   }

@@ -1,14 +1,220 @@
 [
   {
+    "family": "VLA",
+    "title": "OpenVLA · LIBERO-Long",
+    "protocol": "NVIDIA A100 · one 224 × 224 external-camera image and one command · 100 policy queries",
+    "source": "https://arxiv.org/html/2502.19645#S5.T2",
+    "columns": [
+      "Action throughput (Hz) ↑",
+      "Query latency (s) ↓",
+      "LIBERO-Long success (%) ↑"
+    ],
+    "note": "PD denotes parallel decoding. AC emits eight action steps per query. Throughput counts actions and latency measures one query.",
+    "rows": [
+      [
+        "PD + AC + Cont-L1",
+        "109.7",
+        "0.0729",
+        "90.7"
+      ],
+      [
+        "PD + AC",
+        "108.8",
+        "0.0735",
+        "86.5"
+      ],
+      [
+        "PD + AC + Diffusion (5 steps)",
+        "35.1",
+        "0.2279",
+        "90.0"
+      ],
+      [
+        "PD + AC + Diffusion (50 steps)",
+        "4.2",
+        "1.9070",
+        "91.1"
+      ],
+      [
+        "OpenVLA",
+        "4.2",
+        "0.2396",
+        "53.7"
+      ]
+    ]
+  },
+  {
+    "family": "VLA",
+    "title": "OpenVLA-OFT · LIBERO visual-token pruning",
+    "protocol": "NVIDIA RTX 4090 · LIBERO Spatial, Object, Goal and Long · OpenVLA-OFT block of SAFE-Pruner Table 1",
+    "source": "https://arxiv.org/html/2605.29662#S4.T1",
+    "columns": [
+      "Backbone latency (ms) ↓",
+      "FLOPs (T) ↓",
+      "Spatial SR (%) ↑",
+      "Object SR (%) ↑",
+      "Goal SR (%) ↑",
+      "Long SR (%) ↑",
+      "Mean SR (%) ↑"
+    ],
+    "rows": [
+      [
+        "OpenVLA-OFT",
+        "70.25",
+        "3.970",
+        "98.4",
+        "98.2",
+        "96.4",
+        "94.2",
+        "96.8"
+      ],
+      [
+        "FastV",
+        "50.24",
+        "2.141",
+        "97.8",
+        "92.8",
+        "95.6",
+        "91.8",
+        "94.5"
+      ],
+      [
+        "SparseVLM",
+        "52.15",
+        "2.289",
+        "98.6",
+        "91.8",
+        "94.8",
+        "92.0",
+        "94.3"
+      ],
+      [
+        "DivPrune",
+        "53.87",
+        "2.126",
+        "97.2",
+        "90.0",
+        "93.4",
+        "89.6",
+        "92.6"
+      ],
+      [
+        "VLA-Cache",
+        "58.14",
+        "2.730",
+        "97.0",
+        "92.2",
+        "94.6",
+        "91.0",
+        "93.7"
+      ],
+      [
+        "VLA-Pruner",
+        "54.53",
+        "2.234",
+        "97.4",
+        "93.0",
+        "94.0",
+        "92.0",
+        "94.1"
+      ],
+      [
+        "SAFE-Pruner",
+        "37.22",
+        "1.722",
+        "98.0",
+        "98.0",
+        "96.2",
+        "93.4",
+        "96.4"
+      ]
+    ],
+    "note": "Latency covers the VLM backbone per control timestep, including pruning overhead and keyframe refreshes. The authors average over all evaluated control timesteps."
+  },
+  {
+    "family": "VLA",
+    "title": "Evo-1 · LIBERO action-flow solvers",
+    "protocol": "Single NVIDIA RTX 4090 · Evo-1 flow-matching action head · LIBERO · ProbeFlow Table II",
+    "source": "https://arxiv.org/html/2603.17850#S4.T2",
+    "columns": [
+      "Action-head latency (ms) ↓",
+      "Success rate (%) ↑"
+    ],
+    "rows": [
+      [
+        "Fixed Euler (50 steps)",
+        "278.7",
+        "92.5"
+      ],
+      [
+        "Fixed Euler (20 steps)",
+        "109.3",
+        "92.3"
+      ],
+      [
+        "Fixed Euler (10 steps)",
+        "54.5",
+        "89.0"
+      ],
+      [
+        "Fixed Euler (5 steps)",
+        "34.0",
+        "86.9"
+      ],
+      [
+        "Fixed Euler (4 steps)",
+        "26.1",
+        "83.2"
+      ],
+      [
+        "RK45",
+        "3769.3",
+        "91.2"
+      ],
+      [
+        "Adams–Bashforth (AB2)",
+        "66.9",
+        "88.9"
+      ],
+      [
+        "Heun (10 steps)",
+        "116.2",
+        "83.3"
+      ],
+      [
+        "Heun (25 steps)",
+        "273.22",
+        "88.2"
+      ],
+      [
+        "AdaFlow",
+        "184.18",
+        "90.2"
+      ],
+      [
+        "ProbeFlow (fixed threshold)",
+        "32.7",
+        "88.7"
+      ],
+      [
+        "ProbeFlow (OSC)",
+        "36.8",
+        "89.25"
+      ]
+    ],
+    "note": "Timing includes all probe evaluations and excludes visual encoding. Baselines and the fixed-threshold variant use five seeds. Oscillation-conditioned routing (OSC) uses three seeds."
+  },
+  {
     "family": "WAM",
     "title": "Cosmos Policy · LIBERO",
-    "protocol": "NVIDIA A40 · 四个任务套件 · 端到端策略查询",
+    "protocol": "Cosmos Policy · NVIDIA A40 · end-to-end policy query · mean across three seeds",
     "source": "https://arxiv.org/html/2610.17141#S4.T1",
     "columns": [
-      "加速比 ↑",
-      "成功率 (%) ↑",
-      "时延 (s) ↓"
+      "Speedup (×) ↑",
+      "Task success (%) ↑",
+      "Latency (s) ↓"
     ],
+    "note": "Mean success across Spatial, Object, Goal and Long. The MARS authors reimplemented C³ache* and X-Cache* on Cosmos Policy.",
     "rows": [
       [
         "MARS (Speed)",
@@ -46,19 +252,19 @@
         "98.05",
         "1.4001"
       ]
-    ],
-    "note": "三次随机种子取均值。C³ache* 和 X-Cache* 为 MARS 作者复现。成功率是四个任务套件的平均值。"
+    ]
   },
   {
     "family": "WAM",
     "title": "Cosmos Policy · LIBERO-PRO",
-    "protocol": "NVIDIA A40 · 四个扰动任务套件 · 端到端策略查询",
+    "protocol": "Cosmos Policy · NVIDIA A40 · end-to-end policy query · mean across three seeds",
     "source": "https://arxiv.org/html/2610.17141#S4.T1",
     "columns": [
-      "加速比 ↑",
-      "成功率 (%) ↑",
-      "时延 (s) ↓"
+      "Speedup (×) ↑",
+      "Task success (%) ↑",
+      "Latency (s) ↓"
     ],
+    "note": "Mean success across Spatial, Object, Goal and Long. The MARS authors reimplemented C³ache* and X-Cache* on Cosmos Policy.",
     "rows": [
       [
         "MARS (Speed)",
@@ -96,63 +302,1616 @@
         "45.63",
         "1.4044"
       ]
-    ],
-    "note": "三次随机种子取均值。C³ache* 和 X-Cache* 为 MARS 作者复现。成功率是四个任务套件的平均值。"
+    ]
   },
   {
-    "family": "VLA",
-    "title": "OpenVLA · LIBERO-Long",
-    "protocol": "NVIDIA A100 · 单张 224 × 224 外部相机图像 + 语言指令 · 100 次查询",
-    "source": "https://arxiv.org/html/2502.19645#S5.T2",
+    "family": "WAM",
+    "title": "Cosmos Policy · RoboCasa",
+    "protocol": "NVIDIA A40 · end-to-end policy query · MARS evaluation",
+    "source": "https://arxiv.org/html/2610.17141#S4.T2",
     "columns": [
-      "动作吞吐 (Hz) ↑",
-      "单次查询 (s) ↓",
-      "Long 成功率 (%) ↑"
+      "Speedup (×) ↑",
+      "Task success (%) ↑",
+      "Latency (s) ↓"
     ],
+    "note": "The authors reimplemented C³ache* and X-Cache*. All rows use the same policy backbone.",
     "rows": [
       [
-        "PD + AC + Cont-L1",
-        "109.7",
-        "0.0729",
-        "90.7"
+        "Cosmos Policy",
+        "1.00",
+        "66.69",
+        "2.2958"
       ],
       [
-        "PD + AC",
-        "108.8",
-        "0.0735",
-        "86.5"
+        "DiCache",
+        "1.50",
+        "66.47",
+        "1.5305"
       ],
       [
-        "PD + AC + Diffusion (5 步)",
-        "35.1",
-        "0.2279",
-        "90.0"
+        "C³ache*",
+        "1.81",
+        "65.00",
+        "1.2653"
       ],
       [
-        "PD + AC + Diffusion (50 步)",
-        "4.2",
-        "1.9070",
-        "91.1"
+        "X-Cache*",
+        "1.20",
+        "66.37",
+        "1.9202"
       ],
       [
-        "OpenVLA",
-        "4.2",
-        "0.2396",
-        "53.7"
+        "Falcon",
+        "1.21",
+        "66.47",
+        "1.8968"
+      ],
+      [
+        "MARS",
+        "2.10",
+        "66.94",
+        "1.0911"
       ]
+    ]
+  },
+  {
+    "family": "WAM",
+    "title": "Fast-WAM · RoboTwin 2.0 prefill",
+    "protocol": "50 tasks · 100 episodes per task · two action-denoising steps",
+    "source": "https://arxiv.org/html/2610.11401#S5.T1",
+    "columns": [
+      "Video prefill (TFLOPs) ↓",
+      "Task success (%) ↑"
     ],
-    "note": "表 II 的单视角配置。PD 为并行解码，AC 的动作块长为 8。吞吐量按动作步计算，时延按一次查询计算。"
+    "note": "FLOPs cover the video DiT prefill for one chunk. Each comparison method is calibrated against the first WAM-Cache budget for that condition.",
+    "settings": [
+      {
+        "label": "Clean",
+        "rows": [
+          [
+            "Fast-WAM",
+            "1.053",
+            "90.16"
+          ],
+          [
+            "FastV",
+            "0.618",
+            "62.72"
+          ],
+          [
+            "ToMe",
+            "0.622",
+            "77.92"
+          ],
+          [
+            "Eventful",
+            "0.623",
+            "52.94"
+          ],
+          [
+            "VLA-Cache",
+            "0.623",
+            "86.16"
+          ],
+          [
+            "WAM-Cache",
+            "0.615",
+            "88.36"
+          ],
+          [
+            "WAM-Cache (larger budget)",
+            "0.756",
+            "90.08"
+          ]
+        ]
+      },
+      {
+        "label": "Randomized",
+        "rows": [
+          [
+            "Fast-WAM",
+            "1.053",
+            "89.66"
+          ],
+          [
+            "FastV",
+            "0.642",
+            "60.18"
+          ],
+          [
+            "ToMe",
+            "0.639",
+            "74.14"
+          ],
+          [
+            "Eventful",
+            "0.641",
+            "51.36"
+          ],
+          [
+            "VLA-Cache",
+            "0.649",
+            "84.26"
+          ],
+          [
+            "WAM-Cache",
+            "0.639",
+            "88.32"
+          ],
+          [
+            "WAM-Cache (larger budget)",
+            "0.663",
+            "89.56"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "family": "WAM",
+    "title": "Fast-WAM · LIBERO prefill",
+    "protocol": "500 episodes per suite · two action-denoising steps",
+    "source": "https://arxiv.org/html/2610.11401#S5.T2",
+    "columns": [
+      "Video prefill (TFLOPs) ↓",
+      "Spatial SR (%) ↑",
+      "Object SR (%) ↑",
+      "Goal SR (%) ↑",
+      "Long SR (%) ↑",
+      "Mean SR (%) ↑"
+    ],
+    "note": "The larger WAM-Cache budget matches dense prefill’s mean success rate in this evaluation.",
+    "rows": [
+      [
+        "Fast-WAM",
+        "0.859",
+        "96.80",
+        "99.40",
+        "96.00",
+        "93.80",
+        "96.50"
+      ],
+      [
+        "FastV",
+        "0.588",
+        "73.20",
+        "93.60",
+        "75.40",
+        "73.00",
+        "78.80"
+      ],
+      [
+        "ToMe",
+        "0.587",
+        "94.20",
+        "97.60",
+        "92.20",
+        "83.80",
+        "91.95"
+      ],
+      [
+        "Eventful",
+        "0.599",
+        "95.40",
+        "97.60",
+        "94.20",
+        "87.40",
+        "93.65"
+      ],
+      [
+        "VLA-Cache",
+        "0.588",
+        "96.00",
+        "98.40",
+        "94.80",
+        "90.20",
+        "94.85"
+      ],
+      [
+        "WAM-Cache",
+        "0.582",
+        "96.20",
+        "99.20",
+        "97.60",
+        "90.40",
+        "95.85"
+      ],
+      [
+        "WAM-Cache (larger budget)",
+        "0.635",
+        "96.80",
+        "99.60",
+        "95.60",
+        "94.00",
+        "96.50"
+      ]
+    ]
+  },
+  {
+    "family": "WAM",
+    "title": "FastWAM-Joint · LIBERO",
+    "protocol": "RTX 4090 · four LIBERO suites",
+    "source": "https://arxiv.org/html/2609.38984#S5.T1",
+    "columns": [
+      "Speedup (×) ↑",
+      "Relative FLOPs (%) ↓",
+      "Spatial SR (%) ↑",
+      "Object SR (%) ↑",
+      "Goal SR (%) ↑",
+      "Long SR (%) ↑",
+      "Mean SR (%) ↑"
+    ],
+    "note": "The dense policy provides the reference for speedup and relative FLOPs. WorldCache refers to the heterogeneous-token caching method by Feng et al.",
+    "rows": [
+      [
+        "FastWAM-Joint",
+        "1.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        "98.20",
+        "97.80",
+        "98.75"
+      ],
+      [
+        "ActionCache",
+        "1.33",
+        "74.93",
+        "99.20",
+        "98.40",
+        "96.80",
+        "95.60",
+        "97.50"
+      ],
+      [
+        "ToCa",
+        "1.09",
+        "69.19",
+        "98.80",
+        "99.80",
+        "98.60",
+        "98.60",
+        "98.95"
+      ],
+      [
+        "C³ache",
+        "1.30",
+        "75.00",
+        "98.60",
+        "99.40",
+        "97.60",
+        "97.40",
+        "98.25"
+      ],
+      [
+        "SpecPrune-VLA",
+        "1.43",
+        "73.53",
+        "97.20",
+        "99.80",
+        "96.80",
+        "92.40",
+        "96.55"
+      ],
+      [
+        "WorldCache",
+        "1.62",
+        "60.00",
+        "99.60",
+        "99.80",
+        "98.00",
+        "98.60",
+        "99.00"
+      ],
+      [
+        "Sparse-WAM",
+        "1.98",
+        "49.65",
+        "98.80",
+        "99.20",
+        "98.60",
+        "97.20",
+        "98.45"
+      ]
+    ]
+  },
+  {
+    "family": "WAM",
+    "title": "Cosmos 3 · RoboLab-120",
+    "protocol": "RTX 4090 · 120 tasks across three difficulty levels",
+    "source": "https://arxiv.org/html/2609.38984#S5.T2",
+    "columns": [
+      "Speedup (×) ↑",
+      "Relative FLOPs (%) ↓",
+      "Simple SR (%) ↑",
+      "Moderate SR (%) ↑",
+      "Complex SR (%) ↑",
+      "Mean SR (%) ↑"
+    ],
+    "note": "The dense policy provides the reference for speedup and relative FLOPs. WorldCache refers to the heterogeneous-token caching method by Feng et al.",
+    "settings": [
+      {
+        "label": "Cosmos3-Edge",
+        "rows": [
+          [
+            "Cosmos3-Edge",
+            "1.00",
+            "100.00",
+            "25.60",
+            "23.30",
+            "11.80",
+            "22.90"
+          ],
+          [
+            "ActionCache",
+            "1.22",
+            "97.82",
+            "24.84",
+            "23.59",
+            "10.59",
+            "22.42"
+          ],
+          [
+            "ToCa",
+            "1.26",
+            "65.68",
+            "9.84",
+            "14.10",
+            "1.18",
+            "10.00"
+          ],
+          [
+            "C³ache",
+            "1.51",
+            "75.14",
+            "9.06",
+            "12.82",
+            "0.59",
+            "9.08"
+          ],
+          [
+            "SpecPrune-VLA",
+            "1.52",
+            "50.35",
+            "10.31",
+            "14.10",
+            "0.00",
+            "10.08"
+          ],
+          [
+            "WorldCache",
+            "1.52",
+            "75.14",
+            "21.56",
+            "21.03",
+            "11.18",
+            "19.92"
+          ],
+          [
+            "Sparse-WAM",
+            "1.85",
+            "60.73",
+            "25.00",
+            "25.90",
+            "8.82",
+            "23.00"
+          ]
+        ]
+      },
+      {
+        "label": "Cosmos3-Nano-Policy",
+        "rows": [
+          [
+            "Cosmos3-Nano-Policy",
+            "1.00",
+            "100.00",
+            "40.63",
+            "35.38",
+            "25.29",
+            "36.75"
+          ],
+          [
+            "ActionCache",
+            "1.13",
+            "98.75",
+            "40.16",
+            "32.05",
+            "21.18",
+            "34.83"
+          ],
+          [
+            "ToCa",
+            "1.33",
+            "65.21",
+            "9.69",
+            "12.82",
+            "0.00",
+            "9.33"
+          ],
+          [
+            "C³ache",
+            "1.48",
+            "75.00",
+            "16.09",
+            "13.08",
+            "1.18",
+            "13.00"
+          ],
+          [
+            "SpecPrune-VLA",
+            "1.88",
+            "54.79",
+            "27.50",
+            "23.08",
+            "11.76",
+            "23.83"
+          ],
+          [
+            "WorldCache",
+            "1.48",
+            "75.00",
+            "36.56",
+            "30.00",
+            "20.00",
+            "32.08"
+          ],
+          [
+            "Sparse-WAM",
+            "1.81",
+            "59.78",
+            "40.16",
+            "32.82",
+            "24.12",
+            "35.50"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "family": "WAM",
+    "title": "Efficient-WAM · real-robot manipulation",
+    "protocol": "RTX 4090 · 16 actions per chunk · five manipulation tasks",
+    "source": "https://arxiv.org/html/2606.10040#S4.T2",
+    "columns": [
+      "Mean success (%) ↑",
+      "Chunk latency (ms) ↓",
+      "Amortized latency/action (ms) ↓"
+    ],
+    "note": "The authors average success over five tasks. Towel folding uses a separate robot platform. Amortized per-action latency divides chunk time by 16.",
+    "rows": [
+      [
+        "π0.5",
+        "60.0",
+        "113.0",
+        "7.1"
+      ],
+      [
+        "Motus",
+        "64.0",
+        "3215.0",
+        "200.9"
+      ],
+      [
+        "Efficient-WAM",
+        "65.0",
+        "98.0",
+        "6.1"
+      ]
+    ]
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "ScanNet-50 · FastVGGT",
+    "protocol": "One NVIDIA A800 80 GiB · multi-view point-cloud reconstruction",
+    "source": "https://arxiv.org/html/2509.02560#S4.T2",
+    "columns": [
+      "Runtime (s) ↓",
+      "Chamfer distance ↓"
+    ],
+    "note": "All rows and all four view counts from Table 2. VGGT* discards unused intermediate features. OOM is the outcome reported for that implementation and hardware.",
+    "settings": [
+      {
+        "label": "500 input views",
+        "rows": [
+          [
+            "π³",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "StreamVGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "97.3",
+            "0.701"
+          ],
+          [
+            "CUT3R",
+            "18.8",
+            "0.774"
+          ],
+          [
+            "VGGT*",
+            "177.5",
+            "0.420"
+          ],
+          [
+            "FastVGGT",
+            "55.2",
+            "0.411"
+          ]
+        ]
+      },
+      {
+        "label": "100 input views",
+        "rows": [
+          [
+            "π³",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "StreamVGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "4.8",
+            "0.723"
+          ],
+          [
+            "CUT3R",
+            "3.6",
+            "0.767"
+          ],
+          [
+            "VGGT*",
+            "9.1",
+            "0.423"
+          ],
+          [
+            "FastVGGT",
+            "5.4",
+            "0.426"
+          ]
+        ]
+      },
+      {
+        "label": "300 input views",
+        "rows": [
+          [
+            "π³",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "StreamVGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "34.9",
+            "0.711"
+          ],
+          [
+            "CUT3R",
+            "11.1",
+            "0.775"
+          ],
+          [
+            "VGGT*",
+            "131.4",
+            "0.416"
+          ],
+          [
+            "FastVGGT",
+            "23.8",
+            "0.416"
+          ]
+        ]
+      },
+      {
+        "label": "1000 input views",
+        "rows": [
+          [
+            "π³",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "StreamVGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "397.8",
+            "0.684"
+          ],
+          [
+            "CUT3R",
+            "34.8",
+            "0.786"
+          ],
+          [
+            "VGGT*",
+            "724.6",
+            "0.471"
+          ],
+          [
+            "FastVGGT",
+            "180.7",
+            "0.425"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "ScanNet-50 · RegimeVGGT",
+    "protocol": "One NVIDIA H800 80 GB · multi-view point-cloud reconstruction",
+    "source": "https://arxiv.org/html/2606.18439#S4.T2",
+    "columns": [
+      "Runtime (s) ↓",
+      "Chamfer distance ↓"
+    ],
+    "note": "All rows and all four view counts from Table 2. VGGT* discards unused intermediate features. OOM is the outcome reported for that implementation and hardware.",
+    "settings": [
+      {
+        "label": "500 input views",
+        "rows": [
+          [
+            "VGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "73.0",
+            "0.701"
+          ],
+          [
+            "CUT3R",
+            "14.1",
+            "0.774"
+          ],
+          [
+            "VGGT*",
+            "130.2",
+            "0.467"
+          ],
+          [
+            "FastVGGT",
+            "41.4",
+            "0.453"
+          ],
+          [
+            "S-VGGT",
+            "26.1",
+            "0.439"
+          ],
+          [
+            "RegimeVGGT",
+            "25.6",
+            "0.452"
+          ]
+        ]
+      },
+      {
+        "label": "100 input views",
+        "rows": [
+          [
+            "VGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "3.6",
+            "0.723"
+          ],
+          [
+            "CUT3R",
+            "2.7",
+            "0.767"
+          ],
+          [
+            "VGGT*",
+            "6.8",
+            "0.438"
+          ],
+          [
+            "FastVGGT",
+            "3.7",
+            "0.425"
+          ],
+          [
+            "S-VGGT",
+            "3.2",
+            "0.427"
+          ],
+          [
+            "RegimeVGGT",
+            "3.0",
+            "0.430"
+          ]
+        ]
+      },
+      {
+        "label": "300 input views",
+        "rows": [
+          [
+            "VGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "26.2",
+            "0.711"
+          ],
+          [
+            "CUT3R",
+            "8.3",
+            "0.775"
+          ],
+          [
+            "VGGT*",
+            "48.7",
+            "0.454"
+          ],
+          [
+            "FastVGGT",
+            "17.8",
+            "0.447"
+          ],
+          [
+            "S-VGGT",
+            "14.3",
+            "0.444"
+          ],
+          [
+            "RegimeVGGT",
+            "12.2",
+            "0.449"
+          ]
+        ]
+      },
+      {
+        "label": "1000 input views",
+        "rows": [
+          [
+            "VGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "Fast3R",
+            "299.0",
+            "0.684"
+          ],
+          [
+            "CUT3R",
+            "26.1",
+            "0.786"
+          ],
+          [
+            "VGGT*",
+            "477.3",
+            "0.463"
+          ],
+          [
+            "FastVGGT",
+            "113.5",
+            "0.464"
+          ],
+          [
+            "S-VGGT",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "RegimeVGGT",
+            "71.5",
+            "0.465"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "RegVGGT · camera pose",
+    "protocol": "ECCV 2026 · RTX 3090 24 GB · matched sequence length and dataset",
+    "source": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/6827.pdf#page=10",
+    "columns": [
+      "ATE (m) ↓",
+      "RPE translation ↓",
+      "RPE rotation ↓"
+    ],
+    "note": "All four configurations use the same memory-saving implementation. The asterisk marks discarded intermediate features from 20 layers.",
+    "settings": [
+      {
+        "label": "TUM Dynamics · 800 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.162",
+            "0.028",
+            "1.572"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.130",
+            "0.045",
+            "1.646"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.121",
+            "0.020",
+            "1.354"
+          ],
+          [
+            "RegVGGT*",
+            "0.109",
+            "0.016",
+            "1.288"
+          ]
+        ]
+      },
+      {
+        "label": "ScanNet · 800 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "1.045",
+            "0.100",
+            "14.837"
+          ],
+          [
+            "InfiniteVGGT*",
+            "1.007",
+            "0.138",
+            "12.405"
+          ],
+          [
+            "XStreamVGGT*",
+            "1.000",
+            "0.089",
+            "10.225"
+          ],
+          [
+            "RegVGGT*",
+            "0.949",
+            "0.071",
+            "6.662"
+          ]
+        ]
+      },
+      {
+        "label": "TUM Dynamics · 900 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.160",
+            "0.027",
+            "1.632"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.132",
+            "0.043",
+            "1.709"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.147",
+            "0.024",
+            "1.579"
+          ],
+          [
+            "RegVGGT*",
+            "0.125",
+            "0.016",
+            "1.373"
+          ]
+        ]
+      },
+      {
+        "label": "ScanNet · 900 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "1.073",
+            "0.100",
+            "15.159"
+          ],
+          [
+            "InfiniteVGGT*",
+            "1.036",
+            "0.146",
+            "11.861"
+          ],
+          [
+            "XStreamVGGT*",
+            "1.029",
+            "0.090",
+            "10.865"
+          ],
+          [
+            "RegVGGT*",
+            "0.976",
+            "0.072",
+            "6.779"
+          ]
+        ]
+      },
+      {
+        "label": "TUM Dynamics · 1000 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.174",
+            "0.027",
+            "2.004"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.141",
+            "0.042",
+            "1.865"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.174",
+            "0.027",
+            "1.866"
+          ],
+          [
+            "RegVGGT*",
+            "0.135",
+            "0.016",
+            "1.431"
+          ]
+        ]
+      },
+      {
+        "label": "ScanNet · 1000 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "1.114",
+            "0.101",
+            "15.333"
+          ],
+          [
+            "InfiniteVGGT*",
+            "1.061",
+            "0.141",
+            "11.622"
+          ],
+          [
+            "XStreamVGGT*",
+            "1.054",
+            "0.090",
+            "11.182"
+          ],
+          [
+            "RegVGGT*",
+            "0.997",
+            "0.072",
+            "6.656"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "RegVGGT · dense reconstruction",
+    "protocol": "ECCV 2026 · RTX 3090 24 GB · point-map accuracy, completeness and normal consistency",
+    "source": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/6827.pdf#page=11",
+    "columns": [
+      "Accuracy mean ↓",
+      "Accuracy median ↓",
+      "Completeness mean ↓",
+      "Completeness median ↓",
+      "NC mean ↑",
+      "NC median ↑"
+    ],
+    "note": "All four configurations use the same memory-saving implementation. The asterisk marks discarded intermediate features from 20 layers.",
+    "settings": [
+      {
+        "label": "7-Scenes · 200 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.106",
+            "0.047",
+            "0.059",
+            "0.017",
+            "0.578",
+            "0.621"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.067",
+            "0.036",
+            "0.054",
+            "0.005",
+            "0.579",
+            "0.623"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.075",
+            "0.038",
+            "0.029",
+            "0.005",
+            "0.581",
+            "0.627"
+          ],
+          [
+            "RegVGGT*",
+            "0.036",
+            "0.020",
+            "0.024",
+            "0.004",
+            "0.591",
+            "0.643"
+          ]
+        ]
+      },
+      {
+        "label": "NRGBD · 200 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.107",
+            "0.061",
+            "0.035",
+            "0.010",
+            "0.638",
+            "0.741"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.062",
+            "0.042",
+            "0.017",
+            "0.004",
+            "0.631",
+            "0.725"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.076",
+            "0.051",
+            "0.023",
+            "0.005",
+            "0.633",
+            "0.733"
+          ],
+          [
+            "RegVGGT*",
+            "0.043",
+            "0.031",
+            "0.016",
+            "0.004",
+            "0.641",
+            "0.745"
+          ]
+        ]
+      },
+      {
+        "label": "7-Scenes · 250 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.127",
+            "0.062",
+            "0.062",
+            "0.017",
+            "0.567",
+            "0.602"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.096",
+            "0.065",
+            "0.063",
+            "0.008",
+            "0.570",
+            "0.607"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.102",
+            "0.054",
+            "0.030",
+            "0.007",
+            "0.571",
+            "0.610"
+          ],
+          [
+            "RegVGGT*",
+            "0.037",
+            "0.020",
+            "0.022",
+            "0.004",
+            "0.583",
+            "0.629"
+          ]
+        ]
+      },
+      {
+        "label": "NRGBD · 250 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.117",
+            "0.072",
+            "0.050",
+            "0.013",
+            "0.633",
+            "0.729"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.073",
+            "0.048",
+            "0.025",
+            "0.004",
+            "0.628",
+            "0.720"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.080",
+            "0.051",
+            "0.025",
+            "0.004",
+            "0.629",
+            "0.724"
+          ],
+          [
+            "RegVGGT*",
+            "0.050",
+            "0.030",
+            "0.018",
+            "0.004",
+            "0.640",
+            "0.741"
+          ]
+        ]
+      },
+      {
+        "label": "7-Scenes · 300 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.163",
+            "0.091",
+            "0.080",
+            "0.032",
+            "0.552",
+            "0.579"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.122",
+            "0.091",
+            "0.061",
+            "0.009",
+            "0.563",
+            "0.596"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.129",
+            "0.075",
+            "0.036",
+            "0.008",
+            "0.563",
+            "0.596"
+          ],
+          [
+            "RegVGGT*",
+            "0.038",
+            "0.020",
+            "0.022",
+            "0.004",
+            "0.576",
+            "0.617"
+          ]
+        ]
+      },
+      {
+        "label": "NRGBD · 300 frames",
+        "rows": [
+          [
+            "Evict3R*",
+            "0.168",
+            "0.112",
+            "0.062",
+            "0.019",
+            "0.611",
+            "0.683"
+          ],
+          [
+            "InfiniteVGGT*",
+            "0.081",
+            "0.058",
+            "0.026",
+            "0.004",
+            "0.622",
+            "0.707"
+          ],
+          [
+            "XStreamVGGT*",
+            "0.102",
+            "0.068",
+            "0.035",
+            "0.005",
+            "0.618",
+            "0.702"
+          ],
+          [
+            "RegVGGT*",
+            "0.068",
+            "0.041",
+            "0.026",
+            "0.006",
+            "0.630",
+            "0.724"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "GPA-VGGT · forward-pass time",
+    "protocol": "One RTX A6000 48 GiB · complete forward pass including camera and depth heads",
+    "source": "https://arxiv.org/html/2610.37000#S5.T4",
+    "columns": [
+      "10 views (s) ↓",
+      "32 views (s) ↓",
+      "64 views (s) ↓",
+      "100 views (s) ↓",
+      "200 views (s) ↓",
+      "500 views (s) ↓"
+    ],
+    "note": "Each column is a separate input length. The paper calls the block-sparse VGGT baseline FasterVGGT.",
+    "rows": [
+      [
+        "vanilla VGGT",
+        "0.84",
+        "3.84",
+        "12.46",
+        "24.01",
+        "86.78",
+        "513.78"
+      ],
+      [
+        "FastVGGT",
+        "0.85",
+        "2.81",
+        "6.46",
+        "11.71",
+        "33.91",
+        "169.43"
+      ],
+      [
+        "FasterVGGT",
+        "0.78",
+        "2.66",
+        "6.18",
+        "11.29",
+        "32.27",
+        "OOM"
+      ],
+      [
+        "AVGGT(2)",
+        "0.78",
+        "2.76",
+        "6.70",
+        "12.66",
+        "37.02",
+        "184.03"
+      ],
+      [
+        "AVGGT(4)",
+        "0.76",
+        "2.51",
+        "5.58",
+        "9.86",
+        "25.82",
+        "111.74"
+      ],
+      [
+        "GPA-VGGT",
+        "0.78",
+        "2.76",
+        "6.49",
+        "11.92",
+        "33.65",
+        "158.63"
+      ]
+    ]
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "GPA-VGGT · peak memory",
+    "protocol": "RTX A6000 48 GiB · peak allocated GPU memory after warm-up",
+    "source": "https://arxiv.org/html/2610.37000#A2.T1",
+    "columns": [
+      "10 views (GiB) ↓",
+      "32 views (GiB) ↓",
+      "64 views (GiB) ↓",
+      "100 views (GiB) ↓",
+      "200 views (GiB) ↓",
+      "300 views (GiB) ↓",
+      "400 views (GiB) ↓",
+      "500 views (GiB) ↓"
+    ],
+    "note": "AVGGT’s two settings have the same peak memory in Table S1. The baseline uses the memory-efficient VGGT implementation.",
+    "rows": [
+      [
+        "VGGT*",
+        "4.58",
+        "5.12",
+        "6.08",
+        "8.27",
+        "14.37",
+        "20.47",
+        "26.57",
+        "32.67"
+      ],
+      [
+        "FastVGGT",
+        "4.58",
+        "5.12",
+        "6.85",
+        "9.48",
+        "16.78",
+        "24.08",
+        "31.38",
+        "38.69"
+      ],
+      [
+        "FasterVGGT",
+        "4.58",
+        "5.12",
+        "7.48",
+        "10.50",
+        "19.46",
+        "29.43",
+        "40.29",
+        "OOM"
+      ],
+      [
+        "AVGGT",
+        "4.58",
+        "5.12",
+        "6.08",
+        "8.27",
+        "14.37",
+        "20.47",
+        "26.57",
+        "32.68"
+      ],
+      [
+        "GPA-VGGT",
+        "4.58",
+        "5.12",
+        "6.08",
+        "8.28",
+        "14.38",
+        "20.48",
+        "26.58",
+        "32.69"
+      ]
+    ]
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "Co-Me · camera pose",
+    "protocol": "One NVIDIA H100 80 GB · scale and input length as specified for each dataset",
+    "source": "https://arxiv.org/html/2511.14751#S4.T2",
+    "columns": [
+      "Latency (ms) ↓",
+      "Speedup (×) ↑",
+      "Rotation AUC@10° ↑",
+      "Translation AUC@10 cm ↑"
+    ],
+    "note": "Speedups use each model family’s own dense baseline. MA denotes MapAnything.",
+    "settings": [
+      {
+        "label": "DTU-MVS · 32 frames",
+        "rows": [
+          [
+            "VGGT",
+            "6081",
+            "1.00",
+            "0.974",
+            "0.981"
+          ],
+          [
+            "VGGT*",
+            "1267",
+            "4.80",
+            "0.974",
+            "0.981"
+          ],
+          [
+            "ToMeSD 0.5",
+            "1091",
+            "5.57",
+            "0.963",
+            "0.971"
+          ],
+          [
+            "FastVGGT",
+            "1998",
+            "3.04",
+            "0.950",
+            "0.980"
+          ],
+          [
+            "Co-Me + VGGT",
+            "788",
+            "7.72",
+            "0.958",
+            "0.963"
+          ],
+          [
+            "π³",
+            "3197",
+            "1.00",
+            "0.965",
+            "0.938"
+          ],
+          [
+            "Co-Me + π³",
+            "824",
+            "3.88",
+            "0.946",
+            "0.902"
+          ],
+          [
+            "DA3-Giant",
+            "1573",
+            "1.00",
+            "0.963",
+            "0.970"
+          ],
+          [
+            "Co-Me + DA3-Giant",
+            "709",
+            "2.22",
+            "0.937",
+            "0.939"
+          ],
+          [
+            "MA",
+            "3472",
+            "1.00",
+            "0.794",
+            "0.638"
+          ],
+          [
+            "Co-Me + MA",
+            "723",
+            "4.80",
+            "0.740",
+            "0.601"
+          ]
+        ]
+      },
+      {
+        "label": "RealEstate-10K · 128 frames",
+        "rows": [
+          [
+            "VGGT",
+            "90875",
+            "1.00",
+            "0.991",
+            "0.903"
+          ],
+          [
+            "VGGT*",
+            "11407",
+            "7.97",
+            "0.990",
+            "0.902"
+          ],
+          [
+            "ToMeSD 0.5",
+            "7643",
+            "11.9",
+            "0.985",
+            "0.879"
+          ],
+          [
+            "FastVGGT",
+            "16255",
+            "5.59",
+            "0.990",
+            "0.900"
+          ],
+          [
+            "Co-Me + VGGT",
+            "5619",
+            "16.2",
+            "0.984",
+            "0.869"
+          ],
+          [
+            "π³",
+            "69587",
+            "1.00",
+            "0.993",
+            "0.944"
+          ],
+          [
+            "Co-Me + π³",
+            "4702",
+            "14.8",
+            "0.987",
+            "0.892"
+          ],
+          [
+            "DA3-Giant",
+            "10568",
+            "1.00",
+            "0.992",
+            "0.944"
+          ],
+          [
+            "Co-Me + DA3-Giant",
+            "4662",
+            "2.27",
+            "0.984",
+            "0.894"
+          ],
+          [
+            "MA",
+            "47260",
+            "1.00",
+            "0.986",
+            "0.868"
+          ],
+          [
+            "Co-Me + MA",
+            "4176",
+            "11.32",
+            "0.979",
+            "0.839"
+          ]
+        ]
+      }
+    ]
   },
   {
     "family": "MLLM",
-    "title": "LLaVA-7B · 视觉 token 压缩",
-    "protocol": "单张 A100 80GB · 576 token 基线 · 压缩方法保留 192 token",
+    "title": "LLaVA-7B · visual-token compression",
+    "protocol": "One A100 80 GB · 576-token baseline · compressed variants retain 192 tokens",
     "source": "https://arxiv.org/html/2410.04417#S4.T1",
     "columns": [
-      "相对基线质量 (%) ↑",
-      "时延 (ms) ↓",
+      "Relative quality (%) ↑",
+      "Latency (ms) ↓",
       "FLOPs (T) ↓"
     ],
+    "note": "Relative quality is the average fraction of baseline performance across eight understanding benchmarks. The uncompressed baseline is 100%.",
     "rows": [
       [
         "LLaVA (576 token)",
@@ -184,42 +1943,150 @@
         "34.87",
         "2.11"
       ]
-    ],
-    "note": "质量使用原表八项理解任务相对基线的平均保留率。100 表示各任务归一化后的基准水平。"
+    ]
   },
   {
-    "family": "VGGT / 3D",
-    "title": "VGGT · ScanNet-50",
-    "protocol": "单张 A800 80 GiB · 每场景 500 张输入 · 点云重建",
-    "source": "https://arxiv.org/html/2509.02560#S4.T2",
+    "family": "MLLM",
+    "title": "LLaVA-OneVision-72B · Speculative video decoding",
+    "protocol": "7B draft model · greedy generation of 256 tokens per query · 90% draft-side visual pruning for SD-Rand and SpecVLM · experiments run on an eight-A100 platform.",
+    "source": "https://arxiv.org/html/2508.16201#S3.T1",
     "columns": [
-      "用时 (s) ↓",
-      "Chamfer 距离 ↓"
+      "VideoDetailedCaption (tokens/s) ↑",
+      "MVBench (tokens/s) ↑",
+      "MVLU (tokens/s) ↑",
+      "LongVideoBench (tokens/s) ↑"
     ],
     "rows": [
       [
-        "FastVGGT",
-        "55.2",
-        "0.411"
+        "Autoregressive decoding",
+        "2.94",
+        "2.93",
+        "3.03",
+        "2.75"
       ],
       [
-        "VGGT*",
-        "177.5",
-        "0.420"
+        "SD-Tree",
+        "6.12",
+        "5.91",
+        "5.75",
+        "5.51"
+      ],
+      [
+        "SD-Rand",
+        "7.36",
+        "6.75",
+        "6.03",
+        "6.73"
+      ],
+      [
+        "SpecVLM",
+        "7.88",
+        "6.87",
+        "6.06",
+        "7.04"
       ]
     ],
-    "note": "摘录表 2 的 500 视图列。VGGT* 沿用作者对对照实现的命名；Chamfer 距离越低表示几何误差越小。"
+    "note": "All four methods in Table 1’s 72B-target/7B-drafter block. SD-Rand selects draft tokens at random. SpecVLM uses verifier-guided selection. The target model verifies the proposed tokens."
   },
   {
-    "family": "视频生成",
+    "family": "MLLM",
+    "title": "Qwen2.5-VL-7B · Video-ChatGPT cache budgets",
+    "protocol": "NVIDIA L40S · FlashAttention · 64 frames per input · 20 randomly sampled examples for efficiency timing · maximum 128 generated tokens.",
+    "source": "https://arxiv.org/html/2604.05887#S4.T3",
+    "columns": [
+      "Decode latency (ms/token) ↓",
+      "KV cache on GPU (GB) ↓",
+      "Video-ChatGPT average score ↑"
+    ],
+    "rows": [
+      [
+        "Full cache (100%)",
+        "58.94",
+        "1.73",
+        "2.93"
+      ],
+      [
+        "HybridKV (20%)",
+        "42.08",
+        "0.40",
+        "2.88"
+      ],
+      [
+        "HybridKV (10%)",
+        "38.65",
+        "0.22",
+        "2.85"
+      ]
+    ],
+    "note": "All configurations from HybridKV Table 3. GPU memory refers to the key/value cache. The quality metric is the average Video-ChatGPT evaluation score."
+  },
+  {
+    "family": "MLLM",
+    "title": "LLaVA-Video-7B · Video QA at a 30% token budget",
+    "protocol": "LLaVA-Video-7B · 30% relative token budget for each compression method · full-token checkpoint as reference.",
+    "source": "https://arxiv.org/html/2501.01986#S5.T1",
+    "columns": [
+      "Paper average ↑",
+      "VideoMME without subtitles ↑",
+      "VideoMME with subtitles ↑",
+      "EgoSchema ↑",
+      "MVBench ↑"
+    ],
+    "rows": [
+      [
+        "Full-token model",
+        "65.9",
+        "63.2",
+        "69.8",
+        "53.4",
+        "61.9"
+      ],
+      [
+        "StreamingLLM",
+        "44.6",
+        "54.7",
+        "65.5",
+        "46.6",
+        "55.2"
+      ],
+      [
+        "FastV",
+        "57.9",
+        "58.7",
+        "67.0",
+        "50.1",
+        "58.0"
+      ],
+      [
+        "PruMerge",
+        "60.9",
+        "60.0",
+        "68.6",
+        "50.7",
+        "56.0"
+      ],
+      [
+        "FrameFusion",
+        "64.8",
+        "61.3",
+        "69.9",
+        "53.0",
+        "59.7"
+      ]
+    ],
+    "note": "All five methods in the LLaVA-Video-7B block of FrameFusion Table 1. The paper average also includes VideoNIAH and NExT-QA subtests. The table reports benchmark scores."
+  },
+  {
+    "family": "Video generation",
     "title": "Open-Sora 1.2 · VBench",
-    "protocol": "NVIDIA A800 80GB · 480p · 51 帧 · 基线 30 步 · FlashAttention",
+    "protocol": "NVIDIA A800 80 GB · 480p · 51 frames · 30-step baseline · FlashAttention",
     "source": "https://arxiv.org/html/2411.19108#S3.T1",
     "columns": [
-      "加速比 ↑",
+      "Speedup (×) ↑",
       "VBench (%) ↑",
-      "时延 (s) ↓"
+      "Latency (s) ↓"
     ],
+    "note": "TeaCache Table 1, Open-Sora 1.2 block. The selected configurations report speed, latency and VBench together.",
     "rows": [
       [
         "TeaCache-fast",
@@ -251,17 +2118,374 @@
         "79.22",
         "44.56"
       ]
+    ]
+  },
+  {
+    "family": "Video generation",
+    "title": "DiCache · denoising-cache comparison",
+    "protocol": "One A800 80 GB · first-layer probe · each backbone uses its own full-step reference",
+    "source": "https://arxiv.org/html/2508.17356#S4.T1",
+    "columns": [
+      "Speedup (×) ↑",
+      "Latency (s) ↓",
+      "LPIPS ↓",
+      "SSIM ↑",
+      "PSNR (dB) ↑"
     ],
-    "note": "摘录表 1 中同时报告质量、加速和时延的配置。fast / slow 为论文给出的缓存配置。"
+    "note": "Similarity metrics compare generated samples with the full-step output. OOM denotes an out-of-memory run. A dash means the source gives no value.",
+    "settings": [
+      {
+        "label": "WAN 2.1",
+        "rows": [
+          [
+            "Original steps",
+            "1.00",
+            "192.47",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Half steps",
+            "1.83",
+            "105.25",
+            "0.4143",
+            "0.6304",
+            "16.19"
+          ],
+          [
+            "Uniform cache (interval 2)",
+            "2.39",
+            "80.44",
+            "0.4740",
+            "0.5927",
+            "15.16"
+          ],
+          [
+            "TeaCache-slow",
+            "1.82",
+            "105.83",
+            "0.1939",
+            "0.8374",
+            "22.60"
+          ],
+          [
+            "TeaCache-fast",
+            "2.20",
+            "87.58",
+            "0.2161",
+            "0.8226",
+            "20.97"
+          ],
+          [
+            "TaylorSeer",
+            "3.43",
+            "56.05",
+            "0.5214",
+            "0.5485",
+            "14.32"
+          ],
+          [
+            "EasyCache",
+            "2.21",
+            "86.96",
+            "0.2013",
+            "0.8562",
+            "24.80"
+          ],
+          [
+            "DiCache",
+            "2.45",
+            "78.42",
+            "0.1734",
+            "0.8885",
+            "26.45"
+          ]
+        ]
+      },
+      {
+        "label": "HunyuanVideo",
+        "rows": [
+          [
+            "Original steps",
+            "1.00",
+            "1186.32",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Half steps",
+            "1.98",
+            "599.65",
+            "0.4138",
+            "0.7134",
+            "17.90"
+          ],
+          [
+            "Uniform cache (interval 2)",
+            "1.91",
+            "622.45",
+            "0.4111",
+            "0.7132",
+            "17.92"
+          ],
+          [
+            "TeaCache-slow",
+            "1.65",
+            "717.21",
+            "0.2762",
+            "0.8114",
+            "22.41"
+          ],
+          [
+            "TeaCache-fast",
+            "2.20",
+            "538.49",
+            "0.2898",
+            "0.8015",
+            "22.01"
+          ],
+          [
+            "TaylorSeer",
+            "OOM",
+            "OOM",
+            "OOM",
+            "OOM",
+            "OOM"
+          ],
+          [
+            "EasyCache",
+            "2.12",
+            "558.71",
+            "0.1558",
+            "0.9270",
+            "30.71"
+          ],
+          [
+            "DiCache",
+            "2.34",
+            "507.24",
+            "0.1492",
+            "0.9396",
+            "32.79"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "family": "Video generation",
+    "title": "Sparse VideoGen2 · sparse attention",
+    "protocol": "NVIDIA H100 · CUDA 12.8 · first 30% of denoising steps use dense attention",
+    "source": "https://arxiv.org/html/2505.18875#S5.T1",
+    "columns": [
+      "End-to-end speedup (×) ↑",
+      "VBench ↑",
+      "PSNR (dB) ↑",
+      "SSIM ↑",
+      "LPIPS ↓",
+      "Attention density (%) ↓",
+      "Compute (PFLOPs) ↓"
+    ],
+    "note": "The table reports end-to-end speedup against full attention for each backbone and task. Similarity metrics use that backbone’s dense output as the reference.",
+    "settings": [
+      {
+        "label": "Wan 2.1 · 14B, 720P, Image-to-Video",
+        "rows": [
+          [
+            "Full attention",
+            "1",
+            "0.841",
+            "—",
+            "—",
+            "—",
+            "100",
+            "526.76"
+          ],
+          [
+            "SpargeAttn",
+            "1.47",
+            "—",
+            "21.181",
+            "0.665",
+            "0.333",
+            "38.99",
+            "366.80"
+          ],
+          [
+            "SVG",
+            "1.56",
+            "0.836",
+            "24.059",
+            "0.813",
+            "0.174",
+            "30.25",
+            "343.88"
+          ],
+          [
+            "Sparse VideoGen2",
+            "1.58",
+            "0.838",
+            "26.562",
+            "0.861",
+            "0.138",
+            "31.28",
+            "346.59"
+          ],
+          [
+            "Sparse VideoGen2-Turbo",
+            "1.84",
+            "0.836",
+            "24.510",
+            "0.812",
+            "0.179",
+            "14.13",
+            "301.62"
+          ]
+        ]
+      },
+      {
+        "label": "Wan 2.1 · 14B, 720P, Text-to-Video",
+        "rows": [
+          [
+            "Full attention",
+            "1",
+            "0.846",
+            "—",
+            "—",
+            "—",
+            "100",
+            "658.46"
+          ],
+          [
+            "SpargeAttn",
+            "1.44",
+            "0.820",
+            "20.519",
+            "0.623",
+            "0.343",
+            "42.03",
+            "468.46"
+          ],
+          [
+            "SVG",
+            "1.58",
+            "0.837",
+            "22.989",
+            "0.785",
+            "0.199",
+            "30.25",
+            "429.86"
+          ],
+          [
+            "Sparse VideoGen2",
+            "1.60",
+            "0.842",
+            "25.808",
+            "0.854",
+            "0.138",
+            "29.51",
+            "427.43"
+          ],
+          [
+            "Sparse VideoGen2-Turbo",
+            "1.89",
+            "0.838",
+            "23.682",
+            "0.789",
+            "0.196",
+            "12.87",
+            "372.89"
+          ]
+        ]
+      },
+      {
+        "label": "Hunyuan · 13B, 720P, Text-to-Video",
+        "rows": [
+          [
+            "Full attention",
+            "1",
+            "0.850",
+            "—",
+            "—",
+            "—",
+            "100",
+            "612.38"
+          ],
+          [
+            "SpargeAttn",
+            "1.53",
+            "—",
+            "27.892",
+            "0.884",
+            "0.151",
+            "42.62",
+            "399.16"
+          ],
+          [
+            "XAttention",
+            "1.56",
+            "0.839",
+            "28.892",
+            "0.898",
+            "0.120",
+            "39.32",
+            "386.90"
+          ],
+          [
+            "SVG",
+            "1.91",
+            "0.845",
+            "29.157",
+            "0.905",
+            "0.120",
+            "29.86",
+            "351.75"
+          ],
+          [
+            "SVG + FP8",
+            "2.3",
+            "0.843",
+            "29.033",
+            "0.902",
+            "0.121",
+            "29.86",
+            "351.75"
+          ],
+          [
+            "Sparse VideoGen2",
+            "2.30",
+            "0.852",
+            "30.452",
+            "0.910",
+            "0.117",
+            "25.45",
+            "335.36"
+          ],
+          [
+            "Sparse VideoGen2 + FP8",
+            "2.55",
+            "0.851",
+            "30.389",
+            "0.908",
+            "0.118",
+            "25.45",
+            "335.36"
+          ]
+        ]
+      }
+    ]
   },
   {
     "family": "LLM",
     "title": "LLaMA2-Chat 7B · MT-Bench",
-    "protocol": "单张 RTX 3090 · FP16 · 温度 0 · 解码吞吐",
+    "protocol": "One RTX 3090 · FP16 · temperature 0 · decoding throughput",
     "source": "https://arxiv.org/html/2401.15077#S4.T4",
     "columns": [
-      "吞吐 (tokens/s) ↑"
+      "Throughput (tokens/s) ↑"
     ],
+    "note": "FP16 column of EAGLE Table 4. EAGLE uses a trained draft network.",
     "rows": [
       [
         "EAGLE + gpt-fast",
@@ -272,10 +2496,9 @@
         "55.1"
       ],
       [
-        "原始 Hugging Face 实现",
+        "Hugging Face baseline",
         "24.5"
       ]
-    ],
-    "note": "表 4 的 FP16 列。EAGLE 使用已训练的草稿网络。"
+    ]
   }
 ]
