@@ -96,7 +96,7 @@
     ],
     "family": "VLA",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Activation steering"
     ],
@@ -122,7 +122,7 @@
     ],
     "family": "VLA",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Contrastive decoding"
     ],
@@ -168,7 +168,7 @@
     ],
     "family": "VLA",
     "track": "training-required",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Value guidance / reranking"
     ],
@@ -379,37 +379,6 @@
     "code": null
   },
   {
-    "name": "Cosmos Policy",
-    "family": "WAM",
-    "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
-    "authors": [
-      "Kim, Moo Jin",
-      "Gao, Yihuai",
-      "Lin, Tsung-Yi",
-      "Lin, Yen-Chen",
-      "Ge, Yunhao",
-      "Lam, Grace",
-      "Liang, Percy",
-      "Song, Shuran",
-      "Liu, Ming-Yu",
-      "Finn, Chelsea",
-      "Gu, Jinwei"
-    ],
-    "track": "training-required",
-    "objective": "Steering",
-    "techniques": [
-      "Value guidance / reranking",
-      "Conditional control"
-    ],
-    "summary": "Encodes actions, future observations and values as video latents. The learned world and value predictions support choosing among candidate action trajectories.",
-    "training": "Post-trains a video model on demonstrations. Policy rollouts can further train its world and value predictions.",
-    "venue": "ICLR",
-    "year": 2026,
-    "paper": "https://arxiv.org/abs/2601.16163",
-    "venueSource": "https://iclr.cc/virtual/2026/poster/10006732",
-    "code": "https://github.com/NVlabs/cosmos-policy"
-  },
-  {
     "name": "FastV",
     "title": "An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models",
     "authors": [
@@ -480,7 +449,7 @@
     ],
     "family": "MLLM",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Contrastive decoding"
     ],
@@ -508,7 +477,7 @@
     ],
     "family": "MLLM",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Attention intervention",
       "Decoding search"
@@ -533,7 +502,7 @@
     ],
     "family": "MLLM",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Contrastive decoding",
       "Attention intervention"
@@ -558,7 +527,7 @@
     ],
     "family": "MLLM",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Attention intervention"
     ],
@@ -583,7 +552,7 @@
     ],
     "family": "MLLM",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Activation steering",
       "Contrastive decoding"
@@ -926,7 +895,7 @@
     ],
     "family": "VGGT / 3D",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "View partitioning"
     ],
@@ -1004,7 +973,7 @@
     ],
     "family": "VGGT / 3D",
     "track": "training-required",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Test-time optimization"
     ],
@@ -1082,7 +1051,7 @@
     ],
     "family": "Video generation",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Noise / sampling guidance"
     ],
@@ -1108,7 +1077,7 @@
     ],
     "family": "Video generation",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Noise / sampling guidance"
     ],
@@ -1294,7 +1263,7 @@
     ],
     "family": "LLM",
     "track": "training-free",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "techniques": [
       "Contrastive decoding"
     ],
@@ -2573,7 +2542,7 @@
       "Chen, Anpei"
     ],
     "family": "VGGT / 3D",
-    "objective": "Steering",
+    "objective": "Performance improvement",
     "track": "training-free",
     "techniques": [
       "Recurrent memory"
@@ -11536,5 +11505,2654 @@
     "venueSource": "https://proceedings.mlr.press/v267/xu25ag.html",
     "paper": "https://arxiv.org/abs/2503.16428",
     "code": null
+  },
+  {
+    "name": "VLS",
+    "title": "VLS: Steering Pretrained Robot Policies via Vision-Language Models",
+    "authors": [
+      "Shuo Liu",
+      "Ishneet Sukhvinder Singh",
+      "Yiqing Xu",
+      "Jiafei Duan",
+      "Ranjay Krishna"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Reward-guided sampling"
+    ],
+    "summary": "A vision-language model writes differentiable rewards for the current task. Their gradients and particle resampling guide action denoising in a frozen robot policy. On LIBERO-PRO, π0.5 success rises from 23.69% to 36.81%.",
+    "training": "Uses pretrained perception and language models to generate rewards at inference.",
+    "year": 2026,
+    "venue": "CoRL",
+    "venueSource": "https://vision-language-steering.github.io/webpage/",
+    "paper": "https://arxiv.org/abs/2602.03973",
+    "code": "https://github.com/Vision-Language-Steering/code"
+  },
+  {
+    "name": "VLA-Pilot",
+    "title": "Towards Deploying VLA without Fine-Tuning: Plug-and-Play Inference-Time VLA Policy Steering via Embodied Evolutionary Diffusion",
+    "authors": [
+      "Zhuo Li",
+      "Junjia Liu",
+      "Zhipeng Dong",
+      "Tao Teng",
+      "Quentin Rouxel",
+      "Darwin Caldwell",
+      "Fei Chen"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Mutates candidate actions in diffusion noise space and uses a multimodal verifier to select and refine them. The authors evaluate six real-world tasks on two robot embodiments.",
+    "training": "Uses an existing policy and verifier during deployment.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2511.14178",
+    "code": null
+  },
+  {
+    "name": "ForeAct",
+    "title": "ForeAct: Steering Your VLA with Efficient Visual Foresight Planning",
+    "authors": [
+      "Zhuoyang Zhang",
+      "Shang Yang",
+      "Qinghao Hu",
+      "Luke J. Huang",
+      "James Hou",
+      "Yufei Sun",
+      "Yao Lu",
+      "Song Han"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Visual foresight conditioning"
+    ],
+    "summary": "Adds a predicted future image and a VLM-generated subtask to the input of π0. Real-world task success on eleven tasks rises from 46.5% to 87.4%.",
+    "training": "The auxiliary foresight generator is pretrained on over one million robot episodes.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_ForeAct_Steering_Your_VLA_with_Efficient_Visual_Foresight_Planning_CVPR_2026_paper.html",
+    "paper": "https://arxiv.org/abs/2602.12322",
+    "code": null
+  },
+  {
+    "name": "RoVer",
+    "title": "RoVer: Robot Reward Model as Test-Time Verifier for Vision-Language-Action Model",
+    "authors": [
+      "Mingtong Dai",
+      "Lingbo Liu",
+      "Yongjie Bai",
+      "Yang Liu",
+      "Zhouxia Wang",
+      "Rui SU",
+      "Chunjie Chen",
+      "Liang Lin",
+      "Xinyu Wu"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "A process reward model scores sampled actions and proposes directions for improving them. Candidates share visual features so the verifier can evaluate more alternatives within a fixed budget.",
+    "training": "Trains an action-conditioned reward model for use with a base policy.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2510.10975",
+    "code": null
+  },
+  {
+    "name": "Do What You Say",
+    "title": "Do What You Say: Steering Vision-Language-Action Models via Runtime Reasoning-Action Alignment Verification",
+    "authors": [
+      "Yilin Wu",
+      "Anqi Li",
+      "Tucker Hermans",
+      "Fabio Ramos",
+      "Andrea Bajcsy",
+      "Claudia Pérez-D'Arpino"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Simulates several action sequences and asks a pretrained VLM which outcome matches the policy's own textual plan. The paper tests robustness to semantic and visual changes in LIBERO.",
+    "training": "Uses a simulator and a pretrained vision-language verifier.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2510.16281",
+    "code": null
+  },
+  {
+    "name": "SITCOM",
+    "title": "SITCOM: Scaling Inference-Time COMpute for VLAs",
+    "authors": [
+      "Ayudh Saxena",
+      "Harsh Shah",
+      "Sandeep Routray",
+      "Rishi Rajesh Shah",
+      "Esha Pahwa"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "World-model planning"
+    ],
+    "summary": "Rolls out action proposals from a pretrained VLA in a dynamics model and selects the plan with the highest simulated reward. The reported SIMPLER task completion rate rises from 48% to 72% in the trained-dynamics setting.",
+    "training": "Trains a dynamics model on BridgeV2 and adapts it to SIMPLER.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2510.04041",
+    "code": null
+  },
+  {
+    "name": "MG-Select (masking)",
+    "title": "Verifier-free Test-Time Sampling for Vision-Language-Action Models",
+    "authors": [
+      "Suhyeok Jang",
+      "Dongyoung Kim",
+      "Changyeon Kim",
+      "Youngsuk Kim",
+      "Jinwoo Shin"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Scores action candidates against a reference distribution obtained by masking state and language inputs to the same VLA. This tests whether the action depends on the current task.",
+    "training": "Uses inference-time input masking. The paper also tests a jointly trained masking variant.",
+    "year": 2026,
+    "venue": "ICLR",
+    "venueSource": "https://iclr.cc/virtual/2026/poster/10009251",
+    "paper": "https://arxiv.org/abs/2510.05681",
+    "code": null
+  },
+  {
+    "name": "RoboMonkey",
+    "title": "RoboMonkey: Scaling Test-Time Sampling and Verification for Vision-Language-Action Models",
+    "authors": [
+      "Jacky Kwok",
+      "Christopher Agia",
+      "Rohan Sinha",
+      "Matt Foutter",
+      "Shulu Li",
+      "Ion Stoica",
+      "Azalia Mirhoseini",
+      "Marco Pavone"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Perturbs and aggregates action samples, then uses a vision-language verifier to select an action. The authors report a 25-point improvement on their out-of-distribution tasks.",
+    "training": "Trains an auxiliary verifier on synthetic data.",
+    "year": 2025,
+    "venue": "CoRL",
+    "venueSource": "https://proceedings.mlr.press/v305/kwok25a.html",
+    "paper": "https://arxiv.org/abs/2506.17811",
+    "code": null
+  },
+  {
+    "name": "COAST",
+    "title": "Contrastive Conceptor Activation Steering (COAST): Unlocking Vision-Language-Action Models through Hidden States",
+    "authors": [
+      "Miranda Muqing Miao",
+      "Subin Kim",
+      "Brandon Yang",
+      "Lyle Ungar"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Uses successful and failed rollouts to estimate contrasting activation subspaces. Projecting the action expert's hidden states toward successful trajectories improves manipulation success in simulation and on hardware.",
+    "training": "Computes conceptor matrices from rollout activations with fixed policy weights.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2605.17144",
+    "code": null
+  },
+  {
+    "name": "Retrieve-then-Steer",
+    "title": "Retrieve-then-Steer: Online Success Memory for Test-Time Adaptation of Generative VLAs",
+    "authors": [
+      "Jianchao Zhao",
+      "Huoren Yang",
+      "Yusong Hu",
+      "Yuyang Gao",
+      "Qiguan Ou",
+      "Cong Wan",
+      "SongLin Dong",
+      "Zhiheng Ma",
+      "Yihong Gong"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Retrieval-guided sampling"
+    ],
+    "summary": "Retrieves action chunks from successful episodes, filters them for consistency, and injects their aggregate into the flow sampler in proportion to retrieval confidence.",
+    "training": "Updates a nonparametric memory of successful actions.",
+    "year": 2026,
+    "venue": "NeurIPS",
+    "venueSource": "https://neurips.cc/virtual/2026/poster/154552",
+    "paper": "https://arxiv.org/abs/2605.10094",
+    "code": null
+  },
+  {
+    "name": "MIKU",
+    "title": "MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering",
+    "authors": [
+      "Kaneyoshi Hiratsuka",
+      "Satoshi Yamamori",
+      "Jun Morimoto"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Retrieval-guided sampling"
+    ],
+    "summary": "Stores a human correction with a key from the policy's latent state and reapplies it to sampling noise in similar states. Across six perturbed LIBERO-Plus tasks, one corrected episode raises mean success from 24% to 68%.",
+    "training": "Stores corrections as data and searches them at inference.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2612.00519",
+    "code": null
+  },
+  {
+    "name": "Selected Diffusion Noise",
+    "title": "Test-Time Improvement of VLA Policies via Selected Diffusion Noise for Spurious-Robust Action Smoothing",
+    "authors": [
+      "Duc Minh Nguyen",
+      "Bao-Ngoc Dao",
+      "Tung M. Luu",
+      "Binh Gia Nguyen",
+      "Vinh Tong",
+      "Anji Liu",
+      "Vu N. Duong",
+      "Dung D. Le",
+      "Daniel Sonntag",
+      "Trung Le",
+      "Ngan Le",
+      "Jan Peter",
+      "An Thai Le",
+      "Minh Nhat Vu",
+      "Mathias Niepert",
+      "Khoa D. Doan",
+      "Duy M. H. Nguyen",
+      "Vien Anh Ngo"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Filters candidate action chunks with a counterfactual visual grounding test, then chooses the candidate with the lowest jerk. The authors evaluate three policies in simulation and on real robots.",
+    "training": "Samples and ranks actions from an existing policy.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2606.14084",
+    "code": null
+  },
+  {
+    "name": "Action Token Steering",
+    "title": "Steering Autoregressive Vision-Language-Action Policies via Action Token Intervention",
+    "authors": [
+      "Jason Chan",
+      "Jonathan C. Kao"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Action decoding"
+    ],
+    "summary": "A user supplies directional input that changes the selection of discrete action tokens from an autoregressive policy. Drawer-closing success in the reported experiment increases from 10.0% to 72.5%.",
+    "training": "Intervenes on action tokens from the frozen policy and uses human input.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2606.15021",
+    "code": null
+  },
+  {
+    "name": "ReGuide",
+    "title": "Correcting WHERE, Preserving HOW: Compositional Generalization for Vision-Language-Action Models via Referential Guidance",
+    "authors": [
+      "Yanyan Zhang",
+      "Disheng Liu",
+      "Xinpeng Li",
+      "Chaoda Song",
+      "Mohsen Hariri",
+      "Debargha Ganguly",
+      "Wang Yang",
+      "Kai Ye",
+      "Bryce Grant",
+      "Vipin Chaudhary",
+      "Yu Yin"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Geometric action guidance"
+    ],
+    "summary": "Uses object poses to guide the end effector toward a familiar configuration of the instructed target. The frozen policy then completes the local manipulation. The authors test novel combinations of known objects and skills.",
+    "training": "Uses a grounding module and demonstration-supported configurations.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2609.38616",
+    "code": null
+  },
+  {
+    "name": "Action Coherence Guidance",
+    "title": "ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models",
+    "authors": [
+      "Minho Park",
+      "Kinam Kim",
+      "Junha Hyung",
+      "Hyojin Jang",
+      "Hoiyeong Jin",
+      "Jooyeol Yun",
+      "Hojoon Lee",
+      "Jaegul Choo"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Trajectory guidance"
+    ],
+    "summary": "Guides flow sampling toward coherent action sequences to suppress pauses and jitter inherited from demonstrations. Evaluations cover RoboCasa, DexMimicGen and real SO-101 tasks.",
+    "training": "Changes the sampling procedure of a pretrained flow policy.",
+    "year": 2026,
+    "venue": "ICRA",
+    "venueSource": "https://arxiv.org/abs/2510.22201",
+    "paper": "https://arxiv.org/abs/2510.22201",
+    "code": "https://github.com/DAVIAN-Robotics/ACG"
+  },
+  {
+    "name": "RoboIRS",
+    "title": "RoboIRS: Inference-Time Internal Representation Steering for Generalist Robot Policies",
+    "authors": [
+      "Jiuzhou Lei",
+      "Chang Liu",
+      "Dayou Li",
+      "Zhiyuan Zhang",
+      "Xiao Liang",
+      "Yu She",
+      "Zhiwen Fan",
+      "Minghui Zheng"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Uses successful and failed rollouts to find internal directions that predict task outcome. Intervening along them raises mean success from 44.4% to 66.2% on fifteen π0.5 tasks. The paper also tests Cosmos Policy.",
+    "training": "Trains linear outcome classifiers on rollout activations while keeping the policy frozen.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2610.04681",
+    "code": null
+  },
+  {
+    "name": "GeoBoN",
+    "title": "Test-Time Scaling for World Action Models via Zero-Shot Geometric Evaluation",
+    "authors": [
+      "Zesen Zhao",
+      "Minkyoung Cho",
+      "Hui shen",
+      "Boyuan Zheng",
+      "Kunxiao Gao",
+      "Yulong Cao",
+      "Z. Morley Mao"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Geometric rollout ranking"
+    ],
+    "summary": "Ranks a frozen WAM's candidate futures by depth reprojection consistency across camera views. With eight candidates on RoboCasa, Cosmos Policy improves from 66.3% to 68.4% mean success and X-WAM from 80.8% to 82.5%.",
+    "training": "Uses a frozen geometry estimator. The fixed-budget selector requires no task labels.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2607.17454",
+    "code": null
+  },
+  {
+    "name": "Completion Aware Guidance",
+    "title": "Completion Aware Guidance for World Action Models",
+    "authors": [
+      "Seungyeon Kim",
+      "Junhoo Lee",
+      "Baekseung Kim",
+      "Minkyu Kim",
+      "Nojun Kwak"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Trajectory guidance"
+    ],
+    "summary": "Guides sampling toward futures that include the transition needed to finish the task. In the paper's RoboTwin 2.0 subset, success rises from 64% to 70%.",
+    "training": "Applies sampling guidance to an existing WAM.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2610.01559",
+    "code": null
+  },
+  {
+    "name": "World-Coherent Decoding",
+    "title": "World-Coherent Decoding: Self-Verifying Test-Time Planning for World Action Models",
+    "authors": [
+      "Chuhan Zhang",
+      "Seiji Ito",
+      "Kenta Hoshino",
+      "Satoshi Ikehata",
+      "Ikuro Sato"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Scores candidate futures using video surprisal and action effort, then compares the chosen imagination with the real observation. That discrepancy teaches a predictor to select future actions more reliably.",
+    "training": "Fits a lightweight reliability predictor online with the WAM frozen.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2609.02159",
+    "code": null
+  },
+  {
+    "name": "WAM-TTT",
+    "title": "WAM-TTT: Steering World-Action Models by Watching Human Play at Test Time",
+    "authors": [
+      "Yusen Feng",
+      "Bingchen Han",
+      "Jiangran Lyu",
+      "Kai Liu",
+      "Yixin Zheng",
+      "Yuxuan Wan",
+      "Weiheng Liu",
+      "Sun Han",
+      "Ruiqin Li",
+      "Yulong Zhang",
+      "Fangfu Liu",
+      "Xuesong Shi",
+      "Libin Liu",
+      "Yizhou Wang",
+      "Zhizheng Zhang",
+      "He Wang"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Test-time adaptation"
+    ],
+    "summary": "Adapts a memory inside a frozen WAM by predicting unlabeled human video. The memory then guides the robot on related tasks without requiring human action labels at deployment.",
+    "training": "Meta-trains the memory using paired human and robot data and adapts it at test time.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2607.06988",
+    "code": null
+  },
+  {
+    "name": "WISE",
+    "title": "Seeing Through the Illusion: Test-Time Scaling for World Action Models",
+    "authors": [
+      "Cheikh Ahmed",
+      "Mahdi Mostajabdaveh",
+      "Milad Yazdani",
+      "Zirui Zhou"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Checks action validity, agreement between imagined motion and the proposed action, and task progress. Four candidates raise RoboLab success from 6% to 24% with Cosmos 3 Edge.",
+    "training": "Trains an embodiment-specific inverse dynamics model on robot trajectories.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.03585",
+    "code": null
+  },
+  {
+    "name": "GuidedWAM",
+    "title": "GuidedWAM: Training-Free Energy Guidance for World Action Models in Autonomous Driving",
+    "authors": [
+      "Xiyan Su",
+      "Finn Rasmus Schäfer",
+      "Hojun Lim",
+      "Frank Diermeyer",
+      "Johannes Betz",
+      "Markus Lienkamp"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Energy guidance"
+    ],
+    "summary": "Applies differentiable driving objectives to the clean-action estimate inside the sampler. The authors report gains of 2.2–3.8 EPDMS points across three frozen policies on the NAVSIM v2 hard split.",
+    "training": "Uses forward access to a frozen driving WAM and specified objective functions.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.07912",
+    "code": null
+  },
+  {
+    "name": "Causal-history recovery",
+    "title": "Causal-History Test-Time Scaling for Failure Recovery in Autoregressive World-Action Models",
+    "authors": [
+      "Lin Li",
+      "Long Chen",
+      " Kwunhang",
+      " Wong",
+      "Jiaming Lei",
+      "Song Jin",
+      "Shucheng Du",
+      "Chuhan Zhang",
+      "Songchen Ma",
+      "Weihao Zhang",
+      "Jun Xiao",
+      " Kwang-Ting",
+      " Cheng"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "History intervention"
+    ],
+    "summary": "Detects stalled execution, restores a reliable prefix of the model's history, then compares candidate continuations against the current observation. The intervention targets closed-loop failure recovery.",
+    "training": "Rebuilds and verifies the causal cache of a frozen autoregressive WAM.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2609.18016",
+    "code": null
+  },
+  {
+    "name": "SG-WAM",
+    "title": "SG-WAM: Text-Grounded and Spatial-aware Semantic Guidance for World-Action Models",
+    "authors": [
+      "Junjie He",
+      "Junfeng Li",
+      "Zhide Zhong",
+      "Haodong Yan",
+      "Ruixin Li",
+      "Yangyang Zheng",
+      "Jiaguan Zhu",
+      "Tianran Zhang",
+      "Yuqiao Du",
+      "Wen Chen",
+      "Shunbo Zhou",
+      "Haoang Li"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Visual foresight conditioning"
+    ],
+    "summary": "Supplies text-grounded object identity and predicted spatial cues to guide future frames and actions. Simulation and robot experiments measure instruction following and manipulation.",
+    "training": "Trains a VLM-based semantic planner to supply the foresight.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2608.08839",
+    "code": null
+  },
+  {
+    "name": "LoopVGGT",
+    "title": "LoopVGGT: Training-Free Looped Vision Geometry Transformers",
+    "authors": [
+      "Yifei Liu",
+      "Jiahui Sun",
+      "Huaxi Huang",
+      "Hongjie Zhang",
+      "Xiao Sun",
+      "Zhihang Zhong"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Layer repetition"
+    ],
+    "summary": "Runs a selected window of existing transformer blocks several times. The same weights refine cross-view features, raising VGGT's HiRoom reconstruction F1 from 53.79 to 60.43. Effects vary by task and backbone.",
+    "training": "Reuses pretrained blocks with a fixed loop configuration per model.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.38227",
+    "code": "https://github.com/Visionary-Laboratory/LoopVGGT"
+  },
+  {
+    "name": "AdaVGGT",
+    "title": "AdaVGGT: Self-Supervised Test-Time Adaptation of VGGT",
+    "authors": [
+      "Yao Shan",
+      "Xingyu Chen",
+      "Yuliang Xiu",
+      "Naiyan Wang"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Test-time adaptation"
+    ],
+    "summary": "Updates the geometry model on overlapping video chunks using scene-specific self-supervision. On KITTI Depth, median-scaled AbsRel falls from 0.064 for raw VGGT to 0.060.",
+    "training": "Carries adapted model parameters and optimizer momentum between chunks.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2612.03732",
+    "code": "https://github.com/shaoyaoqw/AdaVGGT"
+  },
+  {
+    "name": "Self-Geometry",
+    "title": "Self-Geometry: GT-Free and Plug-and-Play Test-Time Adaptation for Geometrically Consistent 3D Vision Foundation Models",
+    "authors": [
+      "Seokhyun Youn",
+      "Dahyeon Kye",
+      "Ziyu Wan",
+      "Sung-Ho Bae",
+      "Jihyong Oh"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Test-time adaptation"
+    ],
+    "summary": "Uses image correspondences to impose epipolar and multiview consistency on the reconstruction. Separating the two gradient contributions reduces conflict during scene adaptation.",
+    "training": "Fits low-rank adapters on test views using correspondence-based supervision.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2608.10708",
+    "code": null
+  },
+  {
+    "name": "VGGT-CD",
+    "title": "VGGT-CD: Training-Free Robust Registration for 3D Change Detection",
+    "authors": [
+      "Wei Zhang",
+      "Songhua Li",
+      "Yihang Wu",
+      "Qiang Li",
+      "Qi Wang"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Geometric registration"
+    ],
+    "summary": "Uses joint keyframes to initialize registration and static background correspondences to refine translation. The authors report lower trajectory error on both indoor and outdoor change-detection sequences.",
+    "training": "Computes a scene transform from frozen geometric predictions.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2605.16859",
+    "code": "https://github.com/WZ-CS/VGGT-CD"
+  },
+  {
+    "name": "Keystone",
+    "title": "Keystone: Proper Refinement Matters More Than Accurate SfM Initialization",
+    "authors": [
+      "Sithu Aung",
+      "Viktor Kocur",
+      "Yaqing Ding",
+      "Torsten Sattler",
+      "Zuzana Kukelova"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Bundle adjustment"
+    ],
+    "summary": "Refines camera estimates from an existing reconstruction model through repeated triangulation and bundle adjustment with local matches. Experiments include lens distortion and sequences too long for a single forward pass.",
+    "training": "Optimizes camera and point estimates while preserving the network parameters.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.39121",
+    "code": null
+  },
+  {
+    "name": "VGGT-360",
+    "title": "VGGT-360: Geometry-Consistent Zero-Shot Panoramic Depth Estimation",
+    "authors": [
+      "Jiayi Yuan",
+      "Haobo Jiang",
+      "De Wen Soh",
+      "Na Zhao"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Geometry-guided attention"
+    ],
+    "summary": "Projects panoramas into adaptive perspective views, strengthens attention on reliable structure, and reweights overlapping 3D predictions before panoramic depth reprojection.",
+    "training": "Uses frozen VGGT with per-input projection and geometric correction.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Yuan_VGGT-360_Geometry-Consistent_Zero-Shot_Panoramic_Depth_Estimation_CVPR_2026_paper.html",
+    "paper": "https://arxiv.org/abs/2603.18943",
+    "code": null
+  },
+  {
+    "name": "VGGT-Motion",
+    "title": "VGGT-Motion: Motion-Aware Calibration-Free Monocular SLAM for Long-Range Consistency",
+    "authors": [
+      "Zhuang Xiong",
+      "Chen Zhang",
+      "Qingshan Xu",
+      "Wenbing Tao"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Pose graph optimization"
+    ],
+    "summary": "Partitions a long trajectory by optical flow and chooses anchors for direct similarity registration between submaps. Pose graph refinement addresses accumulated drift.",
+    "training": "Estimates submap poses and alignment using pretrained image features.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2602.05508",
+    "code": null
+  },
+  {
+    "name": "VGGT-Align",
+    "title": "VGGT-Align: Bridging Local Reconstruction and Global Consistency for Long-Sequence 3D Reconstruction",
+    "authors": [
+      "Wei Zhang",
+      "Yihang Wu",
+      "Songhua Li",
+      "Qi Wang"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Test-time adaptation"
+    ],
+    "summary": "Uses geometric invariants across submaps to constrain scale drift and adapts the model as the sequence proceeds. The authors report up to 32% lower absolute trajectory error.",
+    "training": "Fine-tunes normalization parameters with self-supervised losses at test time.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2608.15260",
+    "code": "https://github.com/WZ-CS/VGGT-Align"
+  },
+  {
+    "name": "Fixed-root scale anchoring",
+    "title": "Scale Anchoring via Implicit Semantics and Sequence-Consistent Loop Closure for VGGT-Based SLAM",
+    "authors": [
+      "Ziyi Jin",
+      "Kangjin Yu",
+      "Beichen Wang",
+      "Can Jiang",
+      "Zhongpu Xia",
+      "Jie Xu"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Pose graph optimization"
+    ],
+    "summary": "Adds long-range scale anchors and checks candidate loop closures using short image sequences. On nine TUM sequences, mean Sim(3) ATE falls from 0.1018 m to 0.0451 m against VGGT-SLAM 2.0.",
+    "training": "Runs pretrained retrieval and VGGT inference, then refines a geometric pose graph.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.06308",
+    "code": null
+  },
+  {
+    "name": "VGGT-Long++",
+    "title": "VGGT-Long++: Optimize Scale, Align Geometry, and Adapt Online for Globally Consistent Long-Sequence 3D Reconstruction",
+    "authors": [
+      "Rui Xu",
+      "Kai Deng",
+      "Siyuan Gao",
+      "Yigong Zhang",
+      "Jin Xie"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Test-time adaptation"
+    ],
+    "summary": "Refines scale across long-range keyframes, aligns layerwise depths and applies camera-guided online adaptation. The paper evaluates global trajectory error and dense reconstruction quality.",
+    "training": "Combines geometric optimization with self-supervised online model updates.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.41137",
+    "code": null
+  },
+  {
+    "name": "Uncertainty-aware 4D geometry",
+    "title": "Robust 4D Visual Geometry Transformer with Uncertainty-Aware Priors",
+    "authors": [
+      "Ying Zang",
+      "Yidong Han",
+      "Chaotao Ding",
+      "Yuanqi Hu",
+      "Deyi Ji",
+      "Qi Zhu",
+      "Xuanfu Li",
+      "Jin Ma",
+      "Lingyun Sun",
+      "Tianrun Chen",
+      "Lanyun Zhu"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Geometric refinement"
+    ],
+    "summary": "Uses attention entropy to identify motion, local neighborhoods to remove geometric outliers and depth confidence to weight cross-view refinement. The reported mean accuracy error decreases by 13.43%.",
+    "training": "Uses pretrained outputs and confidence-weighted geometry.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2604.09366",
+    "code": null
+  },
+  {
+    "name": "Contrastive Region Guidance",
+    "title": "Contrastive Region Guidance: Improving Grounding in Vision-Language Models without Training",
+    "authors": [
+      "David Wan",
+      "Jaemin Cho",
+      "Elias Stengel-Eskin",
+      "Mohit Bansal"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Compares outputs with and without a visually prompted region to strengthen predictions that depend on that region. On two SugarCrepe splits the paper reports accuracy gains of 11.5 and 7.5 points.",
+    "training": "Runs paired forward passes of the existing VLM.",
+    "year": 2024,
+    "venue": "ECCV",
+    "venueSource": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10172_ECCV_2024_paper.php",
+    "paper": "https://arxiv.org/abs/2403.02325",
+    "code": null
+  },
+  {
+    "name": "Entropy-Gradient Grounding",
+    "title": "Entropy-Gradient Grounding: Training-Free Evidence Retrieval in Vision-Language Models",
+    "authors": [
+      "Marcel Gröpl",
+      "Jaewoo Jung",
+      "Seungryong Kim",
+      "Marc Pollefeys",
+      "Sunghwan Hong"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence retrieval"
+    ],
+    "summary": "Backpropagates next-token entropy to visual embeddings, then zooms into regions that could resolve uncertainty. The paper tests seven grounding benchmarks on four architectures.",
+    "training": "Computes input gradients while keeping the weights fixed.",
+    "year": 2026,
+    "venue": "ECCV",
+    "venueSource": "https://eccv.ecva.net/virtual/2026/poster/3559",
+    "paper": "https://arxiv.org/abs/2604.08456",
+    "code": null
+  },
+  {
+    "name": "MPCAR",
+    "title": "MPCAR: Multi-Perspective Contextual Augmentation for Enhanced Visual Reasoning in Large Vision-Language Models",
+    "authors": [
+      "Amirul Rahman",
+      "Qiang Xu",
+      "Xueying Huang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Multi-view prompting"
+    ],
+    "summary": "Generates several textual perspectives on the same scene and uses them as context before answering. The paper evaluates GQA, VQA-CP v2 and ScienceQA.",
+    "training": "Uses multiple prompts and passes of a pretrained model.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2508.12400",
+    "code": null
+  },
+  {
+    "name": "DeepScan",
+    "title": "DeepScan: A Training-Free Framework for Visually Grounded Reasoning in Large Vision-Language Models",
+    "authors": [
+      "Yangfu Li",
+      "Hongjian Zhan",
+      "Jiawei Chen",
+      "Yuning Gong",
+      "Qi Liu",
+      "Yue Lu"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence retrieval"
+    ],
+    "summary": "Localizes evidence, refocuses with visual experts and combines coarse and fine views in memory to answer the question. Qwen2.5-VL-7B reaches 90.6% accuracy on V* in the paper's evaluation.",
+    "training": "Uses a pretrained VLM and visual experts at inference.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_DeepScan_A_Training-Free_Framework_for_Visually_Grounded_Reasoning_in_Large_CVPR_2026_paper.html",
+    "paper": "https://arxiv.org/abs/2603.03857",
+    "code": null
+  },
+  {
+    "name": "LookWise",
+    "title": "LookWise: Knowing When and Where to Look for Fine-Grained Visual Reasoning in Multimodal Large Language Models",
+    "authors": [
+      "Yuxiang Shen",
+      "Hailong Huang",
+      "Zhenkun Gao",
+      "Xueheng Li",
+      "Man Zhou",
+      "Chengjun Xie",
+      "Haoxuan Che",
+      "Xuanhua He",
+      "Jie Zhang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence retrieval"
+    ],
+    "summary": "Estimates confidence to decide when a closer look is needed, then localizes evidence using the question's meaning. The paper evaluates fine-grained and high-resolution visual reasoning.",
+    "training": "Uses inference-time confidence and localization with fixed model weights.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2603.00171",
+    "code": null
+  },
+  {
+    "name": "FOVEA",
+    "title": "The Perceptual Bandwidth Bottleneck in Vision-Language Models: Active Visual Reasoning via Sequential Experimental Design",
+    "authors": [
+      "Anjie Liu",
+      "Ziqin Gong",
+      "Yan Song",
+      "Yuxiang Chen",
+      "Xiaolong Liu",
+      "Hengtong Lu",
+      "Kaike Zhang",
+      "Chen Wei",
+      "Jun Wang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence retrieval"
+    ],
+    "summary": "Refines proposed crops using a coverage–resolution criterion before generating the answer. Gains are largest in the paper's search-intensive remote-sensing tasks.",
+    "training": "Uses an existing VLM to propose and inspect crops.",
+    "year": 2026,
+    "venue": "ICML",
+    "venueSource": "https://arxiv.org/abs/2605.01345",
+    "paper": "https://arxiv.org/abs/2605.01345",
+    "code": null
+  },
+  {
+    "name": "AVIS",
+    "title": "AVIS: Adaptive Test-Time Scaling for Vision-Language Models",
+    "authors": [
+      "Ahmadreza Jeddi",
+      "Minh Ngoc Le",
+      "Amirhossein Kazerouni",
+      "Hakki Can Karaimer",
+      "Hue Nguyen",
+      "Iqbal Mohomed",
+      "Michael Brudno",
+      "Alex Levinshtein",
+      "Konstantinos G. Derpanis",
+      "Babak Taati",
+      "Radek Grzeszczuk"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Adaptive self-consistency"
+    ],
+    "summary": "Selects a visual token budget and chooses the number of reasoning samples per question. The paper compares answer quality at matched compute across image and video tasks.",
+    "training": "Trains a difficulty predictor for allocating reasoning rollouts.",
+    "year": 2026,
+    "venue": "NeurIPS",
+    "venueSource": "https://neurips.cc/virtual/2026/poster/150182",
+    "paper": "https://arxiv.org/abs/2606.11576",
+    "code": null
+  },
+  {
+    "name": "BYOVLA",
+    "title": "Run-time Observation Interventions Make Vision-Language-Action Models More Visually Robust",
+    "authors": [
+      "Hancock, Asher J.",
+      "Ren, Allen Z.",
+      "Majumdar, Anirudha"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Observation intervention"
+    ],
+    "summary": "Locates image regions that affect the policy but are irrelevant to the instruction, then edits them at runtime. The authors test whether a pretrained policy can recover its nominal manipulation success in cluttered scenes.",
+    "training": "Uses a black-box policy and pretrained image editing tools.",
+    "year": 2025,
+    "venue": "ICRA",
+    "venueSource": "https://arxiv.org/abs/2410.01971",
+    "paper": "https://arxiv.org/abs/2410.01971",
+    "code": null
+  },
+  {
+    "name": "MAP-VLA",
+    "title": "MAP-VLA: Memory-Augmented Prompting for Vision-Language-Action Model in Robotic Manipulation",
+    "authors": [
+      "Li, Runhao",
+      "Guo, Wenkai",
+      "Wu, Zhenyu",
+      "Wang, Changyuan",
+      "Deng, Haoyuan",
+      "Weng, Zhenyu",
+      "Tan, Yap-Peng",
+      "Wang, Ziwei"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Retrieval-guided prompting"
+    ],
+    "summary": "Retrieves task-stage prompts by trajectory similarity and inserts them into a frozen policy. The paper reports gains of up to 7 points in simulation and 25 points on real long-horizon tasks.",
+    "training": "Optimizes the stored soft prompts on historical demonstrations.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2511.09516",
+    "code": null
+  },
+  {
+    "name": "VGAS",
+    "title": "VGAS: Value-Guided Action-Chunk Selection for Few-Shot Vision-Language-Action Adaptation",
+    "authors": [
+      "Xu, Changhua",
+      "Yu, En",
+      "Xuan, Junyu",
+      "Lu, Jie"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Scores candidate action chunks with a critic sensitive to fine geometric differences. Its ranking loss separates near-miss trajectories under limited demonstrations.",
+    "training": "Uses a fine-tuned proposal policy and a trained Q-Chunk-Former critic.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2602.07399",
+    "code": null
+  },
+  {
+    "name": "RAGu",
+    "title": "Zero-Shot VLA Adaptation with Retrieved Guidance",
+    "authors": [
+      "Subin Kim",
+      "Anh-Quan Pham",
+      "Dinesh Jayaraman"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Retrieval-guided sampling"
+    ],
+    "summary": "Warps retrieved demonstrations into the current scene, selects the trajectory most compatible with the base VLA, and uses it to guide flow sampling. Real-robot success rises from 20% to 80% in the authors' evaluation.",
+    "training": "Uses demonstration retrieval and inference-time trajectory alignment.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.10894",
+    "code": null
+  },
+  {
+    "name": "Generative Policy Composition",
+    "title": "Compose Your Policies! Improving Diffusion-based or Flow-based Robot Policies via Test-time Distribution-level Composition",
+    "authors": [
+      "Jiahang Cao",
+      "Yize Huang",
+      "Hanzhong Guo",
+      "Rui Zhang",
+      "Mu Nan",
+      "Weijian Mai",
+      "Jiaxu Wang",
+      "Hao Cheng",
+      "Jingkai Sun",
+      "Gang Han",
+      "Wen Zhao",
+      "Qiang Zhang",
+      "Yijie Guo",
+      "Qihao Zheng",
+      "Chunfeng Song",
+      "Xiao Li",
+      "Ping Luo",
+      "Andrew F. Luo"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Policy composition"
+    ],
+    "summary": "Combines the action distributions of existing diffusion or flow policies at deployment. Experiments include Robomimic, PushT, RoboTwin and physical robots.",
+    "training": "Composes pretrained policies at the distribution level.",
+    "year": 2026,
+    "venue": "ICLR",
+    "venueSource": "https://iclr.cc/virtual/2026/poster/10009283",
+    "paper": "https://arxiv.org/abs/2510.01068",
+    "code": null
+  },
+  {
+    "name": "Feature observers and controllers",
+    "title": "Observing and Controlling Features in Vision-Language-Action Models",
+    "authors": [
+      "Hugo Buurmeijer",
+      "Carmen Amo Alonso",
+      "Aiden Swann",
+      "Marco Pavone"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "A linear observer reads state or action features from the hidden representation. A controller intervenes only enough to bring the readout into a requested interval, improving constraint satisfaction in LIBERO and on hardware.",
+    "training": "Fits linear observers on features from the frozen policy.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2603.05487",
+    "code": null
+  },
+  {
+    "name": "ProgressVLA",
+    "title": "ProgressVLA: Progress-Guided Diffusion Policy for Vision-Language Robotic Manipulation",
+    "authors": [
+      "Hongyu Yan",
+      "Qiwei Li",
+      "Jiaolong Yang",
+      "Yadong Mu"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Reward-guided sampling"
+    ],
+    "summary": "Predicts the future latent state associated with proposed actions and differentiates a progress score through it. The authors evaluate progress-guided refinement on CALVIN, LIBERO and real robots.",
+    "training": "Trains a progress estimator and uses an inverse dynamics world model.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2603.27670",
+    "code": null
+  },
+  {
+    "name": "LoRN",
+    "title": "LoRN: Low-Rank Noise Steering for Generative Robot Policies",
+    "authors": [
+      "Wei Liu",
+      "Abrar Anwar",
+      "Huihua Zhao",
+      "Soha Pouya",
+      "Yan Chang"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Latent-noise steering"
+    ],
+    "summary": "A small actor chooses a low-rank perturbation to the initial noise of a frozen policy. Across ten model–task pairs with three WAMs, video-noise steering improves mean success by 26.2 percentage points.",
+    "training": "Trains a steering actor while keeping the WAM fixed.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2611.23628",
+    "code": null
+  },
+  {
+    "name": "WA-LQR",
+    "title": "Steering Robustness into World Action Models via Mechanistic Interpretability and Optimal Control",
+    "authors": [
+      "Jihoon Hong",
+      "Julian Skifstad",
+      "Qiyue Dai",
+      "Alice Chan",
+      "Glen Chou"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Models low-dimensional activation dynamics and uses feedback control to correct deviations associated with policy failures. The paper tests camera, gripper and visual-noise perturbations on Cosmos Policy and DiT4DiT.",
+    "training": "Identifies local dynamics from rollouts and uses the fitted controller on a frozen WAM.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2607.14943",
+    "code": null
+  },
+  {
+    "name": "VGGT-SLAM",
+    "title": "VGGT-SLAM: Dense RGB SLAM Optimized on the SL(4) Manifold",
+    "authors": [
+      "Dominic Maggio",
+      "Hyungtae Lim",
+      "Luca Carlone"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Pose graph optimization"
+    ],
+    "summary": "Registers overlapping VGGT submaps using projective transforms and loop closures. The extra projective degrees of freedom address reconstruction ambiguity when camera intrinsics are unknown.",
+    "training": "Optimizes geometric transforms over frozen predictions.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2505.12549",
+    "code": null
+  },
+  {
+    "name": "VGGT-SLAM 2.0",
+    "title": "VGGT-SLAM 2.0: Real-time Dense Feed-forward Scene Reconstruction",
+    "authors": [
+      "Dominic Maggio",
+      "Luca Carlone"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Loop-closure verification"
+    ],
+    "summary": "Uses internal VGGT attention to verify retrieved image matches before closing loops. The authors report about 23% lower TUM pose error than the previous VGGT-SLAM system.",
+    "training": "Uses existing VGGT attention and a geometric back end.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2601.19887",
+    "code": null
+  },
+  {
+    "name": "VGGT-SLAM++",
+    "title": "VGGT-SLAM++",
+    "authors": [
+      "Avilasha Mandal",
+      "Rajesh Kumar",
+      "Sudarshan Sunil Harithas",
+      "Chetan Arora"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Bundle adjustment"
+    ],
+    "summary": "Finds spatial neighbors from projected submaps using DINOv2 features. Frequent local bundle adjustment reduces short-term drift between global loop closures.",
+    "training": "Refines submap geometry using existing visual encoders.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2604.06830",
+    "code": null
+  },
+  {
+    "name": "RayTun3R",
+    "title": "RayTun3R: Online Camera Adaptation in 3D Foundation Models",
+    "authors": [
+      "Daniil Sinitsyn",
+      "Nikita Araslanov",
+      "Daniel Cremers"
+    ],
+    "family": "VGGT / 3D",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Test-time adaptation"
+    ],
+    "summary": "Corrects position encodings and prediction coordinates for a new camera projection. Fisheye experiments report 2–12× lower rotation error than the unadapted model.",
+    "training": "Fits a 10,752-parameter camera adapter on a short target sequence.",
+    "year": 2026,
+    "venue": "NeurIPS",
+    "venueSource": "https://neurips.cc/virtual/2026/poster/151667",
+    "paper": "https://arxiv.org/abs/2607.02711",
+    "code": null
+  },
+  {
+    "name": "Visual Sketchpad",
+    "title": "Visual Sketchpad: Sketching as a Visual Chain of Thought for Multimodal Language Models",
+    "authors": [
+      "Yushi Hu",
+      "Weijia Shi",
+      "Xingyu Fu",
+      "Dan Roth",
+      "Mari Ostendorf",
+      "Luke Zettlemoyer",
+      "Noah A Smith",
+      "Ranjay Krishna"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual tool use"
+    ],
+    "summary": "Lets a multimodal model draw and inspect intermediate visual evidence while solving a task. The authors report average gains of 12.7% on math tasks and 8.6% on visual tasks against the same models without sketching.",
+    "training": "Uses an existing model and drawing or perception tools.",
+    "year": 2024,
+    "venue": "NeurIPS",
+    "venueSource": "https://arxiv.org/abs/2406.09403",
+    "paper": "https://arxiv.org/abs/2406.09403",
+    "code": null
+  },
+  {
+    "name": "DeCo (dynamic correction decoding)",
+    "title": "MLLM can see? Dynamic Correction Decoding for Hallucination Mitigation",
+    "authors": [
+      "Chenxi Wang",
+      "Xiang Chen",
+      "Ningyu Zhang",
+      "Bozhong Tian",
+      "Haoming Xu",
+      "Shumin Deng",
+      "Huajun Chen"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Layerwise decoding"
+    ],
+    "summary": "Uses earlier decoder layers that still recognize the visual object to correct the final vocabulary logits. The layer choice and contribution change with the current token.",
+    "training": "Combines existing layer readouts during generation.",
+    "year": 2025,
+    "venue": "ICLR",
+    "venueSource": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/24079b91da7257cb78805262996152b8-Abstract-Conference.html",
+    "paper": "https://arxiv.org/abs/2410.11779",
+    "code": "https://github.com/zjunlp/DeCo"
+  },
+  {
+    "name": "Visual and Textual Intervention",
+    "title": "Reducing Hallucinations in Vision-Language Models via Latent Space Steering",
+    "authors": [
+      "Sheng Liu",
+      "Haotian Ye",
+      "Lei Xing",
+      "James Zou"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Steers vision and text representations to stabilize the decoder's response to visual features. The authors evaluate object hallucinations across captioning and question-answering tasks.",
+    "training": "Extracts intervention directions for a frozen model.",
+    "year": 2025,
+    "venue": "ICLR",
+    "venueSource": "https://openreview.net/forum?id=LBl7Hez0fF",
+    "paper": "https://arxiv.org/abs/2410.15778",
+    "code": null
+  },
+  {
+    "name": "Frame Guidance",
+    "title": "Frame Guidance: Training-Free Guidance for Frame-Level Control in Video Diffusion Models",
+    "authors": [
+      "Sangwon Jang",
+      "Taekyung Ki",
+      "Jaehyeong Jo",
+      "Jaehong Yoon",
+      "Soo Ye Kim",
+      "Zhe Lin",
+      "Sung Ju Hwang"
+    ],
+    "family": "Video generation",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Latent optimization"
+    ],
+    "summary": "Guides a pretrained video sampler with frame-level targets such as keyframes, depth or sketches. Optimizing video latents jointly helps preserve coherence across frames.",
+    "training": "Optimizes sample latents while keeping generator weights frozen.",
+    "year": 2026,
+    "venue": "ICLR",
+    "venueSource": "https://iclr.cc/virtual/2026/poster/10006602",
+    "paper": "https://arxiv.org/abs/2506.07177",
+    "code": null
+  },
+  {
+    "name": "In-context Vectors",
+    "title": "In-context Vectors: Making In Context Learning More Effective and Controllable Through Latent Space Steering",
+    "authors": [
+      "Sheng Liu",
+      "Haotian Ye",
+      "Lei Xing",
+      "James Zou"
+    ],
+    "family": "LLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Condenses demonstrations into a latent direction and applies it to hidden states on a new query. The paper evaluates instruction following, style transfer and formatting.",
+    "training": "Computes the intervention vector from demonstration activations.",
+    "year": 2024,
+    "venue": "ICML",
+    "venueSource": "https://proceedings.mlr.press/v235/liu24bx.html",
+    "paper": "https://arxiv.org/abs/2311.06668",
+    "code": null
+  },
+  {
+    "name": "Future Consensus",
+    "title": "Is the Future Compatible? Diagnosing Dynamic Consistency in World Action Models",
+    "authors": [
+      "Bo-Kai Ruan",
+      "Teng-Fang Hsiao",
+      "Ling Lo",
+      "Hong-Han Shuai"
+    ],
+    "family": "WAM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Rollout consensus"
+    ],
+    "summary": "Selects among candidate actions by agreement between their predicted futures. Experiments on RoboCasa and RoboTwin 2.0 show improved success and identify static failed trajectories as a limitation of the score.",
+    "training": "Compares the WAM's own samples without fitting a reward model.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2605.07514",
+    "code": null
+  },
+  {
+    "name": "TapSampling",
+    "title": "TapSampling: Inference-Time Sampling with a Task-Progress-Understanding Verifier for Robotic Manipulation",
+    "authors": [
+      "Sizhe Zhao",
+      "Shengping Zhang",
+      "Shuo Yang",
+      "Weiyu Zhao",
+      "Shuigen Wang",
+      "Xiangyang Ji"
+    ],
+    "family": "VLA",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Candidate verification"
+    ],
+    "summary": "Samples a diverse set of candidate actions and ranks them by their predicted effect on task progress. The paper tests the verifier with multiple manipulation policies in simulation and on hardware.",
+    "training": "Trains a progress verifier on robot trajectories and keeps the base policy fixed for selection.",
+    "year": 2026,
+    "venue": "ICML",
+    "venueSource": "https://arxiv.org/abs/2605.25547",
+    "paper": "https://arxiv.org/abs/2605.25547",
+    "code": null
+  },
+  {
+    "name": "ZoomEye",
+    "title": "ZoomEye: Enhancing Multimodal LLMs with Human-Like Zooming Capabilities through Tree-Based Image Exploration",
+    "authors": [
+      "Haozhan Shen",
+      "Kangjia Zhao",
+      "Tiancheng Zhao",
+      "Ruochen Xu",
+      "Zilun Zhang",
+      "Mingwei Zhu",
+      "Jianwei Yin"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence retrieval"
+    ],
+    "summary": "Searches a tree of image crops for task-relevant detail before answering. The authors report gains of 15.71% and 17.69% on the two HR-Bench settings with InternVL2.5-8B.",
+    "training": "Uses the existing MLLM to navigate image crops.",
+    "year": 2024,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2411.16044",
+    "code": "https://github.com/om-ai-lab/ZoomEye"
+  },
+  {
+    "name": "Spatiotemporal Skip Guidance",
+    "title": "Spatiotemporal Skip Guidance for Enhanced Video Diffusion Sampling",
+    "authors": [
+      "Junha Hyung",
+      "Kinam Kim",
+      "Susung Hong",
+      "Min-Jung Kim",
+      "Jaegul Choo"
+    ],
+    "family": "Video generation",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Sampling guidance"
+    ],
+    "summary": "Skips selected layers to obtain a weaker prediction from the same video generator. Guidance away from that prediction improves sample quality while preserving motion and diversity.",
+    "training": "Constructs the guidance branch with pretrained weights.",
+    "year": 2025,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2025/html/Hyung_Spatiotemporal_Skip_Guidance_for_Enhanced_Video_Diffusion_Sampling_CVPR_2025_paper.html",
+    "paper": "https://arxiv.org/abs/2411.18664",
+    "code": null
+  },
+  {
+    "name": "FreeTraj",
+    "title": "FreeTraj: Tuning-Free Trajectory Control in Video Diffusion Models",
+    "authors": [
+      "Haonan Qiu",
+      "Zhaoxi Chen",
+      "Zhouxia Wang",
+      "Yingqing He",
+      "Menghan Xia",
+      "Ziwei Liu"
+    ],
+    "family": "Video generation",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Trajectory guidance"
+    ],
+    "summary": "Changes noise initialization and attention along a specified motion path to guide where an object travels. The paper evaluates controllability in short and extended video generation.",
+    "training": "Uses trajectory inputs and a pretrained video diffusion model.",
+    "year": 2024,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2406.16863",
+    "code": "https://github.com/arthur-qiu/FreeTraj"
+  },
+  {
+    "name": "FreeLong",
+    "title": "FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention",
+    "authors": [
+      "Yu Lu",
+      "Yuanzhi Liang",
+      "Linchao Zhu",
+      "Yi Yang"
+    ],
+    "family": "Video generation",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Temporal attention guidance"
+    ],
+    "summary": "Blends low- and high-frequency signals from different temporal attention contexts. This preserves long-range structure and local motion as a pretrained generator extrapolates to longer clips.",
+    "training": "Modifies temporal attention at inference.",
+    "year": 2024,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2407.19918",
+    "code": null
+  },
+  {
+    "name": "FreeLong++",
+    "title": "FreeLong++: Training-Free Long Video Generation via Multi-band SpectralFusion",
+    "authors": [
+      "Yu Lu",
+      "Yi Yang"
+    ],
+    "family": "Video generation",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Temporal attention guidance"
+    ],
+    "summary": "Combines several frequency bands to balance semantic continuity and fine motion in longer videos. Evaluations include Wan 2.1 and LTX-Video at four and eight times their native lengths.",
+    "training": "Applies spectral fusion during inference on an existing video generator.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2507.00162",
+    "code": null
+  },
+  {
+    "name": "VideoGuide",
+    "title": "VideoGuide: Improving Video Diffusion Models without Training Through a Teacher's Guide",
+    "authors": [
+      "Dohun Lee",
+      "Bryan S Kim",
+      "Geon Yeong Park",
+      "Jong Chul Ye"
+    ],
+    "family": "Video generation",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Teacher-guided sampling"
+    ],
+    "summary": "Interpolates a guiding model's denoised prediction into a second model's sampling process. The paper evaluates temporal consistency, image fidelity and transfer of text-conditioned priors.",
+    "training": "Runs pretrained teacher and sampling models without additional fitting.",
+    "year": 2025,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2025/html/Lee_VideoGuide_Improving_Video_Diffusion_Models_without_Training_Through_a_Teachers_CVPR_2025_paper.html",
+    "paper": "https://arxiv.org/abs/2410.04364",
+    "code": null
+  },
+  {
+    "name": "AIMS",
+    "title": "Beyond Visual Enhancement: Adaptive Multi-Context Steering to Mitigate LVLM Hallucinations",
+    "authors": [
+      "Ma, Shuran",
+      "Li, JiaLe",
+      "Dong, Yuxin",
+      "Zheng, Shan",
+      "Jiang, Qingyun",
+      "Chen, Xiang",
+      "Zhu, Qi",
+      "Ji, Deyi",
+      "Yang, Yifan",
+      "Pan, Jianfeng",
+      "Tian, Yu",
+      "Yang, Xue"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Uses the affinity of each attention head to image features, prompt text and previously generated text to steer its query. The intervention targets hallucination during decoding.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2610.11907",
+    "code": null
+  },
+  {
+    "name": "FADE",
+    "title": "FADE: Mitigating Hallucinations by Reducing Language-Prior Dominance in Large Vision-Language Models",
+    "authors": [
+      "Guo, Yichen",
+      "Tang, Kai",
+      "You, Jinhao",
+      "Lin, Fenglai",
+      "Sun, Yiding",
+      "Zhang, Dongxu",
+      "Wang, Wenya",
+      "Cong, Lin William",
+      "Zhang, Shanghang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Attenuates the output of feed-forward layers where the language prior tends to override visual evidence. Evaluations include POPE, CHAIR and MME.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2606.29431",
+    "code": null
+  },
+  {
+    "name": "ResDec",
+    "title": "Residual Decoding: Mitigating Hallucinations in Large Vision-Language Models via History-Aware Residual Guidance",
+    "authors": [
+      "Chen, Xinrong",
+      "Chu, Xu",
+      "Qiu, Yingmin",
+      "Zhang, Hengyuan",
+      "Xiong, Jing",
+      "Tang, Shiyu",
+      "Liu, Shuai",
+      "Yang, Shaokang",
+      "Yang, Cheng",
+      "So, Hayden Kwok-Hay",
+      "Wong, Ngai"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Layerwise decoding"
+    ],
+    "summary": "Uses the evolution of token logits and historical predictions to correct the next-token distribution. The residual correction targets object mentions unsupported by the image.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Residual_Decoding_Mitigating_Hallucinations_in_Large_Vision-Language_Models_via_History-Aware_CVPR_2026_paper.html",
+    "paper": "https://arxiv.org/abs/2602.01047",
+    "code": null
+  },
+  {
+    "name": "PND",
+    "title": "Breaking the Illusion: When Positive Meets Negative in Multimodal Decoding",
+    "authors": [
+      "Jiang, Yubo",
+      "An, Yitong",
+      "Yang, Xin",
+      "Wuerkaixi, Abudukelimu",
+      "Cheng, Xuxin",
+      "Xie, Fengying",
+      "Jiang, Zhiguo",
+      "Liu, Cao",
+      "Zeng, Ke",
+      "Zhang, Haopeng"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Amplifies salient visual features in one branch and degrades the main object's features in another. Their contrast corrects the next token on captioning and visual QA tasks.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Breaking_the_Illusion_When_Positive_Meets_Negative_in_Multimodal_Decoding_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Breaking_the_Illusion_When_Positive_Meets_Negative_in_Multimodal_Decoding_CVPR_2026_paper.html",
+    "code": "https://github.com/JiangYubo4399/PND"
+  },
+  {
+    "name": "CausalLens",
+    "title": "CausalLens: Sensitivity-Guided Multi-Head Causal Intervention for Hallucination Mitigation in Large Vision-Language Models",
+    "authors": [
+      "Ji, Junyang",
+      "Liu, Qifan",
+      "Yang, Wenming",
+      "He, Zhihai"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Identifies visually reliable attention heads by sensitivity, adjusts their hidden-state contributions and projects the correction through head fusion.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Ji_CausalLens_Sensitivity-Guided_Multi-Head_Causal_Intervention_for_Hallucination_Mitigation_in_Large_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Ji_CausalLens_Sensitivity-Guided_Multi-Head_Causal_Intervention_for_Hallucination_Mitigation_in_Large_CVPR_2026_paper.html",
+    "code": "https://github.com/jijy20/CausalLens"
+  },
+  {
+    "name": "VGA",
+    "title": "Tell Model Where to Look: Mitigating Hallucinations in MLLMs by Vision-Guided Attention",
+    "authors": [
+      "Zhao, Jianfei",
+      "Zhang, Feng",
+      "Sun, Xin",
+      "Feng, Chong",
+      "Tan, Zhixing"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Uses visual-token semantics to locate relevant regions. During captioning, it downweights regions already described so the decoder can ground subsequent words elsewhere.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Tell_Model_Where_to_Look_Mitigating_Hallucinations_in_MLLMs_by_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Tell_Model_Where_to_Look_Mitigating_Hallucinations_in_MLLMs_by_CVPR_2026_paper.html",
+    "code": "https://github.com/beta-nlp/VGA"
+  },
+  {
+    "name": "LAD",
+    "title": "Latent Attention Denoising: A Training-Free Energy-Based Framework for Mitigating Hallucinations in Vision-Language Models",
+    "authors": [
+      "Zhiwen Luo",
+      "Siyu Jiang",
+      "Weilong Jiang",
+      "Kun He"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Treats attention calibration as denoising. An analytic energy gradient supplies a single update to the attention logits during decoding.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "ACL",
+    "venueSource": "https://aclanthology.org/2026.acl-long.1327/",
+    "paper": "https://aclanthology.org/2026.acl-long.1327/",
+    "code": null
+  },
+  {
+    "name": "VLI",
+    "title": "Vision-Language Introspection: Mitigating Overconfident Hallucinations in MLLMs via Interpretable Bi-Causal Steering",
+    "authors": [
+      "Shuliang Liu",
+      "Songbo Yang",
+      "Dong Fang",
+      "Sihang Jia",
+      "Yuqi Tang",
+      "Lingfeng Su",
+      "Ruoshui Peng",
+      "Yibo Yan",
+      "Xin Zou",
+      "Xuming Hu"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Diagnoses disagreement in the model's predictions, locates the image regions that explain it, and calibrates the confidence of the next prediction.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "ACL",
+    "venueSource": "https://aclanthology.org/2026.acl-long.1784/",
+    "paper": "https://aclanthology.org/2026.acl-long.1784/",
+    "code": null
+  },
+  {
+    "name": "HAVAE",
+    "title": "Vocabulary Hijacking in LVLMs: Unveiling Critical Attention Heads by Excluding Inert Tokens to Mitigate Hallucination",
+    "authors": [
+      "Yangneng Chen",
+      "Junlin Li",
+      "Weijun Yao",
+      "Xilai Ma",
+      "Guodong DU",
+      "Wenya Wang",
+      "Jing Li"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Identifies visual tokens whose hidden states repeatedly decode to irrelevant vocabulary. It strengthens visually informative heads using the attention remaining after those tokens are discounted.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "ACL",
+    "venueSource": "https://aclanthology.org/2026.acl-long.1782/",
+    "paper": "https://aclanthology.org/2026.acl-long.1782/",
+    "code": null
+  },
+  {
+    "name": "HARM-VEED",
+    "title": "Same Attention, Different Truths: Put Logit-Lens over Visual Attention to Detect and Mitigate LVLM Object Hallucination",
+    "authors": [
+      "Wang, Zichuan",
+      "Yang, Songlin",
+      "Peng, Bo",
+      "Tang, Zhenchen",
+      "Li, Yang",
+      "Dong, Beibei",
+      "Dong, Jing"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence verification"
+    ],
+    "summary": "Tests whether a high-attention region actually supports the predicted word using a logit lens. It applies region masking or evidence-enhanced decoding according to the source of the hallucination.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Same_Attention_Different_Truths_Put_Logit-Lens_over_Visual_Attention_to_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Same_Attention_Different_Truths_Put_Logit-Lens_over_Visual_Attention_to_CVPR_2026_paper.html",
+    "code": null
+  },
+  {
+    "name": "SVC-CRC",
+    "title": "One Token, Two Fates: A Unified Framework via Vision Token Manipulation Against MLLMs Hallucination",
+    "authors": [
+      "Fa, Zhan",
+      "Duan, Yue",
+      "Zhang, Jian",
+      "Qi, Lei",
+      "Shi, Yinghuan"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Uses augmented visual tokens to strengthen evidence and pruned tokens to estimate what the model would say without it. The paper reports a two-point mean POPE accuracy gain on LLaVA-1.5.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Fa_One_Token_Two_Fates_A_Unified_Framework_via_Vision_Token_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Fa_One_Token_Two_Fates_A_Unified_Framework_via_Vision_Token_CVPR_2026_paper.html",
+    "code": null
+  },
+  {
+    "name": "SISS",
+    "title": "See It, Say It, Sorted: An Iterative Training-Free Framework for Visually-Grounded Multimodal Reasoning in LVLMs",
+    "authors": [
+      "Zhang, Yongchang",
+      "Ma, Oliver",
+      "Liu, Tianyi",
+      "Zhou, Guangquan",
+      "Chen, Yang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence retrieval"
+    ],
+    "summary": "Builds a pool of textual claims grounded in the image. When evidence is insufficient for the current reasoning step, the model inspects the image again before answering.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_See_It_Say_It_Sorted_An_Iterative_Training-Free_Framework_for_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_See_It_Say_It_Sorted_An_Iterative_Training-Free_Framework_for_CVPR_2026_paper.html",
+    "code": null
+  },
+  {
+    "name": "EnAR",
+    "title": "Envision, Attend, Then Respond: Counterfactual Hallucination Mitigation in Large Vision-Language Models",
+    "authors": [
+      "Liang, Yuxuan",
+      "Shi, Fan",
+      "Zhu, Rui",
+      "Li, Xu",
+      "Chen, Xiaolei",
+      "Liu, Zhe",
+      "Li, Bin",
+      "Xue, Xiangyang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Constructs a prior-consistent visual counterpart, locates its counterfactual elements, and contrasts original and padded inputs to reduce visually unsupported answers.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Liang_Envision_Attend_Then_Respond_Counterfactual_Hallucination_Mitigation_in_Large_Vision-Language_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Liang_Envision_Attend_Then_Respond_Counterfactual_Hallucination_Mitigation_in_Large_Vision-Language_CVPR_2026_paper.html",
+    "code": "https://github.com/Lyxxx1211/CVPR2026-EnAR"
+  },
+  {
+    "name": "PAR",
+    "title": "PAR: Training-Free Positional Perturbation and Attention Recycling for Faithful OCR",
+    "authors": [
+      "Yao Yao",
+      "Manwen Liao",
+      "Weitian Zhang",
+      "Zuchao Li",
+      "Hai Zhao"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Perturbs rotary positions and redirects attention to important visual regions as language priors become overconfident. The paper evaluates faithful OCR over long outputs.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "ACL",
+    "venueSource": "https://aclanthology.org/2026.acl-long.1065/",
+    "paper": "https://aclanthology.org/2026.acl-long.1065/",
+    "code": null
+  },
+  {
+    "name": "SEASON",
+    "title": "SEASON: Mitigating Temporal Hallucination in Video Large Language Models via Self-Diagnostic Contrastive Decoding",
+    "authors": [
+      "Wu, Chang-Hsun",
+      "Chang, Kai-Po",
+      "Sheng, Yu-Yang",
+      "Chung, Hung-Kai",
+      "Wang, Kuei-Chun",
+      "Wang, Yu-Chiang Frank"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Diagnoses whether a generated video token is vulnerable to temporal or spatial hallucination, then adjusts the contrastive decoding signal for that token.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2026/html/Wu_SEASON_Mitigating_Temporal_Hallucination_in_Video_Large_Language_Models_via_CVPR_2026_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Wu_SEASON_Mitigating_Temporal_Hallucination_in_Video_Large_Language_Models_via_CVPR_2026_paper.html",
+    "code": null
+  },
+  {
+    "name": "IRI",
+    "title": "Causal Tracing of Object Representations in Large Vision Language Models: Mechanistic Interpretability and Hallucination Mitigation",
+    "authors": [
+      "Li, Qiming",
+      "Ye, Zekai",
+      "Feng, Xiaocheng",
+      "Zhong, Weihong",
+      "Ma, Weitao",
+      "Feng, Xiachong"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Reinjects visual object information into selected decoder components identified by causal tracing. The authors evaluate object perception and hallucination across five benchmarks.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "AAAI",
+    "venueSource": "https://arxiv.org/abs/2511.05923",
+    "paper": "https://arxiv.org/abs/2511.05923",
+    "code": null
+  },
+  {
+    "name": "CAST",
+    "title": "CAST: Mitigating Object Hallucination in Large Vision-Language Models via Caption-Guided Visual Attention Steering",
+    "authors": [
+      "Li, Qiming",
+      "Ye, Zekai",
+      "Feng, Xiaocheng",
+      "Zhong, Weihong",
+      "Qin, Libo",
+      "Chen, Ruihan",
+      "Huang, Lei",
+      "Li, Baohang",
+      "Jiang, Kui",
+      "Wang, Yaowei",
+      "Liu, Ting",
+      "Qin, Bing"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Uses the visual attention elicited by captioning as a reference to steer attention when answering a different question about the image.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2026,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2605.04641",
+    "code": null
+  },
+  {
+    "name": "MINT",
+    "title": "MINT: Mitigating Hallucinations in Large Vision-Language Models via Token Reduction",
+    "authors": [
+      "Wang, Chao",
+      "Yang, Jianming",
+      "Zhou, Yang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Masks irrelevant image tokens to emphasize locally informative regions, then contrasts predictions during generation to reduce hallucinations.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2502.00717",
+    "code": null
+  },
+  {
+    "name": "VISTA",
+    "title": "The Hidden Life of Tokens: Reducing Hallucination of Large Vision-Language Models Via Visual Information Steering",
+    "authors": [
+      "Zhuowei Li",
+      "Haizhou Shi",
+      "Yunhe Gao",
+      "Di Liu",
+      "Zhenting Wang",
+      "Yuxiao Chen",
+      "Ting Liu",
+      "Long Zhao",
+      "Hao Wang",
+      "Dimitris N. Metaxas"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Strengthens visual information in hidden states and supplements output logits with earlier layer predictions. The authors test multiple decoding strategies and backbone architectures.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "ICML",
+    "venueSource": "https://proceedings.mlr.press/v267/li25ca.html",
+    "paper": "https://proceedings.mlr.press/v267/li25ca.html",
+    "code": "https://github.com/LzVv123456/VISTA"
+  },
+  {
+    "name": "MARINE",
+    "title": "Mitigating Object Hallucination in Large Vision-Language Models via Image-Grounded Guidance",
+    "authors": [
+      "Linxi Zhao",
+      "Yihe Deng",
+      "Weitong Zhang",
+      "Quanquan Gu"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Visual evidence retrieval"
+    ],
+    "summary": "Extracts object evidence with pretrained vision specialists and uses it to guide the language model's output. The paper evaluates hallucinations and caption detail on five LVLMs.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "ICML",
+    "venueSource": "https://proceedings.mlr.press/v267/zhao25j.html",
+    "paper": "https://proceedings.mlr.press/v267/zhao25j.html",
+    "code": "https://github.com/Linxi-ZHAO/MARINE"
+  },
+  {
+    "name": "MemVR",
+    "title": "Look Twice Before You Answer: Memory-Space Visual Retracing for Hallucination Mitigation in Multimodal Large Language Models",
+    "authors": [
+      "Xin Zou",
+      "Yizhou Wang",
+      "Yibo Yan",
+      "Yuanhuiyi Lyu",
+      "Kening Zheng",
+      "Sirui Huang",
+      "Junkai Chen",
+      "Peijie Jiang",
+      "Jia Liu",
+      "Chang Tang",
+      "Xuming Hu"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Retrieves visual features again during decoding and feeds them back into the model when its predictions become uncertain, countering the loss of image evidence as text grows.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "ICML",
+    "venueSource": "https://proceedings.mlr.press/v267/zou25e.html",
+    "paper": "https://proceedings.mlr.press/v267/zou25e.html",
+    "code": "https://github.com/1zhou-Wang/MemVR"
+  },
+  {
+    "name": "AGLA",
+    "title": "Mitigating Object Hallucinations in Large Vision-Language Models with Assembly of Global and Local Attention",
+    "authors": [
+      "An, Wenbin",
+      "Tian, Feng",
+      "Leng, Sicong",
+      "Nie, Jiahao",
+      "Lin, Haonan",
+      "Wang, QianYing",
+      "Chen, Ping",
+      "Zhang, Xiaoqin",
+      "Lu, Shijian"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Highlights regions matched to the prompt and combines predictions from this view with predictions from the original image. The two views preserve local object evidence and global context.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2025/html/An_Mitigating_Object_Hallucinations_in_Large_Vision-Language_Models_with_Assembly_of_CVPR_2025_paper.html",
+    "paper": "https://arxiv.org/abs/2406.12718",
+    "code": "https://github.com/Lackel/AGLA"
+  },
+  {
+    "name": "INTER",
+    "title": "INTER: Mitigating Hallucination in Large Vision-Language Models by Interaction Guidance Sampling",
+    "authors": [
+      "Dong, Xin",
+      "Dong, Shichao",
+      "Wang, Jin",
+      "Huang, Jing",
+      "Zhou, Li",
+      "Sun, Zenghui",
+      "Jing, Lihua",
+      "Lan, Jinsong",
+      "Zhu, Xiaoyong",
+      "Zheng, Bo"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Guided decoding"
+    ],
+    "summary": "Reuses the multimodal interaction signal during response generation. The authors compare visual QA and caption quality across five LVLMs.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "ICCV",
+    "venueSource": "https://openaccess.thecvf.com/content/ICCV2025/html/Dong_INTER_Mitigating_Hallucination_in_Large_Vision-Language_Models_by_Interaction_Guidance_ICCV_2025_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/ICCV2025/html/Dong_INTER_Mitigating_Hallucination_in_Large_Vision-Language_Models_by_Interaction_Guidance_ICCV_2025_paper.html",
+    "code": "https://github.com/xxxxx313/INTER"
+  },
+  {
+    "name": "ONLY",
+    "title": "ONLY: One-Layer Intervention Sufficiently Mitigates Hallucinations in Large Vision-Language Models",
+    "authors": [
+      "Wan, Zifu",
+      "Zhang, Ce",
+      "Yong, Silong",
+      "Ma, Martin Q.",
+      "Stepputtis, Simon",
+      "Morency, Louis-Philippe",
+      "Ramanan, Deva",
+      "Sycara, Katia",
+      "Xie, Yaqi"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Activation steering"
+    ],
+    "summary": "Uses a token's text-to-visual entropy ratio to modulate information at one decoder layer. The method targets hallucinations in a single forward pass.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "ICCV",
+    "venueSource": "https://openaccess.thecvf.com/content/ICCV2025/html/Wan_ONLY_One-Layer_Intervention_Sufficiently_Mitigates_Hallucinations_in_Large_Vision-Language_Models_ICCV_2025_paper.html",
+    "paper": "https://openaccess.thecvf.com/content/ICCV2025/html/Wan_ONLY_One-Layer_Intervention_Sufficiently_Mitigates_Hallucinations_in_Large_Vision-Language_Models_ICCV_2025_paper.html",
+    "code": "https://github.com/zifuwan/ONLY"
+  },
+  {
+    "name": "SID",
+    "title": "Self-Introspective Decoding: Alleviating Hallucinations for Large Vision-Language Models",
+    "authors": [
+      "Huo, Fushuo",
+      "Xu, Wenchao",
+      "Zhang, Zhong",
+      "Wang, Haozhao",
+      "Chen, Zhicheng",
+      "Zhao, Peilin"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Creates a negative branch by retaining weakly relevant visual tokens after early layers. Subtracting that branch's logits penalizes predictions supported mostly by text.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "ICLR",
+    "venueSource": "https://arxiv.org/abs/2408.02032",
+    "paper": "https://arxiv.org/abs/2408.02032",
+    "code": "https://github.com/huofushuo/SID"
+  },
+  {
+    "name": "CausalMM",
+    "title": "Mitigating Modality Prior-Induced Hallucinations in Multimodal Large Language Models via Deciphering Attention Causality",
+    "authors": [
+      "Zhou, Guanyu",
+      "Yan, Yibo",
+      "Zou, Xin",
+      "Wang, Kun",
+      "Liu, Aiwei",
+      "Hu, Xuming"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Estimates how modality priors affect visual and language attention. Counterfactual adjustments reduce their influence on grounded answers.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "ICLR",
+    "venueSource": "https://arxiv.org/abs/2410.04780",
+    "paper": "https://arxiv.org/abs/2410.04780",
+    "code": "https://github.com/The-Martyr/CausalMM"
+  },
+  {
+    "name": "IBD",
+    "title": "IBD: Alleviating Hallucinations in Large Vision-Language Models via Image-Biased Decoding",
+    "authors": [
+      "Zhu, Lanyun",
+      "Ji, Deyi",
+      "Chen, Tianrun",
+      "Xu, Peng",
+      "Ye, Jieping",
+      "Liu, Jun"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Contrasts a conventional forward pass with one biased toward the image, with an adaptive weight that controls how much to emphasize visual evidence.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "CVPR",
+    "venueSource": "https://arxiv.org/abs/2402.18476",
+    "paper": "https://arxiv.org/abs/2402.18476",
+    "code": null
+  },
+  {
+    "name": "HALC",
+    "title": "HALC: Object Hallucination Reduction via Adaptive Focal-Contrast Decoding",
+    "authors": [
+      "Zhaorun Chen",
+      "Zhuokai Zhao",
+      "Hongyin Luo",
+      "Huaxiu Yao",
+      "Bo Li",
+      "Jiawei Zhou"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Grounds candidate words in several local image views and compares their predictions. A global beam search keeps the caption consistent as local hallucinations are corrected.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2024,
+    "venue": "ICML",
+    "venueSource": "https://proceedings.mlr.press/v235/chen24bi.html",
+    "paper": "https://proceedings.mlr.press/v235/chen24bi.html",
+    "code": "https://github.com/BillChan226/HALC"
+  },
+  {
+    "name": "Pensieve",
+    "title": "Pensieve: Retrospect-then-Compare Mitigates Visual Hallucination",
+    "authors": [
+      "Yang, Dingchen",
+      "Cao, Bowen",
+      "Chen, Guang",
+      "Jiang, Changjun"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Retrieval-guided decoding"
+    ],
+    "summary": "Retrieves visually similar reference images to estimate shared errors. Subtracting their prediction scores helps isolate objects supported by the test image.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2024,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2403.14401",
+    "code": "https://github.com/DingchenYang99/Pensieve"
+  },
+  {
+    "name": "VaLiD",
+    "title": "VaLiD: Mitigating the Hallucination of Large Vision Language Models by Visual Layer Fusion Contrastive Decoding",
+    "authors": [
+      "Wang, Jiaqi",
+      "Gao, Yifei",
+      "Sang, Jitao"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Layerwise decoding"
+    ],
+    "summary": "Selects visual encoder layers using uncertainty and fuses their predictions contrastively, recovering features that can be lost in the encoder's final layer.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2024,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2411.15839",
+    "code": "https://github.com/RicardoLuL/VaLiD_LVLMs_hallucinations"
+  },
+  {
+    "name": "ConVis",
+    "title": "ConVis: Contrastive Decoding with Hallucination Visualization for Mitigating Hallucinations in Multimodal Large Language Models",
+    "authors": [
+      "Park, Yeji",
+      "Lee, Deokyeong",
+      "Choe, Junsuk",
+      "Chang, Buru"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Contrastive decoding"
+    ],
+    "summary": "Reconstructs an image from a potentially hallucinated caption with a pretrained generator. Contrasting that image with the original penalizes unsupported caption tokens.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2025,
+    "venue": "AAAI",
+    "venueSource": "https://arxiv.org/abs/2408.13906",
+    "paper": "https://arxiv.org/abs/2408.13906",
+    "code": "https://github.com/yejipark-m/ConVis"
+  },
+  {
+    "name": "GTHM",
+    "title": "Game on Tree: Visual Hallucination Mitigation via Coarse-to-Fine View Tree and Game Theory",
+    "authors": [
+      "Xianwei Zhuang",
+      "Zhihong Zhu",
+      "Zhanpeng Chen",
+      "Yuxin Xie",
+      "Liming Liang",
+      "Yuexian Zou"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Multi-view decoding"
+    ],
+    "summary": "Builds a tree of progressively finer image views and estimates each view's contribution using a tree-based Shapley value. The resulting weights guide contrastive decoding.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2024,
+    "venue": "EMNLP",
+    "venueSource": "https://aclanthology.org/2024.emnlp-main.998/",
+    "paper": "https://aclanthology.org/2024.emnlp-main.998/",
+    "code": "https://github.com/mengchuang123/GTHM"
+  },
+  {
+    "name": "DAMRO",
+    "title": "DAMRO: Dive into the Attention Mechanism of LVLM to Reduce Object Hallucination",
+    "authors": [
+      "Xuan Gong",
+      "Tianshi Ming",
+      "Xinpeng Wang",
+      "Zhihua Wei"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Uses the vision encoder's class-token attention to find salient background outliers and removes their influence on token generation.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2024,
+    "venue": "EMNLP",
+    "venueSource": "https://aclanthology.org/2024.emnlp-main.439/",
+    "paper": "https://aclanthology.org/2024.emnlp-main.439/",
+    "code": "https://github.com/coder-gx/DAMRO"
+  },
+  {
+    "name": "Woodpecker",
+    "title": "Woodpecker: Hallucination Correction for Multimodal Large Language Models",
+    "authors": [
+      "Yin, Shukang",
+      "Fu, Chaoyou",
+      "Zhao, Sirui",
+      "Xu, Tong",
+      "Wang, Hao",
+      "Sui, Dianbo",
+      "Shen, Yunhang",
+      "Li, Ke",
+      "Sun, Xing",
+      "Chen, Enhong"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Post-generation verification"
+    ],
+    "summary": "Extracts claims from the response, asks visual questions to check them, and rewrites unsupported claims. Verification and correction operate on the output of an existing MLLM.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2024,
+    "venue": "SCIS",
+    "venueSource": "https://arxiv.org/abs/2310.16045",
+    "paper": "https://arxiv.org/abs/2310.16045",
+    "code": "https://github.com/BradyFU/Woodpecker"
+  },
+  {
+    "name": "M3ID",
+    "title": "Multi-Modal Hallucination Control by Visual Information Grounding",
+    "authors": [
+      "Favero, Alessandro",
+      "Zancato, Luca",
+      "Trager, Matthew",
+      "Choudhary, Siddharth",
+      "Perera, Pramuditha",
+      "Achille, Alessandro",
+      "Swaminathan, Ashwin",
+      "Soatto, Stefano"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-free",
+    "techniques": [
+      "Guided decoding"
+    ],
+    "summary": "Amplifies the contribution of the image relative to the language prior when sampling the next token. The original paper also evaluates a separately trained preference-optimization variant.",
+    "training": "Applies the inference procedure to a pretrained multimodal model.",
+    "year": 2024,
+    "venue": "CVPR",
+    "venueSource": "https://openaccess.thecvf.com/content/CVPR2024/html/Favero_Multi-Modal_Hallucination_Control_by_Visual_Information_Grounding_CVPR_2024_paper.html",
+    "paper": "https://arxiv.org/abs/2403.14003",
+    "code": null
+  },
+  {
+    "name": "DAC",
+    "title": "Mitigating Object Hallucinations in Large Vision-Language Models via Attention Calibration",
+    "authors": [
+      "Zhu, Younan",
+      "Tao, Linwei",
+      "Dong, Minjing",
+      "Xu, Chang"
+    ],
+    "family": "MLLM",
+    "objective": "Performance improvement",
+    "track": "training-required",
+    "techniques": [
+      "Attention intervention"
+    ],
+    "summary": "Calibrates attention maps against position-dependent bias before decoding. A learned calibration module adapts the correction across models and inputs.",
+    "training": "Trains an auxiliary attention calibration module with a contrastive objective.",
+    "year": 2025,
+    "venue": "arXiv",
+    "venueSource": null,
+    "paper": "https://arxiv.org/abs/2502.01969",
+    "code": "https://github.com/johnnyzyn/attention-calibration"
   }
 ]

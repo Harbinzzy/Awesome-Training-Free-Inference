@@ -41,7 +41,8 @@
         "0.2396",
         "53.7"
       ]
-    ]
+    ],
+    "id": "table-1"
   },
   {
     "family": "VLA",
@@ -129,7 +130,8 @@
         "96.4"
       ]
     ],
-    "note": "Latency covers the VLM backbone per control timestep, including pruning overhead and keyframe refreshes. The authors average over all evaluated control timesteps."
+    "note": "Latency covers the VLM backbone per control timestep, including pruning overhead and keyframe refreshes. The authors average over all evaluated control timesteps.",
+    "id": "table-2"
   },
   {
     "family": "VLA",
@@ -202,7 +204,35 @@
         "89.25"
       ]
     ],
-    "note": "Timing includes all probe evaluations and excludes visual encoding. Baselines and the fixed-threshold variant use five seeds. Oscillation-conditioned routing (OSC) uses three seeds."
+    "note": "Timing includes all probe evaluations and excludes visual encoding. Baselines and the fixed-threshold variant use five seeds. Oscillation-conditioned routing (OSC) uses three seeds.",
+    "id": "table-3"
+  },
+  {
+    "family": "VLA",
+    "title": "VLS · LIBERO-PRO",
+    "protocol": "Frozen LeRobot π0.5 · task and position perturbations · success averaged over four suites",
+    "source": "https://arxiv.org/html/2602.03973#S5.T1",
+    "columns": [
+      "Task perturbation (%) ↑",
+      "Position perturbation (%) ↑",
+      "Overall success (%) ↑"
+    ],
+    "note": "Table I. The two rows use the same LeRobot implementation. The overall difference is 13.12 percentage points.",
+    "rows": [
+      [
+        "π0.5",
+        "23.13",
+        "24.25",
+        "23.69"
+      ],
+      [
+        "π0.5 + VLS",
+        "38.50",
+        "35.13",
+        "36.81"
+      ]
+    ],
+    "id": "table-27"
   },
   {
     "family": "WAM",
@@ -252,7 +282,8 @@
         "98.05",
         "1.4001"
       ]
-    ]
+    ],
+    "id": "table-4"
   },
   {
     "family": "WAM",
@@ -302,7 +333,8 @@
         "45.63",
         "1.4044"
       ]
-    ]
+    ],
+    "id": "table-5"
   },
   {
     "family": "WAM",
@@ -352,7 +384,8 @@
         "66.94",
         "1.0911"
       ]
-    ]
+    ],
+    "id": "table-6"
   },
   {
     "family": "WAM",
@@ -445,7 +478,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-7"
   },
   {
     "family": "WAM",
@@ -525,7 +559,8 @@
         "94.00",
         "96.50"
       ]
-    ]
+    ],
+    "id": "table-8"
   },
   {
     "family": "WAM",
@@ -613,7 +648,8 @@
         "97.20",
         "98.45"
       ]
-    ]
+    ],
+    "id": "table-9"
   },
   {
     "family": "WAM",
@@ -766,7 +802,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-10"
   },
   {
     "family": "WAM",
@@ -798,7 +835,138 @@
         "98.0",
         "6.1"
       ]
-    ]
+    ],
+    "id": "table-11"
+  },
+  {
+    "family": "WAM",
+    "title": "GeoBoN · success and sampling cost",
+    "protocol": "Gated and always-on geometric selection · up to eight sampled futures per decision",
+    "source": "https://arxiv.org/html/2607.17454#S4.T2",
+    "columns": [
+      "Task success (%) ↑",
+      "Decisions using extra samples (%) ↓",
+      "Average latency (s) ↓"
+    ],
+    "note": "Baseline, gated and always-on rows are compared within the same benchmark and backbone.",
+    "settings": [
+      {
+        "label": "RoboCasa / Cosmos Policy",
+        "rows": [
+          [
+            "Baseline",
+            "66.3",
+            "0",
+            "0.90"
+          ],
+          [
+            "Gated GeoBoN",
+            "67.9",
+            "24.7",
+            "1.29"
+          ],
+          [
+            "GeoBoN",
+            "68.4",
+            "100",
+            "3.65"
+          ]
+        ]
+      },
+      {
+        "label": "RoboCasa / X-WAM",
+        "rows": [
+          [
+            "Baseline",
+            "80.8",
+            "0",
+            "2.68"
+          ],
+          [
+            "Gated GeoBoN",
+            "82.1",
+            "25.2",
+            "3.11"
+          ],
+          [
+            "GeoBoN",
+            "82.5",
+            "100",
+            "9.67"
+          ]
+        ]
+      },
+      {
+        "label": "LIBERO Long / Cosmos Policy",
+        "rows": [
+          [
+            "Baseline",
+            "97.5",
+            "0",
+            "0.90"
+          ],
+          [
+            "Gated GeoBoN",
+            "98.8",
+            "14.2",
+            "0.96"
+          ],
+          [
+            "GeoBoN",
+            "99.3",
+            "100",
+            "3.66"
+          ]
+        ]
+      },
+      {
+        "label": "LIBERO Long / LingBotVA",
+        "rows": [
+          [
+            "Baseline",
+            "97.2",
+            "0",
+            "2.27"
+          ],
+          [
+            "Gated GeoBoN",
+            "97.9",
+            "34.5",
+            "2.83"
+          ],
+          [
+            "GeoBoN",
+            "98.3",
+            "100",
+            "3.86"
+          ]
+        ]
+      },
+      {
+        "label": "RoboTwin 2.0 / Motus",
+        "rows": [
+          [
+            "Baseline",
+            "87.8",
+            "0",
+            "2.29"
+          ],
+          [
+            "Gated GeoBoN",
+            "89.6",
+            "32.2",
+            "2.83"
+          ],
+          [
+            "GeoBoN",
+            "89.9",
+            "100",
+            "3.86"
+          ]
+        ]
+      }
+    ],
+    "id": "table-28"
   },
   {
     "family": "VGGT / 3D",
@@ -951,7 +1119,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-12"
   },
   {
     "family": "VGGT / 3D",
@@ -1124,7 +1293,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-13"
   },
   {
     "family": "VGGT / 3D",
@@ -1312,7 +1482,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-14"
   },
   {
     "family": "VGGT / 3D",
@@ -1575,7 +1746,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-15"
   },
   {
     "family": "VGGT / 3D",
@@ -1646,7 +1818,8 @@
         "33.65",
         "158.63"
       ]
-    ]
+    ],
+    "id": "table-16"
   },
   {
     "family": "VGGT / 3D",
@@ -1720,7 +1893,8 @@
         "26.58",
         "32.69"
       ]
-    ]
+    ],
+    "id": "table-17"
   },
   {
     "family": "VGGT / 3D",
@@ -1899,7 +2073,37 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-18"
+  },
+  {
+    "family": "VGGT / 3D",
+    "title": "AdaVGGT · KITTI Depth",
+    "protocol": "Monocular depth · per-image median scaling · KITTI",
+    "source": "https://arxiv.org/html/2612.03732#S4.T4",
+    "columns": [
+      "AbsRel ↓"
+    ],
+    "note": "The KITTI Depth block compares median-scaled depth error. Lower values indicate smaller disparity between estimated and reference depth.",
+    "rows": [
+      [
+        "VGGT (raw)",
+        "0.064"
+      ],
+      [
+        "TTT3R",
+        "0.087"
+      ],
+      [
+        "VGG-T³",
+        "0.067"
+      ],
+      [
+        "AdaVGGT",
+        "0.060"
+      ]
+    ],
+    "id": "table-29"
   },
   {
     "family": "MLLM",
@@ -1943,7 +2147,8 @@
         "34.87",
         "2.11"
       ]
-    ]
+    ],
+    "id": "table-19"
   },
   {
     "family": "MLLM",
@@ -1986,7 +2191,8 @@
         "7.04"
       ]
     ],
-    "note": "All four methods in Table 1’s 72B-target/7B-drafter block. SD-Rand selects draft tokens at random. SpecVLM uses verifier-guided selection. The target model verifies the proposed tokens."
+    "note": "All four methods in Table 1’s 72B-target/7B-drafter block. SD-Rand selects draft tokens at random. SpecVLM uses verifier-guided selection. The target model verifies the proposed tokens.",
+    "id": "table-20"
   },
   {
     "family": "MLLM",
@@ -2018,7 +2224,8 @@
         "2.85"
       ]
     ],
-    "note": "All configurations from HybridKV Table 3. GPU memory refers to the key/value cache. The quality metric is the average Video-ChatGPT evaluation score."
+    "note": "All configurations from HybridKV Table 3. GPU memory refers to the key/value cache. The quality metric is the average Video-ChatGPT evaluation score.",
+    "id": "table-21"
   },
   {
     "family": "MLLM",
@@ -2074,7 +2281,97 @@
         "59.7"
       ]
     ],
-    "note": "All five methods in the LLaVA-Video-7B block of FrameFusion Table 1. The paper average also includes VideoNIAH and NExT-QA subtests. The table reports benchmark scores."
+    "note": "All five methods in the LLaVA-Video-7B block of FrameFusion Table 1. The paper average also includes VideoNIAH and NExT-QA subtests. The table reports benchmark scores.",
+    "id": "table-22"
+  },
+  {
+    "family": "MLLM",
+    "title": "Visual and Textual Intervention · POPE",
+    "protocol": "Three POPE subsets · average object-presence accuracy and F1",
+    "source": "https://arxiv.org/html/2410.15778#S5.T1",
+    "columns": [
+      "Accuracy (%) ↑",
+      "F1 (%) ↑"
+    ],
+    "note": "Each protocol holds the backbone fixed. VCD, OPERA and VTI are decoding or representation interventions on the same model.",
+    "settings": [
+      {
+        "label": "LLaVA-1.5",
+        "rows": [
+          [
+            "Vanilla",
+            "79.8",
+            "79.4"
+          ],
+          [
+            "VCD",
+            "82.3",
+            "83.4"
+          ],
+          [
+            "OPERA",
+            "84.2",
+            "83.7"
+          ],
+          [
+            "VTI",
+            "86.5",
+            "85.9"
+          ]
+        ]
+      },
+      {
+        "label": "InstructBLIP",
+        "rows": [
+          [
+            "Vanilla",
+            "76.3",
+            "78.0"
+          ],
+          [
+            "VCD",
+            "80.1",
+            "81.0"
+          ],
+          [
+            "OPERA",
+            "79.6",
+            "80.9"
+          ],
+          [
+            "VTI",
+            "81.8",
+            "83.2"
+          ]
+        ]
+      },
+      {
+        "label": "Qwen-VL",
+        "rows": [
+          [
+            "Vanilla",
+            "83.5",
+            "81.2"
+          ],
+          [
+            "VCD",
+            "84.5",
+            "83.3"
+          ],
+          [
+            "OPERA",
+            "84.3",
+            "82.6"
+          ],
+          [
+            "VTI",
+            "85.2",
+            "84.1"
+          ]
+        ]
+      }
+    ],
+    "id": "table-30"
   },
   {
     "family": "Video generation",
@@ -2118,7 +2415,8 @@
         "79.22",
         "44.56"
       ]
-    ]
+    ],
+    "id": "table-23"
   },
   {
     "family": "Video generation",
@@ -2272,7 +2570,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-24"
   },
   {
     "family": "Video generation",
@@ -2475,7 +2774,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "id": "table-25"
   },
   {
     "family": "LLM",
@@ -2499,6 +2799,7 @@
         "Hugging Face baseline",
         "24.5"
       ]
-    ]
+    ],
+    "id": "table-26"
   }
 ]

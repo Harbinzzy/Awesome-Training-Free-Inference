@@ -4,7 +4,7 @@ function setupCatalogue(form) {
   const articles = Array.from(document.querySelectorAll(".paper"));
   const families = Array.from(document.querySelectorAll("[data-family-btn]"));
   const selects = Array.from(form.querySelectorAll("select"));
-  const groups = document.querySelectorAll(".techgroup, .familyblock");
+  const groups = document.querySelectorAll(".techgroup, .categorygroup, .familyblock");
   const empty = document.querySelector("#empty");
   const status = document.querySelector(".result");
   const address = new URL(location.href);
@@ -13,7 +13,8 @@ function setupCatalogue(form) {
   if (!families.some(button => button.dataset.familyBtn === family)) family = "";
   query.value = address.searchParams.get("q") || "";
   for (const select of selects) {
-    const initial = address.searchParams.get(select.name);
+    let initial = address.searchParams.get(select.name);
+    if (select.name === "goal" && initial === "Steering") initial = "Performance improvement";
     if (Array.from(select.options).some(option => option.value === initial)) {
       select.value = initial;
     }

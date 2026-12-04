@@ -17,6 +17,15 @@ FAMILIES = {
     "LLM": ("Language models", "llm"),
 }
 PAGES = {"index.html": "Training-free", "training.html": "Training-required", "benchmarks.html": "Benchmarks"}
+CATEGORIES = ("Performance improvement", "Acceleration")
+PERFORMANCE_NOTES = {
+    "VLA": "VLS changes how a frozen policy samples actions. Other interventions edit observations, retrieve successful action chunks, or score candidates before execution. Closed-loop task success measures whether those changes help the robot finish.",
+    "WAM": "A world action model predicts actions and their visual consequences. A selector can compare those futures by cross-view geometry, task progress or agreement between samples. Sampling more futures also increases decision latency.",
+    "VGGT / 3D": "A feed-forward reconstruction supplies cameras, depth and points. Interventions can revisit the model’s features, align submaps or refine scene estimates against multiview evidence. Camera trajectory error and depth error measure different effects.",
+    "MLLM": "Some methods change which evidence reaches the decoder. Others change the decision rule for the next token or verify claims after generation. POPE measures object-presence judgments, while visual search benchmarks test whether the model can locate the detail needed to answer.",
+    "Video generation": "These methods change noise, attention or denoising updates at sampling time. Their evaluations target temporal consistency, fidelity to specified frames, or adherence to a motion trajectory.",
+    "LLM": "Layerwise decoding uses intermediate predictions to adjust the next token. Activation interventions can also carry an instruction inferred from demonstrations into a new prompt.",
+}
 
 FAMILY_NOTES = {
     "training-free": {
@@ -56,7 +65,7 @@ def page(filename, body, theme):
     nav = "".join(f'<a href="{route}"' + (' aria-current="page"' if filename == route else '') + f'>{label}</a>' for route, label in PAGES.items())
     write(filename, f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A research catalogue of inference acceleration and steering across foundation models.">
+<meta name="description" content="Inference-time methods for improving task performance and accelerating foundation models.">
 <meta name="theme-color" content="#f6f6f0"><title>{PAGES[filename]} · Inference Atlas</title>
 <link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
 <body class="{theme}"><a class="skip" href="#main">Skip to content</a>
@@ -80,8 +89,8 @@ def article(p):
     attrs = " ".join(f'data-{k}="{h(v)}"' for k,v in attributes.items())
     venue = h(p["venue"]) if p["venue"] != "arXiv" else "arXiv · preprint"
     return f'''<article class="paper" {attrs}><div class="pub">{venue}<b>{p["year"]}</b></div><div class="paperbody">
-<h4>{h(p["name"])}</h4><div class="formal" lang="en">{h(p["title"])}</div>
-<p>{h(p["summary"])}</p><div class="tags"><span class="intent">{h(p["objective"])}</span>{tags}</div>
+<h5>{h(p["name"])}</h5><div class="formal" lang="en">{h(p["title"])}</div>
+<p>{h(p["summary"])}</p><div class="tags">{tags}</div>
 <details><summary>Training setup and authors</summary><p>{h(p["training"])}</p><small>{h(" · ".join(p["authors"]))}</small></details></div>
 <div class="refs">{"".join(refs)}</div></article>'''
 
@@ -99,17 +108,24 @@ def catalogue(free):
         dist.append(f'<a href="#{slug}"><span>{h(family)}</span><i><b style="width:{count/max(counts.values())*100:.1f}%"></b></i><em>{count:02}</em></a>')
         side.append(f'<button type="button" data-family-btn="{h(family)}">{h(family)} <b>{count:02}</b></button>')
         subgroups = []
-        for tech in sorted({p["techniques"][0] for p in group}):
-            rows = sorted((p for p in group if p["techniques"][0] == tech), key=lambda p: (-p["year"],p["name"]))
-            subgroups.append(f'<section class="techgroup"><h3>{h(tech)}</h3>{"".join(map(article,rows))}</section>')
-        note = FAMILY_NOTES[track][family]
-        sections.append(f'<section class="familyblock" id="{slug}"><h2>{h(family)} <small>{h(subtitle)}</small></h2><p class="family-note">{h(note)} <a href="benchmarks.html#bench-{slug}">Benchmark tables ↗</a></p>{"".join(subgroups)}</section>')
+        for category in CATEGORIES:
+            methods = [p for p in group if p["objective"] == category]
+            if not methods:
+                continue
+            techniques = []
+            for tech in sorted({p["techniques"][0] for p in methods}):
+                rows = sorted((p for p in methods if p["techniques"][0] == tech), key=lambda p: (-p["year"],p["name"]))
+                techniques.append(f'<section class="techgroup"><h4>{h(tech)}</h4>{"".join(map(article,rows))}</section>')
+            note = PERFORMANCE_NOTES[family] if category == "Performance improvement" else FAMILY_NOTES[track][family]
+            subgroups.append(f'<section class="categorygroup"><h3>{h(category)}</h3><p class="family-note">{h(note)}</p>{"".join(techniques)}</section>')
+        sections.append(f'<section class="familyblock" id="{slug}"><h2>{h(family)} <small>{h(subtitle)} · <a href="benchmarks.html#bench-{slug}">Benchmark tables ↗</a></small></h2>{"".join(subgroups)}</section>')
     total = len(items)
     hero = f'''<section class="hero"><div><p class="kicker"><i></i> Foundation model research</p>
 <h1 lang="en">{headline} <br><em>inference.</em></h1>
+<div class="jump category-links"><a href="{route}?goal=Performance+improvement#catalog">Performance improvement</a><a href="{route}?goal=Acceleration#catalog">Acceleration</a></div>
 </div>
 <aside class="distribution"><div class="boxcap"><b>Browse by model</b><span>Entries</span></div>{"".join(dist)}</aside></section>'''
-    filters = options("tech","Technique", [t for p in items for t in p["techniques"]]) + options("goal","Objective",[p["objective"] for p in items]) + options("venue","Venue",[p["venue"] for p in items]) + options("year","Year",[p["year"] for p in items])
+    filters = options("goal","Category",CATEGORIES) + options("tech","Technique", [t for p in items for t in p["techniques"]]) + options("venue","Venue",[p["venue"] for p in items]) + options("year","Year",[p["year"] for p in items])
     body = f'''{hero}<div class="catalog" id="catalog"><aside class="rail"><div class="railbox"><h2>Model families</h2><button type="button" data-family-btn="" aria-pressed="true">All families <b>{total}</b></button>{"".join(side)}</div></aside>
 <div class="content"><div class="contenthead"><h2>Paper index</h2><span class="result" role="status">{total} entries</span></div>
 <form class="filters" id="filters"><label class="search"><span aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Search papers" placeholder="Search methods, titles, authors or techniques…"></label><div class="controls">{filters}<button type="reset">Reset</button></div></form>
@@ -141,22 +157,27 @@ def metrics():
             rows = "".join('<tr><th scope="row">'+h(row[0])+'</th>'+"".join('<td>'+h(v)+'</td>' for v in row[1:])+'</tr>' for row in variant["rows"])
             hidden = " hidden" if index else ""
             bodies.append(f'<tbody data-setting="{index}"{hidden}>{rows}</tbody>')
-        content += f'''<section class="board" id="table-{i}"><div class="boardhead"><div><span class="over">{h(b["family"])}</span><h2>{h(b["title"])}</h2></div>{link(b["source"],"Source table")}</div><p>{h(b["protocol"])}</p>
+        anchor = b.get("id", f"table-{i}")
+        content += f'''<section class="board" id="{h(anchor)}"><div class="boardhead"><div><span class="over">{h(b["family"])}</span><h2>{h(b["title"])}</h2></div>{link(b["source"],"Source table")}</div><p>{h(b["protocol"])}</p>
 {picker}<div class="tablewrap"><table aria-label="{h(b["title"])}"><thead><tr><th scope="col">Method / configuration</th>{headers}</tr></thead>{"".join(bodies)}</table></div><small>{h(b["note"])}</small></section>'''
     page("benchmarks.html",content,"benchmarks")
 
 def readme():
     lines = ["# Awesome Training-Free Inference", "",
-             "Inference acceleration and steering for vision-language-action models, world action models, visual geometry transformers, multimodal language models, video generators, and language models.", "",
+             "Acceleration and inference-time performance improvement for VLA, WAM, VGGT, multimodal language models, video generators, and language models.", "",
              f"[Training-free papers]({WEB}) · [Training-required papers]({WEB}training.html) · [Benchmark tables]({WEB}benchmarks.html)", ""]
     for track,heading_text in [("training-free","Training-free"),("training-required","Training-required")]:
         lines += ["## "+heading_text,""]
-        for family in FAMILIES:
-            group = sorted([p for p in papers if p["track"]==track and p["family"]==family],key=lambda p:(p["techniques"][0],-p["year"],p["name"]))
-            lines += ["### "+family,"","| Method | Technique | Objective | Publication |","| --- | --- | --- | --- |"]
-            for p in group:
-                lines += [f"| [{p['name']}]({p['paper']}) | {' · '.join(p['techniques'])} | {p['objective']} | [{p['venue']} {p['year']}]({p['venueSource'] or p['paper']}) |"]
-            lines += [""]
+        for category in CATEGORIES:
+            lines += ["### "+category,""]
+            for family in FAMILIES:
+                group = [p for p in papers if p["track"] == track and p["family"] == family and p["objective"] == category]
+                if not group:
+                    continue
+                lines += ["#### "+family,"","| Method | Technique | Publication |","| --- | --- | --- |"]
+                for p in sorted(group, key=lambda p:(p["techniques"][0],-p["year"],p["name"])):
+                    lines.append(f"| [{p['name']}]({p['paper']}) | {' · '.join(p['techniques'])} | [{p['venue']} {p['year']}]({p['venueSource'] or p['paper']}) |")
+                lines.append("")
     lines += ["## Contributing", "", "Edit [papers.json](data/papers.json) or [benchmarks.json](data/benchmarks.json), then run `python build.py` to rebuild the catalogue.", ""]
     write("README.md","\n".join(lines))
 
