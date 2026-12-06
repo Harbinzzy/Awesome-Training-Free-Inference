@@ -16891,5 +16891,58 @@
     "paper": "https://arxiv.org/abs/2303.17651",
     "venueSource": "https://neurips.cc/virtual/2023/poster/71632",
     "code": null
+  },
+  {
+    "title": "CliffStop: How many steps do WAMs need?",
+    "authors": [
+      "Hepeng Fan",
+      "Xifeng Xue",
+      "Yue Ma",
+      "Guolei Sun",
+      "Haotong Qin",
+      "Konrad Schindler",
+      "Zixiang Zhao"
+    ],
+    "family": "WAM",
+    "objective": "Acceleration",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2612.02072",
+    "venueSource": null,
+    "code": null,
+    "name": "CliffStop",
+    "track": "training-free",
+    "techniques": [
+      "Few-step sampling"
+    ],
+    "summary": "Replays recorded action chunks to find how many denoiser calls to keep and where to place them. It selects the smallest budget at which action deviations are infrequent and another call adds little.",
+    "training": "Uses offline replay of a released policy to calibrate a fixed schedule. All model weights stay frozen."
+  },
+  {
+    "title": "CliffStop: How many steps do WAMs need?",
+    "authors": [
+      "Hepeng Fan",
+      "Xifeng Xue",
+      "Yue Ma",
+      "Guolei Sun",
+      "Haotong Qin",
+      "Konrad Schindler",
+      "Zixiang Zhao"
+    ],
+    "family": "WAM",
+    "objective": "Acceleration",
+    "venue": "arXiv",
+    "year": 2026,
+    "paper": "https://arxiv.org/abs/2612.02072",
+    "venueSource": null,
+    "code": null,
+    "name": "CliffStop+R",
+    "track": "training-required",
+    "techniques": [
+      "Layer skipping",
+      "Few-step sampling"
+    ],
+    "summary": "Skips selected transformer blocks within the denoiser calls retained by CliffStop. Low-rank adapters compensate for the resulting changes in action predictions.",
+    "training": "Fits low-rank adapters after replay selects the schedule and the blocks to skip."
   }
 ]

@@ -1293,6 +1293,93 @@
     ]
   },
   {
+    "id": "table-34",
+    "family": "WAM",
+    "title": "CliffStop · RoboTwin 2.0 denoising schedules",
+    "protocol": "Each backbone uses its own released schedule as the reference. Success is reported for the clean and randomized settings of RoboTwin 2.0.",
+    "source": "https://arxiv.org/html/2612.02072v1#S4.T2",
+    "columns": [
+      "Calls per chunk ↓",
+      "Clean success (%) ↑",
+      "Randomized success (%) ↑",
+      "Mean success (%) ↑",
+      "Denoising speedup (×) ↑",
+      "Whole-chunk speedup (×) ↑"
+    ],
+    "note": "Table 2 reports denoising speedup and gives whole-chunk speedup in parentheses. Both are relative to the released schedule for the selected backbone.",
+    "settings": [
+      {
+        "label": "LingBot-VA",
+        "rows": [
+          [
+            "Released schedule",
+            "77",
+            "91.7",
+            "89.9",
+            "90.8",
+            "1.0",
+            "1.0"
+          ],
+          [
+            "CliffStop",
+            "4",
+            "91.0",
+            "89.2",
+            "90.1",
+            "18.3",
+            "8.7"
+          ]
+        ]
+      },
+      {
+        "label": "Motus",
+        "rows": [
+          [
+            "Released schedule",
+            "10",
+            "87.6",
+            "86.2",
+            "86.9",
+            "1.0",
+            "1.0"
+          ],
+          [
+            "CliffStop",
+            "3",
+            "87.6",
+            "85.5",
+            "86.6",
+            "3.6",
+            "3.3"
+          ]
+        ]
+      },
+      {
+        "label": "Fast-WAM",
+        "rows": [
+          [
+            "Released schedule",
+            "11",
+            "92.6",
+            "91.2",
+            "91.9",
+            "1.0",
+            "1.0"
+          ],
+          [
+            "CliffStop",
+            "3",
+            "92.8",
+            "91.1",
+            "92.0",
+            "4.7",
+            "2.4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "family": "VGGT / 3D",
     "title": "ScanNet-50 · FastVGGT",
     "protocol": "One NVIDIA A800 80 GiB · multi-view point-cloud reconstruction",

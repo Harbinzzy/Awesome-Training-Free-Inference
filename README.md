@@ -215,6 +215,7 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [ReActWAM](https://arxiv.org/abs/2611.27372) | Feature caching · Adaptive computation | [arXiv 2026](https://arxiv.org/abs/2611.27372) |
 | [RealtimeWAM (adaptive compute)](https://arxiv.org/abs/2610.10079) | Feature caching · Asynchronous execution | [arXiv 2026](https://arxiv.org/abs/2610.10079) |
 | [WAMachine](https://arxiv.org/abs/2609.34608) | Feature caching · Adaptive computation | [arXiv 2026](https://arxiv.org/abs/2609.34608) |
+| [CliffStop](https://arxiv.org/abs/2612.02072) | Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2612.02072) |
 | [WAMJET](https://arxiv.org/abs/2610.03797) | Inference systems | [arXiv 2026](https://arxiv.org/abs/2610.03797) |
 | [WAM-Cache](https://arxiv.org/abs/2610.11401) | KV caching | [arXiv 2026](https://arxiv.org/abs/2610.11401) |
 | [MARS](https://arxiv.org/abs/2610.17141) | Layer and step skipping · Feature caching · Dynamic routing | [arXiv 2026](https://arxiv.org/abs/2610.17141) |
@@ -619,6 +620,7 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [SV-WAM](https://arxiv.org/abs/2609.03602) | Latent world modeling · Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2609.03602) |
 | [WAM4D](https://arxiv.org/abs/2606.14048) | Latent world modeling · Efficient architecture | [arXiv 2026](https://arxiv.org/abs/2606.14048) |
 | [iWAM](https://arxiv.org/abs/2611.33141) | Latent world modeling · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2611.33141) |
+| [CliffStop+R](https://arxiv.org/abs/2612.02072) | Layer skipping · Few-step sampling | [arXiv 2026](https://arxiv.org/abs/2612.02072) |
 | [MemE-WAM](https://arxiv.org/abs/2612.03426) | Memory compression | [arXiv 2026](https://arxiv.org/abs/2612.03426) |
 | [MemoryWAM](https://arxiv.org/abs/2606.20562) | Memory compression | [arXiv 2026](https://arxiv.org/abs/2606.20562) |
 | [M²-WAM](https://arxiv.org/abs/2611.33710) | Memory compression | [arXiv 2026](https://arxiv.org/abs/2611.33710) |
