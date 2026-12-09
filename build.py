@@ -20,33 +20,7 @@ FAMILIES = {
 }
 PAGES = {"index.html": "Training-free", "training.html": "Training-required", "benchmarks.html": "Benchmarks"}
 CATEGORIES = ("Performance improvement", "Acceleration")
-PERFORMANCE_NOTES = {
-    "VLA": "VLS changes how a frozen policy samples actions. Other interventions edit observations, retrieve successful action chunks, or score candidates before execution. Closed-loop task success measures whether those changes help the robot finish.",
-    "WAM": "A world action model predicts actions and their visual consequences. Candidate selectors can rank joint actions by predicted return or screen them for risk. LoCo-WAM takes a different approach and updates the video expert from newly observed frames before choosing subsequent actions.",
-    "VGGT / 3D": "A feed-forward reconstruction supplies cameras, depth and points. Interventions can revisit the model’s features, align submaps or refine scene estimates against multiview evidence. Camera trajectory error and depth error measure different effects.",
-    "MLLM": "Some methods change which evidence reaches the decoder. Others change the decision rule for the next token or verify claims after generation. POPE measures object-presence judgments, while visual search benchmarks test whether the model can locate the detail needed to answer.",
-    "Video generation": "These methods change noise, attention or denoising updates at sampling time. Their evaluations target temporal consistency, fidelity to specified frames, or adherence to a motion trajectory.",
-    "LLM": "Layerwise decoding uses intermediate predictions to adjust the next token. Activation interventions can also carry an instruction inferred from demonstrations into a new prompt.",
-}
 
-FAMILY_NOTES = {
-    "training-free": {
-        "VLA": "Successive robot observations often share a background. Visual-token pruning and caching exploit that overlap. Action reuse and adaptive flow solvers target the action head. The LIBERO tables report task success alongside the time saved.",
-        "WAM": "A world action model can spend much of a policy query predicting a future the robot never executes. WAM-Cache reduces visual prefill cost, while Sparse-WAM and MARS also exploit redundancy during denoising. Prefill FLOPs and end-to-end chunk latency measure different parts of that query.",
-        "VGGT / 3D": "FastVGGT merges tokens across input views during joint reconstruction. Streaming methods face a growing history instead. Evict3R prunes stored tokens, while RegVGGT scores new tokens before admitting them. The benchmarks expose view count, memory limits and geometric error.",
-        "MLLM": "Visual pruning and merging shorten the image or video prefix before text generation. KV compression reduces memory during decoding, while speculative decoding targets output tokens per second. Video QA scores help reveal which details survive compression.",
-        "Video generation": "DiCache probes shallow features before reusing a denoising step. TaylorSeer extrapolates features from earlier steps. Sparse VideoGen2 reduces work within each step by grouping tokens for sparse attention. The benchmarks pair wall-clock speedups with output similarity or VBench.",
-        "LLM": "Layer skipping and speculative verification change the work per generated token. Contrastive decoding changes the token decision itself by comparing distributions. Decode throughput and task quality capture different effects.",
-    },
-    "training-required": {
-        "VLA": "Learned visual selectors compress observations, while parallel action decoders and distilled flow heads shorten action generation. Action chunk length matters when translating one model query into a robot control rate.",
-        "WAM": "Compact video experts, latent dynamics and few-step students reduce the cost of future prediction. Asynchronous policies can also update actions while the world model is running. Chunk latency records how long the robot waits for a fresh prediction.",
-        "VGGT / 3D": "Co-Me learns which geometric tokens can be merged. StreamVGGT distills a causal model for incremental reconstruction, and VGG-T³ fits a compact representation for a particular scene. These approaches spend their training budget at different points in deployment.",
-        "MLLM": "Learned resamplers and projection layers reduce the visual prefix supplied to the language model. Other methods distill a smaller vision encoder or train an auxiliary decoder. Token budgets, input resolution and the number of video frames determine the practical savings.",
-        "Video generation": "Few-step distillation reduces the number of denoising evaluations. Trained sparse attention and quantization reduce the cost of each evaluation. Causal video students can emit an initial chunk before the entire clip is available.",
-        "LLM": "EAGLE learns to draft continuations from the target model’s hidden features. The target verifies those drafts together. Throughput depends on how many draft tokens it accepts and how much the draft network costs.",
-    },
-}
 
 def read(name):
     return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
@@ -88,8 +62,8 @@ def page(filename, body, theme):
     write(filename, f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Inference-time methods for improving task performance and accelerating foundation models.">
-<meta name="theme-color" content="#f6f6f0"><title>{PAGES[filename]} · Inference Atlas</title>
-<link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<meta name="theme-color" content="#ffffff"><title>{PAGES[filename]} · Inference Atlas</title>
+<link rel="stylesheet" href="assets/site.css?v=2"><script defer src="assets/site.js?v=2"></script></head>
 <body class="{theme}"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Inference Atlas</a>
 <nav aria-label="Primary navigation">{nav}</nav><a class="repo" href="{REPO}">GitHub ↗</a></div></header>
@@ -138,19 +112,23 @@ def catalogue(free):
             for tech in sorted({p["techniques"][0] for p in methods}):
                 rows = sorted((p for p in methods if p["techniques"][0] == tech), key=lambda p: (-p["year"],p["name"]))
                 techniques.append(f'<section class="techgroup"><h4>{h(tech)}</h4>{"".join(map(article,rows))}</section>')
-            note = PERFORMANCE_NOTES[family] if category == "Performance improvement" else FAMILY_NOTES[track][family]
-            subgroups.append(f'<section class="categorygroup"><h3>{h(category)}</h3><p class="family-note">{h(note)}</p>{"".join(techniques)}</section>')
+            subgroups.append(f'<section class="categorygroup"><h3>{h(category)}</h3>{"".join(techniques)}</section>')
         sections.append(f'<section class="familyblock" id="{slug}"><h2>{h(family)} <small>{h(subtitle)} · <a href="benchmarks.html#bench-{slug}">Benchmark tables ↗</a></small></h2>{"".join(subgroups)}</section>')
     total = len(items)
     hero = f'''<section class="hero"><div><p class="kicker"><i></i> Foundation model research</p>
 <h1 lang="en">{headline} <br><em>inference.</em></h1>
-<div class="jump category-links"><a href="{route}?goal=Performance+improvement#catalog">Performance improvement</a><a href="{route}?goal=Acceleration#catalog">Acceleration</a></div>
 </div>
 <aside class="distribution"><div class="boxcap"><b>Browse by model</b><span>Entries</span></div>{"".join(dist)}</aside></section>'''
-    filters = options("goal","Category",CATEGORIES) + options("tech","Technique", [t for p in items for t in p["techniques"]]) + options("venue","Venue",[p["venue"] for p in items]) + options("year","Year",[p["year"] for p in items])
+    categories = "".join(
+        f'<button type="button" data-goal-btn="{h(category)}" aria-pressed="false">{h(category)}</button>'
+        for category in CATEGORIES
+    )
+    filters = options("tech","Technique", [t for p in items for t in p["techniques"]]) + options("venue","Venue",[p["venue"] for p in items]) + options("year","Year",[p["year"] for p in items])
     body = f'''{hero}<div class="catalog" id="catalog"><aside class="rail"><div class="railbox"><h2>Model families</h2><button type="button" data-family-btn="" aria-pressed="true">All families <b>{total}</b></button>{"".join(side)}</div></aside>
 <div class="content"><div class="contenthead"><h2>Paper index</h2><span class="result" role="status">{total} entries</span></div>
-<form class="filters" id="filters"><label class="search"><span aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Search papers" placeholder="Search methods, titles, authors or techniques…"></label><div class="controls">{filters}<button type="reset">Reset</button></div></form>
+<div class="category-switcher" role="group" aria-label="Paper category" hidden>
+<button type="button" data-goal-btn="" aria-pressed="true">All</button>{categories}</div>
+<form class="filters" id="filters"><label class="search"><span aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Search papers" placeholder="Search papers"></label><div class="controls">{filters}<button type="reset">Reset</button></div></form>
 <div id="empty" hidden>No papers match these filters. <button type="button" id="clear-empty">Clear filters</button></div>{"".join(sections)}</div></div>'''
     page(route,body,track)
 
@@ -185,13 +163,18 @@ def metrics():
     page("benchmarks.html",content,"benchmarks")
 
 def readme():
+    badges = (
+        ("Training-free papers", "Papers-Training--free-303030", ""),
+        ("Training-required papers", "Papers-Training--required-303030", "training.html"),
+        ("Benchmark tables", "Metrics-Benchmark_tables-303030", "benchmarks.html"),
+    )
     lines = ["# Awesome Training-Free Inference", "",
              "Acceleration and inference-time performance improvement for VLA, WAM, VGGT, multimodal language models, video generators, and language models.", "",
-             f"[Training-free papers]({WEB}) · [Training-required papers]({WEB}training.html) · [Benchmark tables]({WEB}benchmarks.html)", ""]
+             " ".join(f"[![{label}](https://img.shields.io/badge/{badge})]({WEB}{route})" for label, badge, route in badges), ""]
     for track,heading_text in [("training-free","Training-free"),("training-required","Training-required")]:
         lines += ["## "+heading_text,""]
         for category in CATEGORIES:
-            lines += ["### "+category,""]
+            lines += ["<details>", f"<summary><strong>{category}</strong></summary>", ""]
             for family in FAMILIES:
                 group = [p for p in papers if p["track"] == track and p["family"] == family and p["objective"] == category]
                 if not group:
@@ -200,6 +183,7 @@ def readme():
                 for p in sorted(group, key=lambda p:(p["techniques"][0],-p["year"],p["name"])):
                     lines.append(f"| [{p['name']}]({p['paper']}) | {' · '.join(p['techniques'])} | [{p['venue']} {p['year']}]({p['venueSource'] or p['paper']}) |")
                 lines.append("")
+            lines += ["</details>", ""]
     lines += ["## Contributing", "", "Edit [papers.json](data/papers.json) or [benchmarks.json](data/benchmarks.json), then run `python build.py` to rebuild the catalogue.", ""]
     write("README.md","\n".join(lines))
 

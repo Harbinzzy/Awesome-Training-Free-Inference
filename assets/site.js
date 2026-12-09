@@ -3,6 +3,9 @@
 function setupCatalogue(form) {
   const articles = Array.from(document.querySelectorAll(".paper"));
   const families = Array.from(document.querySelectorAll("[data-family-btn]"));
+  const categorySwitcher = document.querySelector(".category-switcher");
+  const categoryButtons = Array.from(categorySwitcher.querySelectorAll("[data-goal-btn]"));
+  const indexHeading = document.querySelector(".contenthead");
   const selects = Array.from(form.querySelectorAll("select"));
   const groups = document.querySelectorAll(".techgroup, .categorygroup, .familyblock");
   const empty = document.querySelector("#empty");
@@ -11,10 +14,12 @@ function setupCatalogue(form) {
   const query = form.elements.namedItem("q");
   let family = address.searchParams.get("family") || "";
   if (!families.some(button => button.dataset.familyBtn === family)) family = "";
+  let goal = address.searchParams.get("goal") || "";
+  if (goal === "Steering") goal = "Performance improvement";
+  if (!categoryButtons.some(button => button.dataset.goalBtn === goal)) goal = "";
   query.value = address.searchParams.get("q") || "";
   for (const select of selects) {
-    let initial = address.searchParams.get(select.name);
-    if (select.name === "goal" && initial === "Steering") initial = "Performance improvement";
+    const initial = address.searchParams.get(select.name);
     if (Array.from(select.options).some(option => option.value === initial)) {
       select.value = initial;
     }
@@ -29,7 +34,7 @@ function setupCatalogue(form) {
       const haystack = [data.search, data.tech, data.venue, data.year, data.goal].join(" ").toLowerCase();
       const matches = (!family || data.family === family)
         && (!active.tech || data.tech.split("|").includes(active.tech))
-        && (!active.goal || data.goal === active.goal)
+        && (!goal || data.goal === goal)
         && (!active.venue || data.venue === active.venue)
         && (!active.year || data.year === active.year)
         && terms.every(term => haystack.includes(term));
@@ -38,11 +43,12 @@ function setupCatalogue(form) {
     }
     for (const group of groups) group.hidden = !group.querySelector(".paper:not([hidden])");
     for (const button of families) button.setAttribute("aria-pressed", String(button.dataset.familyBtn === family));
+    for (const button of categoryButtons) button.setAttribute("aria-pressed", String(button.dataset.goalBtn === goal));
     status.textContent = count + (count === 1 ? " entry" : " entries");
     empty.hidden = count !== 0;
     if (sync && location.protocol !== "file:") {
       const url = new URL(location.href);
-      for (const [key, value] of Object.entries({ ...active, family, q: query.value.trim() })) {
+      for (const [key, value] of Object.entries({ ...active, goal, family, q: query.value.trim() })) {
         if (value) url.searchParams.set(key, value);
         else url.searchParams.delete(key);
       }
@@ -55,29 +61,42 @@ function setupCatalogue(form) {
   for (const select of selects) select.addEventListener("change", () => update());
   form.addEventListener("reset", () => {
     family = "";
+    goal = "";
     requestAnimationFrame(() => update());
   });
   document.querySelector("#clear-empty").addEventListener("click", () => form.reset());
+  for (const button of categoryButtons) {
+    button.addEventListener("click", () => {
+      if (button.dataset.goalBtn === goal) return;
+      const scrolledPastFilters = form.getBoundingClientRect().bottom < categorySwitcher.offsetHeight;
+      goal = button.dataset.goalBtn;
+      update();
+      if (scrolledPastFilters) indexHeading.scrollIntoView();
+    });
+  }
   for (const button of families) {
     button.addEventListener("click", () => {
       family = button.dataset.familyBtn;
       update();
-      if (form.getBoundingClientRect().top < 0) {
-        document.querySelector("#catalog").scrollIntoView();
-      }
+      if (form.getBoundingClientRect().top < 0) indexHeading.scrollIntoView();
     });
   }
   // The overview links also work after a visitor has narrowed the list.
   for (const anchor of document.querySelectorAll(".distribution a")) {
-    anchor.addEventListener("click", () => {
+    anchor.addEventListener("click", event => {
       const section = document.querySelector(anchor.hash);
       const first = section.querySelector(".paper");
       query.value = "";
       selects.forEach(select => { select.value = ""; });
       family = first.dataset.family;
       update();
+      if (section.hidden) {
+        event.preventDefault();
+        indexHeading.scrollIntoView();
+      }
     });
   }
+  categorySwitcher.hidden = false;
   update(false);
 }
 

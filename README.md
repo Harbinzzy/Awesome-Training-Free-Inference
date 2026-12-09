@@ -2,11 +2,12 @@
 
 Acceleration and inference-time performance improvement for VLA, WAM, VGGT, multimodal language models, video generators, and language models.
 
-[Training-free papers](https://harbinzzy.github.io/Awesome-Training-Free-Inference/) · [Training-required papers](https://harbinzzy.github.io/Awesome-Training-Free-Inference/training.html) · [Benchmark tables](https://harbinzzy.github.io/Awesome-Training-Free-Inference/benchmarks.html)
+[![Training-free papers](https://img.shields.io/badge/Papers-Training--free-303030)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/) [![Training-required papers](https://img.shields.io/badge/Papers-Training--required-303030)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/training.html) [![Benchmark tables](https://img.shields.io/badge/Metrics-Benchmark_tables-303030)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/benchmarks.html)
 
 ## Training-free
 
-### Performance improvement
+<details>
+<summary><strong>Performance improvement</strong></summary>
 
 #### VLA
 
@@ -154,7 +155,10 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [DoLa](https://arxiv.org/abs/2309.03883) | Contrastive decoding | [ICLR 2024](https://arxiv.org/abs/2309.03883) |
 | [Self-Refine](https://arxiv.org/abs/2303.17651) | Post-generation verification | [NeurIPS 2023](https://neurips.cc/virtual/2023/poster/71632) |
 
-### Acceleration
+</details>
+
+<details>
+<summary><strong>Acceleration</strong></summary>
 
 #### VLA
 
@@ -437,9 +441,12 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Lookahead Decoding](https://arxiv.org/abs/2402.02057) | Speculative decoding · Parallel decoding | [ICML 2024](https://proceedings.mlr.press/v235/fu24a.html) |
 | [Speculative decoding](https://arxiv.org/abs/2211.17192) | Speculative decoding | [ICML 2023](https://proceedings.mlr.press/v202/leviathan23a.html) |
 
+</details>
+
 ## Training-required
 
-### Performance improvement
+<details>
+<summary><strong>Performance improvement</strong></summary>
 
 #### VLA
 
@@ -514,7 +521,10 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [Decoupling Contrastive Decoding](https://arxiv.org/abs/2504.08809) | Contrastive decoding | [NeurIPS 2025](https://neurips.cc/virtual/2025/poster/118235) |
 | [TTAdapt](https://arxiv.org/abs/2510.03574) | Test-time adaptation | [ICLR 2026](https://iclr.cc/virtual/2026/poster/10007164) |
 
-### Acceleration
+</details>
+
+<details>
+<summary><strong>Acceleration</strong></summary>
 
 #### VLA
 
@@ -771,6 +781,8 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [EAGLE](https://arxiv.org/abs/2401.15077) | Speculative decoding | [ICML 2024](https://proceedings.mlr.press/v235/li24bt.html) |
 | [Medusa](https://arxiv.org/abs/2401.10774) | Speculative decoding · Parallel decoding | [ICML 2024](https://proceedings.mlr.press/v235/cai24b.html) |
 | [LLM-Pruner](https://arxiv.org/abs/2305.11627) | Weight pruning | [NeurIPS 2023](https://neurips.cc/virtual/2023/poster/72074) |
+
+</details>
 
 ## Contributing
 
