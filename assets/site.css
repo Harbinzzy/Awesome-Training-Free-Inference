@@ -1,18 +1,23 @@
 @font-face{font-family:"Instrument Serif";src:url("instrument-serif.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url("instrument-serif-italic.woff2") format("woff2");font-style:italic;font-display:swap}
 :root {
-  --bg: #ffffff;
-  --paper: #ffffff;
-  --ink: #1c1c1c;
-  --muted: #4d4d4d;
-  --line: #d6d6d6;
-  --control-line: #868686;
-  --accent: #303030;
-  --tint: #f4f4f4;
+  --bg: #f9f9f4;
+  --paper: #fffffc;
+  --ink: #192922;
+  --muted: #53665b;
+  --line: #d6ddd3;
+  --control-line: #bfcbbd;
+  --accent: #146044;
+  --tint: #e7eee3;
   --serif: "Instrument Serif", Georgia, serif;
   --sans: Inter, "Segoe UI", sans-serif;
 }
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+
+.training-required {
+  --accent: #8d4b30;
+  --tint: #f1e9df;
+}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration:underline}button,select,input{font:inherit;color:inherit}
 button,select,summary{cursor:pointer}button{background:none;border:0}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}.wrap{width:min(calc(100% - 96px),1232px);margin:auto}.skip{position:absolute;left:-10000px}.skip:focus{left:1rem;top:.5rem;background:white;padding:5px;z-index:2}
@@ -88,7 +93,7 @@ footer.wrap{display:flex;justify-content:space-between;gap:12px;border-top:1px s
 }
 
 .benchmarks tbody tr:nth-child(even) {
-  background: #fafafa;
+  background: var(--bg);
 }
 
 .training-free :is(a, button, input, select, summary):focus-visible,

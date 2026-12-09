@@ -62,8 +62,8 @@ def page(filename, body, theme):
     write(filename, f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Inference-time methods for improving task performance and accelerating foundation models.">
-<meta name="theme-color" content="#ffffff"><title>{PAGES[filename]} · Inference Atlas</title>
-<link rel="stylesheet" href="assets/site.css?v=2"><script defer src="assets/site.js?v=2"></script></head>
+<meta name="theme-color" content="#f6f6f0"><title>{PAGES[filename]} · Inference Atlas</title>
+<link rel="stylesheet" href="assets/site.css?v=3"><script defer src="assets/site.js?v=2"></script></head>
 <body class="{theme}"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Inference Atlas</a>
 <nav aria-label="Primary navigation">{nav}</nav><a class="repo" href="{REPO}">GitHub ↗</a></div></header>
