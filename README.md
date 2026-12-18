@@ -898,7 +898,3 @@ Acceleration and inference-time performance improvement for VLA, WAM, VGGT, mult
 | [LLM-Pruner](https://arxiv.org/abs/2305.11627) | Weight pruning | [NeurIPS 2023](https://neurips.cc/virtual/2023/poster/72074) |
 
 </details>
-
-## Contributing
-
-Edit [papers.json](data/papers.json) or [benchmarks.json](data/benchmarks.json), then run `python build.py` to rebuild the catalogue.

@@ -184,7 +184,6 @@ def readme():
                     lines.append(f"| [{p['name']}]({p['paper']}) | {' · '.join(p['techniques'])} | [{p['venue']} {p['year']}]({p['venueSource'] or p['paper']}) |")
                 lines.append("")
             lines += ["</details>", ""]
-    lines += ["## Contributing", "", "Edit [papers.json](data/papers.json) or [benchmarks.json](data/benchmarks.json), then run `python build.py` to rebuild the catalogue.", ""]
     write("README.md","\n".join(lines))
 
 if __name__ == "__main__":
