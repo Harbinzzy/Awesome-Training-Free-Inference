@@ -164,13 +164,13 @@ def metrics():
 
 def readme():
     badges = (
-        ("Training-free papers", "Papers-Training--free-303030", ""),
-        ("Training-required papers", "Papers-Training--required-303030", "training.html"),
-        ("Benchmark tables", "Metrics-Benchmark_tables-303030", "benchmarks.html"),
+        ("Training-free papers", "Papers-Training--free-146044", ""),
+        ("Training-required papers", "Papers-Training--required-8d4b30", "training.html"),
+        ("Benchmark tables", "Metrics-Benchmark_tables-465c77", "benchmarks.html"),
     )
     lines = ["# Awesome Training-Free Inference", "",
              "Acceleration and inference-time performance improvement for VLA, WAM, VGGT, multimodal language models, video generators, and language models.", "",
-             " ".join(f"[![{label}](https://img.shields.io/badge/{badge})]({WEB}{route})" for label, badge, route in badges), ""]
+             " ".join(f"[![{label}](https://img.shields.io/badge/{badge}?labelColor=3d454b)]({WEB}{route})" for label, badge, route in badges), ""]
     for track,heading_text in [("training-free","Training-free"),("training-required","Training-required")]:
         lines += ["## "+heading_text,""]
         for category in CATEGORIES:

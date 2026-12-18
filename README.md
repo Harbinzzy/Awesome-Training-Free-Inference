@@ -2,7 +2,7 @@
 
 Acceleration and inference-time performance improvement for VLA, WAM, VGGT, multimodal language models, video generators, and language models.
 
-[![Training-free papers](https://img.shields.io/badge/Papers-Training--free-303030)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/) [![Training-required papers](https://img.shields.io/badge/Papers-Training--required-303030)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/training.html) [![Benchmark tables](https://img.shields.io/badge/Metrics-Benchmark_tables-303030)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/benchmarks.html)
+[![Training-free papers](https://img.shields.io/badge/Papers-Training--free-146044?labelColor=3d454b)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/) [![Training-required papers](https://img.shields.io/badge/Papers-Training--required-8d4b30?labelColor=3d454b)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/training.html) [![Benchmark tables](https://img.shields.io/badge/Metrics-Benchmark_tables-465c77?labelColor=3d454b)](https://harbinzzy.github.io/Awesome-Training-Free-Inference/benchmarks.html)
 
 ## Training-free
 
